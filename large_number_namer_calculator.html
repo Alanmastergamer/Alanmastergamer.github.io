@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REALLY Large Number Namer &amp; Calculator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .output-box {
+        min-height: 48px;
+        max-height: 260px;
+        overflow-y: auto;
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+      .mono-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .sym-btn {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 1rem;
+        min-width: 44px;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-dark">
+    <main class="container py-4" style="max-width: 1080px">
+      <header
+        class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+      >
+        <h1 id="pageTitle" class="h4 mb-0 fw-semibold">
+          REALLY Large Number Namer
+        </h1>
+        <button type="button" id="swapModeBtn" class="btn btn-dark btn-sm">
+          Switch to Calculator
+        </button>
+      </header>
+
+      <div class="row g-4 align-items-start">
+        <!-- MAIN COLUMN -->
+        <div class="col-12 col-lg-9">
+          <!-- NAMER VIEW -->
+          <section id="namerView">
+            <p class="text-muted small mb-3">
+              Enter any positive/negative number, decimal (<code>.</code> or
+              <code>,</code>), expression (e.g. <code>√144</code>,
+              <code>12²</code>), or power tower (e.g. <code>-10^10^100</code>).
+            </p>
+
+            <div class="mb-2">
+              <label for="numInput" class="form-label fw-semibold small mb-1"
+                >Number / Expression</label
+              >
+              <textarea
+                id="numInput"
+                class="form-control mono-text"
+                rows="3"
+                spellcheck="false"
+                placeholder="Type a number, -100,1, √(10^100), 250 * 10^3003, or -10^10^100..."
+              >
+250305509039</textarea
+              >
+            </div>
+
+            <div
+              class="examples d-flex flex-wrap align-items-center gap-1 mb-3"
+            >
+              <span class="small text-muted me-1">Examples:</span>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="250305509039"
+              >
+                250,305,509,039
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="-100,1"
+              >
+                -100,1
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="10^100"
+              >
+                10^100 (Googol)
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="10^303"
+              >
+                10^303 (Centillion)
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="250 * 10^3003"
+              >
+                250 × 10^3003
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="10^10^100"
+              >
+                10^10^100 (Googolplex)
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="-10^10^100"
+              >
+                -Googolplex
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                data-val="10^10^10^100"
+              >
+                10^10^10^100 (Googolplexplex)
+              </button>
+              <button
+                type="button"
+                id="clearBtn"
+                class="btn btn-outline-danger btn-sm"
+              >
+                Clear
+              </button>
+            </div>
+
+            <div
+              id="metaBar"
+              class="row row-cols-2 row-cols-md-4 g-2 border rounded bg-light p-2 mb-3 small"
+            >
+              <div class="col">
+                <strong>Mode:</strong> <span id="metaMode">—</span>
+              </div>
+              <div class="col">
+                <strong>Digits:</strong> <span id="metaDigits">—</span>
+              </div>
+              <div class="col">
+                <strong>Top Scale:</strong> <span id="metaScale">—</span>
+              </div>
+              <div class="col">
+                <strong>Approx:</strong> <span id="metaApprox">—</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div
+                class="d-flex justify-content-between align-items-center mb-1"
+              >
+                <label for="wordsOut" class="form-label fw-semibold small mb-0"
+                  >Full Written Name</label
+                >
+                <button
+                  type="button"
+                  id="copyWordsBtn"
+                  class="btn btn-outline-secondary btn-sm"
+                >
+                  Copy
+                </button>
+              </div>
+              <div
+                id="wordsOut"
+                class="output-box border rounded p-2 bg-white"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <div class="mb-3">
+              <div
+                class="d-flex justify-content-between align-items-center mb-1"
+              >
+                <label
+                  for="groupedOut"
+                  class="form-label fw-semibold small mb-0"
+                  >Grouped Digits &amp; Scale Names</label
+                >
+                <button
+                  type="button"
+                  id="copyGroupedBtn"
+                  class="btn btn-outline-secondary btn-sm"
+                >
+                  Copy
+                </button>
+              </div>
+              <div
+                id="groupedOut"
+                class="output-box mono-text small border rounded p-2 bg-white"
+                aria-live="polite"
+              ></div>
+            </div>
+          </section>
+
+          <!-- CALCULATOR VIEW -->
+          <section id="calcView" class="d-none">
+            <p class="text-muted small mb-3">
+              Type any expression using decimals (<code>.</code> or
+              <code>,</code>), <code>+</code>, <code>−</code>, <code>×</code>,
+              <code>÷</code>, <code>%</code>, <code>^</code>, <code>√</code>,
+              <code>∛</code>, <code>²</code>, <code>³</code>, <code>!</code>,
+              <code>π</code>, <code>e</code>, <code>( )</code>, or
+              <code>googol</code>.
+            </p>
+
+            <div class="mb-2">
+              <label for="calcInput" class="form-label fw-semibold small mb-1"
+                >Expression</label
+              >
+              <textarea
+                id="calcInput"
+                class="form-control mono-text"
+                rows="3"
+                spellcheck="false"
+                placeholder="e.g. √(10^100), 12² + ∛27, -100,1 * 250, 2^1000, or 100!..."
+              >
+10^100 + 250305509039</textarea
+              >
+            </div>
+
+            <div
+              class="examples d-flex flex-wrap align-items-center gap-1 mb-3"
+            >
+              <span class="small text-muted me-1">Examples:</span>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="10^100 + 250305509039"
+              >
+                Googol + 250B
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="√(10^100)"
+              >
+                √(10^100)
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="∛(10^99) + 12²"
+              >
+                ∛(10^99) + 12²
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="-100,1 * 250"
+              >
+                -100,1 × 250
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="100,1 - 250,5"
+              >
+                100,1 − 250,5
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="2^1000"
+              >
+                2^1000
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm calc-ex"
+                data-expr="100!"
+              >
+                100!
+              </button>
+              <button
+                type="button"
+                id="calcClearBtn"
+                class="btn btn-outline-danger btn-sm"
+              >
+                Clear
+              </button>
+            </div>
+
+            <div
+              id="calcMetaBar"
+              class="row row-cols-1 row-cols-sm-3 g-2 border rounded bg-light p-2 mb-3 small"
+            >
+              <div class="col">
+                <strong>Digits:</strong> <span id="calcDigits">—</span>
+              </div>
+              <div class="col">
+                <strong>Top Scale:</strong> <span id="calcScale">—</span>
+              </div>
+              <div class="col">
+                <strong>Approx:</strong> <span id="calcApprox">—</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1"
+              >
+                <label
+                  for="calcResultOut"
+                  class="form-label fw-semibold small mb-0"
+                  >Exact Result</label
+                >
+                <div class="d-flex gap-1">
+                  <button
+                    type="button"
+                    id="sendToNamerBtn"
+                    class="btn btn-outline-dark btn-sm"
+                  >
+                    Open in Namer
+                  </button>
+                  <button
+                    type="button"
+                    id="copyCalcResultBtn"
+                    class="btn btn-outline-secondary btn-sm"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div
+                id="calcResultOut"
+                class="output-box mono-text small border rounded p-2 bg-white"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <div class="mb-3">
+              <div
+                class="d-flex justify-content-between align-items-center mb-1"
+              >
+                <label
+                  for="calcWordsOut"
+                  class="form-label fw-semibold small mb-0"
+                  >Full Written Name</label
+                >
+                <button
+                  type="button"
+                  id="copyCalcWordsBtn"
+                  class="btn btn-outline-secondary btn-sm"
+                >
+                  Copy
+                </button>
+              </div>
+              <div
+                id="calcWordsOut"
+                class="output-box border rounded p-2 bg-white"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <div class="mb-3">
+              <div
+                class="d-flex justify-content-between align-items-center mb-1"
+              >
+                <label
+                  for="calcGroupedOut"
+                  class="form-label fw-semibold small mb-0"
+                  >Grouped Digits &amp; Scale Names</label
+                >
+                <button
+                  type="button"
+                  id="copyCalcGroupedBtn"
+                  class="btn btn-outline-secondary btn-sm"
+                >
+                  Copy
+                </button>
+              </div>
+              <div
+                id="calcGroupedOut"
+                class="output-box mono-text small border rounded p-2 bg-white"
+                aria-live="polite"
+              ></div>
+            </div>
+          </section>
+
+          <div
+            id="statusMsg"
+            class="small text-muted mt-2"
+            role="status"
+            style="min-height: 1.25em"
+          ></div>
+        </div>
+
+        <!-- MATH SYMBOLS SIDEBAR -->
+        <aside class="col-12 col-lg-3">
+          <div class="border rounded p-3 bg-light">
+            <div class="fw-semibold small mb-1">Math Symbols</div>
+            <p class="text-muted mb-2" style="font-size: 0.75rem">
+              Click to insert into input &amp; copy.
+            </p>
+            <div id="symbolBar" class="row row-cols-4 row-cols-lg-2 g-2">
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="^"
+                  title="Power (a^b)"
+                >
+                  ^
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="√"
+                  title="Square root (√x)"
+                >
+                  √
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="∛"
+                  title="Cube root (∛x)"
+                >
+                  ∛
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="²"
+                  title="Squared (x²)"
+                >
+                  ²
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="³"
+                  title="Cubed (x³)"
+                >
+                  ³
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="×"
+                  title="Multiply"
+                >
+                  ×
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="÷"
+                  title="Divide"
+                >
+                  ÷
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="−"
+                  title="Minus"
+                >
+                  −
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="!"
+                  title="Factorial (n!)"
+                >
+                  !
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="%"
+                  title="Modulo"
+                >
+                  %
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="π"
+                  title="Pi (3.14159...)"
+                >
+                  π
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="e"
+                  title="Euler's number (2.71828...)"
+                >
+                  e
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym="("
+                  title="Open parenthesis"
+                >
+                  (
+                </button>
+              </div>
+              <div class="col">
+                <button
+                  type="button"
+                  class="btn btn-outline-dark btn-sm w-100 sym-btn"
+                  data-sym=")"
+                  title="Close parenthesis"
+                >
+                  )
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="border-top pt-3 mt-4 small text-muted">
+        Uses the English short scale and the Conway–Wechsler Latin prefix system
+        for arbitrary <code>-illion</code> tiers (supporting negatives, decimals
+        with <code>.</code> or <code>,</code>, roots, powers, and exponents far
+        beyond a googolplex via <code>BigInt</code>).
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

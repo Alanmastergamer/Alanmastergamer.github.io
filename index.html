@@ -1,572 +1,929 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tool Tab</title>
+    <!-- Bootstrap 5 CSS -->
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-      crossorigin="anonymous"
     />
+    <style>
+      :root {
+        /* =========================================================
+           BACKGROUND IMAGE SLOT (Permanent / GitHub Pages Default)
+           ========================================================= */
+        --bg-image: url("https://4kwallpapers.com/images/wallpapers/gargantua-black-2560x2560-9659.jpg");
+        --bg-overlay: rgba(15, 16, 18, 0.52);
+      }
 
-    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> -->
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="./css/font.css" />
-    <title>Assignment03</title>
+      body {
+        background-color: #202124;
+        color: #e8eaed;
+        background-image: var(--bg-image);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        position: relative;
+      }
+
+      body.has-bg-image::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-color: var(--bg-overlay);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      #password-gate,
+      #main-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      #password-gate .card {
+        background-color: rgba(32, 33, 36, 0.92);
+        border: 1px solid #3c4043;
+        backdrop-filter: blur(8px);
+      }
+
+      /* Top Chrome-Style Header (Omnibox + Bookmarks Bar) */
+      .top-chrome-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1030;
+        background-color: #292a2d;
+        border-bottom: 1px solid #3c4043;
+      }
+
+      .top-omnibox-row {
+        padding: 7px 14px 5px;
+      }
+
+      .omnibox-pill {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 34px;
+        background-color: #171717;
+        border: 2px solid transparent;
+        border-radius: 9999px;
+        padding: 0 8px 0 5px;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .omnibox-pill:hover {
+        background-color: #202124;
+      }
+
+      .omnibox-pill:focus-within {
+        background-color: #171717;
+        border-color: #8ab4f8;
+      }
+
+      .omnibox-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #2d2e30;
+        color: #e8eaed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+        flex-shrink: 0;
+      }
+
+      .omnibox-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 14px;
+        color: #e8eaed;
+        min-width: 0;
+      }
+
+      .omnibox-input::placeholder {
+        color: #9aa0a6;
+      }
+
+      .omnibox-clear {
+        border: none;
+        background: transparent;
+        color: #9aa0a6;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        padding: 0;
+      }
+
+      .omnibox-clear:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      /* Chrome-Style Bookmarks Bar */
+      .bookmarks-bar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 12px 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .bookmarks-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .bookmark-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        color: #e8eaed;
+        text-decoration: none;
+        font-size: 12.5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease;
+      }
+
+      .bookmark-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .bookmark-item img {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .bookmark-label {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Google New Tab–Style Top-Right Gmail Button */
+      .top-right-google-links {
+        position: fixed;
+        top: 96px;
+        right: 22px;
+        z-index: 1020;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .gmail-top-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #e8eaed;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+        transition: background-color 0.15s ease;
+      }
+
+      .gmail-top-btn:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.12);
+        text-decoration: underline;
+      }
+
+      /* Offset content so it never sits behind the fixed top bar */
+      #main-content {
+        padding-top: 120px;
+        padding-bottom: 90px;
+      }
+
+      .hero-title,
+      .hero-subtitle {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      }
+
+      /* Shortcuts Grid (10 per row) */
+      .shortcuts-grid {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 12px 8px;
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 1199px) {
+        .shortcuts-grid {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 991px) {
+        .shortcuts-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 575px) {
+        .shortcuts-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .shortcut-tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 6px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #e8eaed;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        background: transparent;
+        border: none;
+        width: 100%;
+      }
+
+      .shortcut-tile:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .shortcut-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: rgba(48, 49, 52, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        overflow: hidden;
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: #e8eaed;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      }
+
+      .shortcut-icon img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+      }
+
+      .shortcut-title {
+        font-size: 0.82rem;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0 4px;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      }
+
+      .shortcut-actions {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+
+      .shortcut-tile:hover .shortcut-actions,
+      .shortcut-tile:focus-within .shortcut-actions {
+        opacity: 1;
+      }
+
+      .shortcut-edit-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: #bdc1c6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .shortcut-edit-btn:hover {
+        background-color: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+      }
+
+      /* Bottom-Left Background Customize Button */
+      .bg-customize-btn {
+        position: fixed;
+        bottom: 18px;
+        left: 18px;
+        z-index: 1020;
+        background-color: rgba(41, 42, 45, 0.92);
+        color: #8ab4f8;
+        border: 1px solid #3c4043;
+        border-radius: 9999px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        transition: background-color 0.15s ease;
+      }
+
+      .bg-customize-btn:hover {
+        background-color: #35363a;
+        color: #aecbfa;
+      }
+
+      /* Bottom-Right Note to Self Widget */
+      .notes-widget {
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 1020;
+        width: 320px;
+        max-width: calc(100vw - 36px);
+        background-color: rgba(32, 33, 36, 0.95);
+        border: 1px solid #3c4043;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+        text-align: left;
+      }
+
+      .notes-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        background-color: #292a2d;
+        border-bottom: 1px solid #3c4043;
+      }
+
+      .notes-header-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .notes-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #e8eaed;
+        margin: 0;
+      }
+
+      .notes-status {
+        font-size: 0.68rem;
+        padding: 2px 7px;
+        border-radius: 9999px;
+        background-color: #3c4043;
+        color: #bdc1c6;
+        white-space: nowrap;
+      }
+
+      .notes-status.synced {
+        background-color: rgba(52, 168, 83, 0.2);
+        color: #81c995;
+      }
+
+      .notes-status.error {
+        background-color: rgba(234, 67, 53, 0.2);
+        color: #f28b82;
+      }
+
+      .notes-icon-btn {
+        border: none;
+        background: transparent;
+        color: #9aa0a6;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .notes-icon-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .notes-body {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .notes-list {
+        max-height: 210px;
+        overflow-y: auto;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .notes-empty {
+        text-align: center;
+        color: #9aa0a6;
+        font-size: 0.8rem;
+        padding: 18px 8px;
+      }
+
+      .note-item {
+        background-color: #292a2d;
+        border: 1px solid #3c4043;
+        border-radius: 8px;
+        padding: 8px 10px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .note-content {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .note-text {
+        font-size: 0.84rem;
+        color: #e8eaed;
+        word-break: break-word;
+        white-space: pre-wrap;
+        margin-bottom: 3px;
+      }
+
+      .note-time {
+        font-size: 0.7rem;
+        color: #9aa0a6;
+      }
+
+      .note-delete-btn {
+        border: none;
+        background: transparent;
+        color: #9aa0a6;
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        padding: 0;
+      }
+
+      .note-delete-btn:hover {
+        background-color: rgba(234, 67, 53, 0.2);
+        color: #f28b82;
+      }
+
+      .notes-form {
+        display: flex;
+        gap: 6px;
+        padding: 8px 10px 10px;
+        border-top: 1px solid #3c4043;
+        background-color: #202124;
+      }
+
+      .notes-input {
+        flex: 1;
+        background-color: #171717;
+        border: 1px solid #3c4043;
+        border-radius: 8px;
+        color: #e8eaed;
+        font-size: 0.84rem;
+        padding: 6px 10px;
+        outline: none;
+        min-width: 0;
+      }
+
+      .notes-input:focus {
+        border-color: #8ab4f8;
+      }
+
+      .notes-send-btn {
+        background-color: #8ab4f8;
+        color: #202124;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .notes-send-btn:hover {
+        background-color: #aecbfa;
+      }
+
+      .notes-send-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .modal-content {
+        background-color: #292a2d;
+        border: 1px solid #3c4043;
+        color: #e8eaed;
+      }
+
+      .modal-header,
+      .modal-footer {
+        border-color: #3c4043;
+      }
+    </style>
   </head>
-  <body>
-    <div class="containerimg">
-      <img src="images\banner.jpg" alt="person looking up" class="img1" />
-      <span id="text-el1">Nguyễn Minh Tuệ</span>
-      <span id="text-el2">Full Stack Developer</span>
-    </div>
-    <div id="evbutimg">
-      <div id="navigation">
-        <a href="#personal-info" id="text-el3"
-          ><i class="icon-user icon-1"></i>Thông tin</a
-        >
-        <a href="#career-info" id="text-el4"
-          ><i class="icon-doc-text-inv icon-1"></i>Lý lịch</a
-        >
-        <div id="cont2">
-          <p id="text-el5">Nguyễn Minh Tuệ</p>
-          <span id="text-el6">Full Stack Developer</span>
-        </div>
-        <a href="#certificates" id="text-el7"
-          ><i class="icon-mail-alt icon-1"></i>Chứng chỉ</a
-        >
-        <a href="#projectnav" id="text-el8"
-          ><i class="icon-star-1 icon-1"></i>Dự án</a
-        >
-      </div>
-      <div class="sec1">
-        <div class="career-goals">
-          <p id="text-el9">Mục tiêu nghề nghiệp</p>
-
-          <p id="text-el10">
-            Là một sinh viên đã hoàn thành chứng chỉ Doanh Nghiệp của FUNiX. Em
-            mong muốn mình sẽ được làm việc với vị trí Fullstack Developer, có
-            thể vận dụng những kiến thức đã được trau dồi và không ngừng học hỏi
-            để phát triển bản thân, cũng như hoàn thành tốt nhất công việc việc
-            được giao
-          </p>
-        </div>
-        <!-- <div id="personal-info">
-          <span id="text-el11">Thông tin cá nhân</span>
-
-          <span id="text-el12"><b>Giới tính:</b> Nam</span>
-          <span id="text-el13"><b>Ngày sinh:</b>19/5/2000</span>
-          <span id="text-el14"><b>Điện thoại:</b>0912345678</span>
-          <span id="text-el15"><b>Email:</b>sinhviven@funix.edu.vn</span>
-          <span id="text-el16"><b>Địa chỉ:</b>Số 10, đường 10, Hà Nội</span>
-          <span id="text-el17"><b>Website:</b>reallygreatsite.com</span>
-          <span id="text-el19"></span>
-          <span id="text-el20"></span>
-          <span id="text-el21"></span>
-          <span id="text-el22"></span>
-          <span id="text-el23"></span>
-          <p>
-            <i class="icon-twitter icon-1"></i
-            ><i class="icon-facebook icon-1"></i
-            ><i class="icon-gplus icon-1"></i
-            ><i class="icon-linkedin icon-1"></i>
-          </p>
-        </div> -->
-        <div id="personal-info">
-          <!-- Container 1: Form nhập email (hiển thị ban đầu) -->
-          <span id="text-el11">Thông tin cá nhân</span>
-          <div id="form-container" class="mt-4 text-center px-3">
-            <h5 class="mb-3 pt-3">Hãy nhập email để xác thực</h5>
-            <div class="input-group mb-2">
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Password Gate -->
+    <div id="password-gate" class="container m-auto" style="max-width: 400px">
+      <div class="card shadow">
+        <div class="card-body p-4 text-center">
+          <h4 class="card-title fw-bold mb-3">Sigma Website</h4>
+          <p class="text-secondary small mb-3">Enter the password dumbass.</p>
+          <form id="password-form">
+            <div class="mb-3">
               <input
-                type="email"
-                id="email-input"
+                type="password"
+                id="password-input"
                 class="form-control"
-                placeholder="Nhập email của bạn..."
+                placeholder="Password"
+                required
+                autofocus
               />
-              <button class="btn btn-primary" id="submit-btn" type="button">
-                Submit
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Unlock</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Lockout Overlay -->
+    <div
+      id="lockout-screen"
+      class="d-none position-fixed top-0 start-0 w-100 h-100 bg-danger text-white align-items-center justify-content-center text-center p-4"
+      style="z-index: 2000"
+    >
+      <h1 class="display-2 fw-bold">WRONG ANSWER BOZO</h1>
+    </div>
+
+    <!-- Main Website Content (Hidden until unlocked) -->
+    <div id="main-content" class="container-xl text-center m-auto d-none">
+      <!-- Fixed Top Chrome-Style Omnibox + Bookmarks Bar -->
+      <header class="top-chrome-header">
+        <div class="top-omnibox-row">
+          <form id="search-form" autocomplete="off">
+            <div class="omnibox-pill">
+              <span class="omnibox-icon" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                  />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="search-input"
+                class="omnibox-input"
+                placeholder="Search Google or type a URL"
+                aria-label="Search Google or type a URL"
+              />
+              <button
+                type="button"
+                id="search-clear-btn"
+                class="omnibox-clear d-none"
+                title="Clear"
+                aria-label="Clear search"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                  />
+                </svg>
               </button>
             </div>
-            <small id="error-message" class="text-danger"></small>
-            <!-- Dùng để hiển thị lỗi -->
-          </div>
-
-          <!-- Container 2: Thông tin cá nhân (Ban đầu bị ẩn đi bằng class "hide") -->
-          <div id="info-container" class="hide">
-            <span id="text-el12"><b>Giới tính:</b> Nam</span>
-            <span id="text-el13"><b>Ngày sinh:</b> 19/5/2000</span>
-            <span id="text-el14"><b>Điện thoại:</b> 0912345678</span>
-            <span id="text-el15"><b>Email:</b> sinhviven@funix.edu.vn</span>
-            <span id="text-el16"><b>Địa chỉ:</b> Số 10, đường 10, Hà Nội</span>
-            <span id="text-el17"><b>Website:</b> reallygreatsite.com</span>
-
-            <p class="mt-3">
-              <i class="icon-twitter icon-1"></i>
-              <i class="icon-facebook icon-1"></i>
-              <i class="icon-gplus icon-1"></i>
-              <i class="icon-linkedin icon-1"></i>
-            </p>
-          </div>
-        </div>
-      </div>
-      <!-- <div id="career-info">
-        <div id="experience">
-          <div class="texticonduo1">
-            <span id="text-el18" class="skill-heading">Kinh nghiệm</span>
-            <div class="icon-2"><i class="ic-toolbox"></i></div>
-          </div>
-          <span id="text-el24">
-            <span id="text-el25">Công ty Y</span><br /><br />
-
-            <i
-              >05/2022 -
-              <div id="specel1">Hiện tại</div></i
-            ><br /><br />
-
-            - Full Stack Developer<br />
-            - Xây dựng, phát triển Website dựa trên thiết kế và yêu cầu đã
-            có.<br />
-            Phân tích và thiết kế Database, sử dụng các hệ quản trị CSDL<br /><br /><br />
-
-            <span id="text-el26">Công ty X</span><br /><br />
-
-            <i>06/2021 - 04/2022</i><br /><br />
-
-            Web Designer<br />
-            - Thiết kế Website dựa trên yêu cầu của khách hàng.<br />
-            - Sử dụng các công cụ: Figma, Canva, PTS.<br />
-          </span>
-        </div>
-        <div id="education">
-          <div class="texticonduo1">
-            <span id="text-el19" class="skill-heading">Học vấn</span>
-            <div class="icon-2"><i class="ic-pencil"></i></div>
-          </div>
-          <span id="text-el27">
-            <span id="text-el28">FUNiX</span><br /><br />
-
-            <i>06/2021 - 05/2022</i><br /><br />
-
-            - Tốt nghiệp chứng chỉ doanh nghiệp nhánh Fullstack.<br />
-            - GPA: 9 / 10<br /><br /><br />
-
-            <span id="text-el29">Cử nhân - ĐH FPT</span><br /><br />
-
-            <i>08/2016 - 07/2019</i><br /><br />
-
-            - Chuyên ngành: Kỹ thuật phần mềm.<br />
-            - GPA: 3.2 / 4<br /><br /><br />
-          </span>
-        </div>
-        <div id="activities">
-          <div class="texticonduo1">
-            <span id="text-el20" class="skill-heading">Hoạt động</span>
-            <div class="icon-2"><i class="ic-toolbox"></i></div>
-          </div>
-          <span id="text-el31">
-            <span id="text-el32">FPT Edu Hackathon 2019</span><br /><br />
-
-            <i>03/2019 - 05/2019</i><br /><br />
-
-            - Giải 3 bảng A<br />
-            - Đề tài: Trang web về phân loại rác thải.<br /><br /><br />
-
-            <span id="text-el33">Câu lạc bộ Y</span><br /><br />
-
-            <i>08/2018 - 08/2019</i><br /><br />
-
-            - Trưởng ban chuyên môn<br /><br /><br />
-
-            <span id="text-el34">Câu lạc bộ Z</span><br /><br />
-
-            <i>08/2016</i><br /><br />
-
-            - Hỗ trợ tổ chức tuần lễ văn hóa Việt Nam - Nhật Bản<br />
-          </span>
-        </div>
-        <div id="hobbies">
-          <div class="texticonduo1">
-            <span id="text-el35" class="skill-heading">Sở thích</span>
-            <div class="icon-2"><i class="ic-telescope"></i></div>
-          </div>
-          <div class="hobbies-content">
-            <i id="icon-3" class="ic-megaphone"></i>
-            <i id="icon-3" class="ic-strategy"></i>
-            <i id="icon-3" class="ic-hotairballoon"></i>
-            <i id="icon-3" class="ic-basket"></i>
-            <p id="text-el36">Âm nhạc</p>
-            <p id="text-el38">Chơi game</p>
-            <p id="text-el37">Du lịch</p>
-            <p id="text-el39">Nấu ăn</p>
-          </div>
-        </div>
-        <div id="languages">
-          <div class="texticonduo1">
-            <span id="text-el40" class="skill-heading">Ngôn ngữ</span>
-            <div class="icon-2"><i class="ic-mic"></i></div>
-          </div>
-          <span id="text-el41">English - IELTS 7.0</span>
-          <pre class="progress-bar1">
-  <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="gray-background display-inline">                                                                                                                                                                        </span>
-          </pre>
-          <span id="text-el42">Japanese - N3</span>
-          <pre class="progress-bar2">
-  <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span>
-          </pre>
-        </div>
-        <div id="skills">
-          <div class="texticonduo1">
-            <span id="text-el43" class="skill-heading">Kỹ năng</span>
-            <div class="icon-2"><i class="ic-tools-2"></i></div>
-          </div>
-          <span id="text-el44">HTML/CSS:Fundemental</span>
-          <pre class="progress-bar3">
-  <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="gray-background display-inline">                                                                                                                                                                        </span>
-          </pre>
-          <span id="text-el45">Javascript:Intermediate</span>
-          <pre class="progress-bar4">
-  <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="gray-background display-inline">                                                                                                                                                                        </span>
-          </pre>
-          <span id="text-el46">NodeJS:Intermediate</span>
-          <pre class="progress-bar5">
-  <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="blue-background display-inline">                                                                                                                                                                        </span>
-          </pre>
-          <span id="text-el47">Bootstrap5:Fundamental</span>
-          <pre class="progress-bar6">
-  <span class="blue-background display-inline">                                                                                                                                                                        </span> <span class="gray-background display-inline">                                                                                                                                                                        </span> <span class="gray-background display-inline">                                                                                                                                                                        </span>
-          </pre>
-        </div>
-      </div> -->
-      <div id="career-info">
-        <!-- 1. Kinh nghiệm -->
-        <div id="experience" class="career-card">
-          <div class="texticonduo1">
-            <span id="text-el18" class="skill-heading">Kinh nghiệm</span>
-            <div class="icon-2"><i class="ic-toolbox"></i></div>
-          </div>
-          <button type="button" class="view-more-btn">▼ View More</button>
-          <div class="section-content hide">
-            <span id="text-el24">
-              <span id="text-el25">Công ty Y</span><br /><br />
-              <i
-                >05/2022 -
-                <div id="specel1">Hiện tại</div></i
-              ><br /><br />
-              - Full Stack Developer<br />
-              - Xây dựng, phát triển Website dựa trên thiết kế và yêu cầu đã
-              có.<br />
-              Phân tích và thiết kế Database, sử dụng các hệ quản trị CSDL<br /><br /><br />
-              <span id="text-el26">Công ty X</span><br /><br />
-              <i>06/2021 - 04/2022</i><br /><br />
-              Web Designer<br />
-              - Thiết kế Website dựa trên yêu cầu của khách hàng.<br />
-              - Sử dụng các công cụ: Figma, Canva, PTS.<br />
-            </span>
-          </div>
+          </form>
         </div>
 
-        <!-- 2. Học vấn -->
-        <div id="education" class="career-card">
-          <div class="texticonduo1">
-            <span id="text-el19" class="skill-heading">Học vấn</span>
-            <div class="icon-2"><i class="ic-pencil"></i></div>
-          </div>
-          <button type="button" class="view-more-btn">▼ View More</button>
-          <div class="section-content hide">
-            <span id="text-el27">
-              <span id="text-el28">FUNiX</span><br /><br />
-              <i>06/2021 - 05/2022</i><br /><br />
-              - Tốt nghiệp chứng chỉ doanh nghiệp nhánh Fullstack.<br />
-              - GPA: 9 / 10<br /><br /><br />
-              <span id="text-el29">Cử nhân - ĐH FPT</span><br /><br />
-              <i>08/2016 - 07/2019</i><br /><br />
-              - Chuyên ngành: Kỹ thuật phần mềm.<br />
-              - GPA: 3.2 / 4<br /><br /><br />
-            </span>
-          </div>
-        </div>
+        <!-- Bookmarks Bar -->
+        <nav
+          id="bookmarks-bar"
+          class="bookmarks-bar"
+          aria-label="Bookmarks"
+        ></nav>
+      </header>
 
-        <!-- 3. Hoạt động -->
-        <div id="activities" class="career-card">
-          <div class="texticonduo1">
-            <span id="text-el20" class="skill-heading">Hoạt động</span>
-            <div class="icon-2"><i class="ic-toolbox"></i></div>
-          </div>
-          <button type="button" class="view-more-btn">▼ View More</button>
-          <div class="section-content hide">
-            <span id="text-el31">
-              <span id="text-el32">FPT Edu Hackathon 2019</span><br /><br />
-              <i>03/2019 - 05/2019</i><br /><br />
-              - Giải 3 bảng A<br />
-              - Đề tài: Trang web về phân loại rác thải.<br /><br /><br />
-              <span id="text-el33">Câu lạc bộ Y</span><br /><br />
-              <i>08/2018 - 08/2019</i><br /><br />
-              - Trưởng ban chuyên môn<br /><br /><br />
-              <span id="text-el34">Câu lạc bộ Z</span><br /><br />
-              <i>08/2016</i><br /><br />
-              - Hỗ trợ tổ chức tuần lễ văn hóa Việt Nam - Nhật Bản<br />
-            </span>
-          </div>
-        </div>
-
-        <!-- 4. Sở thích -->
-        <div id="hobbies" class="career-card">
-          <div class="texticonduo1">
-            <span id="text-el35" class="skill-heading">Sở thích</span>
-            <div class="icon-2"><i class="ic-telescope"></i></div>
-          </div>
-          <button type="button" class="view-more-btn">▼ View More</button>
-          <div class="section-content hide">
-            <div class="hobbies-content">
-              <i id="icon-3" class="ic-megaphone"></i>
-              <i id="icon-3" class="ic-strategy"></i>
-              <i id="icon-3" class="ic-hotairballoon"></i>
-              <i id="icon-3" class="ic-basket"></i>
-              <p id="text-el36">Âm nhạc</p>
-              <p id="text-el38">Chơi game</p>
-              <p id="text-el37">Du lịch</p>
-              <p id="text-el39">Nấu ăn</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Ngôn ngữ -->
-        <div id="languages" class="career-card">
-          <div class="texticonduo1">
-            <span id="text-el40" class="skill-heading">Ngôn ngữ</span>
-            <div class="icon-2"><i class="ic-mic"></i></div>
-          </div>
-          <button type="button" class="view-more-btn">▼ View More</button>
-          <div class="section-content hide">
-            <span id="text-el41">English - IELTS 7.0</span>
-            <pre class="progress-bar1">
-  <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span> <span class="gray-background display-inline">                                                                                                               </span>
-            </pre>
-            <span id="text-el42">Japanese - N3</span>
-            <pre class="progress-bar2">
-  <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span>
-            </pre>
-          </div>
-        </div>
-
-        <!-- 6. Kỹ năng -->
-        <div id="skills" class="career-card">
-          <div class="texticonduo1">
-            <span id="text-el43" class="skill-heading">Kỹ năng</span>
-            <div class="icon-2"><i class="ic-tools-2"></i></div>
-          </div>
-          <button type="button" class="view-more-btn">▼ View More</button>
-          <div class="section-content hide">
-            <span id="text-el44">HTML/CSS: Fundamental</span>
-            <pre class="progress-bar3">
-  <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span> <span class="gray-background display-inline">                                                                                                               </span>
-            </pre>
-            <span id="text-el45">Javascript: Intermediate</span>
-            <pre class="progress-bar4">
-  <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span> <span class="gray-background display-inline">                                                                                                               </span>
-            </pre>
-            <span id="text-el46">NodeJS: Intermediate</span>
-            <pre class="progress-bar5">
-  <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span> <span class="blue-background display-inline">                                                                                                               </span>
-            </pre>
-            <span id="text-el47">Bootstrap 5: Fundamental</span>
-            <pre class="progress-bar6">
-  <span class="blue-background display-inline">                                                                                                               </span> <span class="gray-background display-inline">                                                                                                               </span> <span class="gray-background display-inline">                                                                                                               </span>
-            </pre>
-          </div>
-        </div>
-      </div>
-      <div id="certificates">
-        <div class="container">
-          <span class="title">Chứng chỉ - Giải thưởng</span>
-          <div id="content">
-            <div class="cert-item cert-item1">
-              <img
-                src="images/Cert_WEB.png"
-                alt="Chứng chỉ Lập trình Web"
-                class="cert-img"
-              />
-              <div class="cert-info">
-                <h4>CHỨNG CHỈ LẬP TRÌNH WEB - FUNIX</h4>
-
-                <p>- Chứng chỉ thuộc chương trình CCDN</p>
-                <p>- GPA: 8.6</p>
-              </div>
-            </div>
-
-            <div class="cert-item cert-item2">
-              <img
-                src="images/Cert_PRF.png"
-                alt="Chứng chỉ Lập trình Javascript"
-                class="cert-img"
-              />
-              <div class="cert-info">
-                <h4>CHỨNG CHỈ LẬP TRÌNH JAVASCRIPT - FUNIX</h4>
-                <p>- Chứng chỉ thuộc chương trình CCDN</p>
-                <p>- GPA: 8.9</p>
-              </div>
-            </div>
-
-            <div class="cert-item cert-item3">
-              <img
-                src="images/Cert_DBI.png"
-                alt="Chứng chỉ Thiết kế Database"
-                class="cert-img"
-              />
-              <div class="cert-info">
-                <h4>CHỨNG CHỈ THIẾT KẾ DATABASE - FUNIX</h4>
-                <p>- Chứng chỉ thuộc chương trình CCDN</p>
-                <p>- GPA: 8.0</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="projectnav">
-        <div class="projects container">
-          <span class="title">Dự án</span>
-          <div class="project-grid">
-            <div class="project-card">
-              <img
-                src="images/project_1.png"
-                alt="Dự án CV Cá Nhân"
-                class="project-img"
-              />
-              <div class="project-content">
-                <h4 class="project-title">
-                  <a href="digital-cv.html">CV CÁ NHÂN</a>
-                </h4>
-
-                <div class="project-tags">
-                  <span class="tag tag-year">2021</span>
-                  <span class="tag"><i class="icon-user"></i> FUNIX</span>
-                  <span class="tag"><i class="icon-lamp"></i> Developer</span>
-                </div>
-
-                <table class="project-details">
-                  <tr>
-                    <td class="detail-label">Mô tả</td>
-                    <td class="detail-text">
-                      Trang Web CV cá nhân online. Gồm các thông tin cá nhân
-                      cũng như kỹ năng nghề nghiệp.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="detail-label">Nhiệm vụ</td>
-                    <td class="detail-text">
-                      - Phát triển code - Review code - Tối ưu code - Xử lý lỗi
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="detail-label">Công nghệ</td>
-                    <td class="detail-text">- HTML, CSS</td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <img
-                src="images/project_2.png"
-                alt="Dự án Quản lý thú cưng"
-                class="project-img"
-              />
-              <div class="project-content">
-                <h4 class="project-title">
-                  <a href="digital-cv.html">TRANG WEB QUẢN LÝ THÚ CƯNG</a>
-                </h4>
-
-                <div class="project-tags">
-                  <span class="tag tag-year">2021</span>
-                  <span class="tag"><i class="icon-user"></i> FUNIX</span>
-                  <span class="tag"><i class="icon-lamp"></i> Developer</span>
-                </div>
-
-                <table class="project-details">
-                  <tr>
-                    <td class="detail-label">Mô tả</td>
-                    <td class="detail-text">
-                      Ứng dụng giúp quản lý các thông tin của thú cưng như: Cân
-                      nặng, giống, tình trạng tiêm chủng,... Bao gồm các chức
-                      năng thêm / sửa / xóa.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="detail-label">Nhiệm vụ</td>
-                    <td class="detail-text">
-                      - Phát triển code - Review code - Tối ưu code - Xử lý lỗi
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="detail-label">Công nghệ</td>
-                    <td class="detail-text">- HTML, CSS, Javascript</td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-
-            <div class="project-card">
-              <img
-                src="images/beegbrain.jfif"
-                alt="Dự án Xem tin tức"
-                class="project-img"
-                href="toolhub.html
-              />
-              <div class="project-content">
-                <h4 class="project-title">
-                  <a href="toolhub.html">TOOLS</a>
-                </h4>
-
-                <div class="project-tags">
-                  <span class="tag tag-year">2027</span>
-                  <span class="tag"><i class="icon-user"></i> TOOLS</span>
-                  <span class="tag"><i class="icon-lamp"></i> For personal usage</span>
-                </div>
-
-                <table class="project-details">
-                  <tr>
-                    <td class="detail-label">Description</td>
-                    <td class="detail-text">
-                      Decoder/Encoder/Big Number Calculator/Previous Projects
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="detail-label">Mission</td>
-                    <td class="detail-text">
-                      Be Useful
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="detail-label">TECH</td>
-                    <td class="detail-text">- HTML, CSS, Javascript</td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-content">
-        <a href="#" class="footer-link"
-          ><i class="icon-facebook-circled"></i> Facebook</a
+      <!-- Top-Right Gmail Link (Google New Tab Style) -->
+      <div class="top-right-google-links">
+        <a
+          href="https://mail.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gmail-top-btn"
         >
-        <a href="#" class="footer-link"
-          ><i class="icon-linkedin-circled"></i> Linkedin</a
+          Gmail
+        </a>
+      </div>
+
+      <h1 class="display-4 fw-bold mb-3 hero-title">Welcome to Tool Tab</h1>
+      <p class="lead text-secondary col-lg-6 mx-auto mb-4 hero-subtitle">
+        New tab but better ngl
+      </p>
+
+      <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mb-5">
+        <a
+          href="projects.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-lg px-4"
         >
-        <a href="https://github.com/Alanmastergamer/Alanmastergamer.github.io" class="footer-link"
-          ><i class="icon-github-circled"></i> Github</a
+          Projects
+        </a>
+        <a
+          href="https://github.com/Alanmastergamer/Alanmastergamer.github.io/tree/main"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-lg px-4"
         >
+          GitHub
+        </a>
+        <a
+          href="large_number_namer_calculator.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light btn-lg px-4"
+        >
+          Large Number Calculator
+        </a>
+      </div>
+
+      <!-- Shortcuts Section -->
+      <div id="shortcuts-grid" class="shortcuts-grid"></div>
+
+      <!-- Customize Background Button (Bottom-Left) -->
+      <button
+        type="button"
+        id="open-bg-modal-btn"
+        class="bg-customize-btn"
+        data-bs-toggle="modal"
+        data-bs-target="#bgModal"
+      >
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+          <path
+            d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293z"
+          />
+        </svg>
+        Background
+      </button>
+
+      <!-- Note to Self Widget (Bottom-Right) -->
+      <aside class="notes-widget" aria-label="Note to self">
+        <div class="notes-header">
+          <div class="notes-header-left">
+            <h6 class="notes-title">Note to self</h6>
+            <span id="notes-status" class="notes-status">Local</span>
+          </div>
+          <div class="d-flex align-items-center gap-1">
+            <button
+              type="button"
+              id="notes-refresh-btn"
+              class="notes-icon-btn"
+              title="Refresh notes from server"
+              aria-label="Refresh notes"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"
+                />
+                <path
+                  d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="notes-toggle-btn"
+              class="notes-icon-btn"
+              title="Minimize / Expand"
+              aria-label="Toggle Note to self"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+              >
+                <path
+                  d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="notes-body" class="notes-body">
+          <div id="notes-list" class="notes-list"></div>
+          <form id="notes-form" class="notes-form" autocomplete="off">
+            <input
+              type="text"
+              id="notes-input"
+              class="notes-input"
+              placeholder="Write a note to self..."
+              required
+            />
+            <button type="submit" id="notes-send-btn" class="notes-send-btn">
+              Send
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Add / Edit Shortcut Modal -->
+    <div
+      class="modal fade"
+      id="shortcutModal"
+      tabindex="-1"
+      aria-labelledby="shortcutModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="shortcut-form">
+            <div class="modal-header">
+              <h5 class="modal-title" id="shortcutModalLabel">Add shortcut</h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body text-start">
+              <div class="mb-3">
+                <label for="shortcut-name" class="form-label">Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="shortcut-name"
+                  placeholder="e.g. YouTube"
+                  required
+                />
+              </div>
+              <div class="mb-1">
+                <label for="shortcut-url" class="form-label">URL</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="shortcut-url"
+                  placeholder="e.g. https://youtube.com"
+                  required
+                />
+              </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+              <button
+                type="button"
+                id="delete-shortcut-btn"
+                class="btn btn-outline-danger d-none"
+              >
+                Remove
+              </button>
+              <div class="ms-auto">
+                <button
+                  type="button"
+                  class="btn btn-secondary me-2"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">Done</button>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-      crossorigin="anonymous"
-    ></script>
-    <script src="script.js"></script>
+
+    <!-- Background Image Modal -->
+    <div
+      class="modal fade"
+      id="bgModal"
+      tabindex="-1"
+      aria-labelledby="bgModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="bg-form">
+            <div class="modal-header">
+              <h5 class="modal-title" id="bgModalLabel">
+                Customize Background
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body text-start">
+              <div class="mb-3">
+                <label for="bg-url-input" class="form-label"
+                  >Image URL or filename</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="bg-url-input"
+                  placeholder="e.g. https://example.com/bg.jpg or bg.jpg"
+                />
+              </div>
+              <div class="mb-2">
+                <label for="bg-file-input" class="form-label"
+                  >Or upload from your device</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="bg-file-input"
+                  accept="image/*"
+                />
+              </div>
+              <div id="bg-error" class="text-danger small d-none"></div>
+            </div>
+            <div class="modal-footer justify-content-between">
+              <button
+                type="button"
+                id="bg-reset-btn"
+                class="btn btn-outline-danger"
+              >
+                Reset
+              </button>
+              <div class="ms-auto">
+                <button
+                  type="button"
+                  class="btn btn-secondary me-2"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">Save</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="aphub.js"></script>
   </body>
 </html>

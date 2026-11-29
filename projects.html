@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects - Tool Tab</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-image: url("https://4kwallpapers.com/images/wallpapers/gargantua-black-2560x2560-9659.jpg");
+        --bg-overlay: rgba(15, 16, 18, 0.65);
+      }
+
+      body {
+        background-color: #202124;
+        color: #e8eaed;
+        background-image: var(--bg-image);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-color: var(--bg-overlay);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      .project-card-glass {
+        background-color: rgba(32, 33, 36, 0.9);
+        border: 1px solid #3c4043;
+        backdrop-filter: blur(10px);
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+
+      .project-card-glass:hover {
+        transform: translateY(-3px);
+        border-color: #8ab4f8;
+      }
+
+      .hero-title {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <main class="container py-5 m-auto" style="max-width: 860px">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="display-5 fw-bold mb-1 hero-title">My Projects</h1>
+          <p class="text-secondary mb-0">
+            Quick links to my web assignments and tools.
+          </p>
+        </div>
+        <a href="index.html" class="btn btn-outline-light">
+          &larr; Back to Tool Tab
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Primary Featured Card: Assignment 3 -->
+        <div class="col-12">
+          <div class="card project-card-glass shadow">
+            <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+              <div>
+                <span class="badge text-bg-primary mb-2">Assignment 3</span>
+                <h3 class="card-title fw-bold mb-2">
+                  Personal CV Website (Assignment 3)
+                </h3>
+                <p class="card-text text-secondary mb-0">
+                  Responsive online CV with email verification, collapsible career
+                  cards, certificates, and project showcase.
+                </p>
+              </div>
+              <div class="flex-shrink-0">
+                <a
+                  href="assignment3.html"
+                  class="btn btn-primary btn-lg px-4"
+                >
+                  Open Assignment 3
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Project Cards -->
+        <div class="col-md-6">
+          <div class="card project-card-glass h-100 shadow-sm">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title fw-bold mb-2">Project Charter (Digital CV)</h5>
+                <p class="card-text text-secondary small mb-3">
+                  Goals, scopes, team, primary tasks, and project timeline page
+                  linked from Assignment 3.
+                </p>
+              </div>
+              <a href="digital-cv.html" class="btn btn-outline-light btn-sm align-self-start">
+                Open Digital CV
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card project-card-glass h-100 shadow-sm">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-title fw-bold mb-2">Large Number Namer &amp; Calculator</h5>
+                <p class="card-text text-secondary small mb-3">
+                  BigInt calculator and English short-scale / Conway–Wechsler
+                  large number namer.
+                </p>
+              </div>
+              <a
+                href="large_number_namer_calculator.html"
+                class="btn btn-outline-light btn-sm align-self-start"
+              >
+                Open Calculator
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
