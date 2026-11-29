@@ -1,5 +1,5 @@
 const CORRECT_PASSWORD = "tue123@";
-const STORAGE_KEY = "tooltab_shortcuts_v5";
+const STORAGE_KEY = "tooltab_shortcuts_v6";
 const BG_STORAGE_KEY = "tooltab_custom_bg";
 const NOTES_LOCAL_KEY = "tooltab_notes_local";
 
@@ -277,7 +277,7 @@ function loadShortcuts() {
       url: "https://docs.google.com/spreadsheets/d/1E6lNBbUSZXbAllfIbsGxHOoY10rgrSbUuiVTs1W1Av8/edit?gid=635392417#gid=635392417",
     },
 
-    // Row 2
+    // Row 2 (10 shortcuts)
     { name: "VirusTotal", url: "https://www.virustotal.com/" },
     { name: "Online Python", url: "https://www.online-python.com/" },
     { name: "Padlet", url: "https://padlet.com/" },
@@ -285,6 +285,21 @@ function loadShortcuts() {
     { name: "Zalo Web", url: "https://chat.zalo.me/" },
     { name: "Cryptii", url: "https://cryptii.com/" },
     { name: "MediaFire", url: "https://www.mediafire.com/" },
+    { name: "Moto X3M", url: "https://poki.com/en/g/moto-x3m" },
+    {
+      name: "Moto X3M Spooky Land",
+      url: "https://poki.com/en/g/moto-x3m-spooky-land",
+    },
+    {
+      name: "Moto X3M 4 Winter",
+      url: "https://poki.com/en/g/moto-x3m-4-winter",
+    },
+
+    // Row 3
+    {
+      name: "Moto X3M 5 Pool Party",
+      url: "https://poki.com/en/g/moto-x3m-5-pool-party",
+    },
   ];
 }
 

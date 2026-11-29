@@ -334,12 +334,49 @@
         color: #ffffff;
       }
 
-      /* Bottom-Left Background Customize Button */
-      .bg-customize-btn {
+      /* Bottom-Left Action Dock (Bootleg ULTRAKILL stacked on top of Bootleg PvZ + Background) */
+      .bottom-left-actions {
         position: fixed;
         bottom: 18px;
         left: 18px;
         z-index: 1020;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .bottom-left-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ultrakill-launch-btn {
+        background: linear-gradient(135deg, #b91c1c, #ea580c);
+        color: #ffffff;
+        border: 1px solid rgba(250, 204, 21, 0.55);
+        border-radius: 9999px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 3px 14px rgba(220, 38, 38, 0.5);
+        transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .ultrakill-launch-btn:hover {
+        color: #ffffff;
+        filter: brightness(1.12);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 18px rgba(249, 115, 22, 0.55);
+      }
+
+      .bg-customize-btn {
         background-color: rgba(41, 42, 45, 0.92);
         color: #8ab4f8;
         border: 1px solid #3c4043;
@@ -350,12 +387,36 @@
         align-items: center;
         gap: 8px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-        transition: background-color 0.15s ease;
+        transition: background-color 0.15s ease, transform 0.15s ease;
       }
 
       .bg-customize-btn:hover {
         background-color: #35363a;
         color: #aecbfa;
+        transform: translateY(-1px);
+      }
+
+      .pvz-launch-btn {
+        background: linear-gradient(135deg, #2e7d32, #43a047);
+        color: #ffffff;
+        border: 1px solid rgba(134, 239, 172, 0.45);
+        border-radius: 9999px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 3px 12px rgba(46, 125, 50, 0.45);
+        transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .pvz-launch-btn:hover {
+        color: #ffffff;
+        filter: brightness(1.1);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 16px rgba(74, 222, 128, 0.45);
       }
 
       /* Bottom-Right Note to Self Widget */
@@ -699,21 +760,47 @@
       <!-- Shortcuts Section -->
       <div id="shortcuts-grid" class="shortcuts-grid"></div>
 
-      <!-- Customize Background Button (Bottom-Left) -->
-      <button
-        type="button"
-        id="open-bg-modal-btn"
-        class="bg-customize-btn"
-        data-bs-toggle="modal"
-        data-bs-target="#bgModal"
-      >
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
-          <path
-            d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293z"
-          />
-        </svg>
-        Background
-      </button>
+      <!-- Bottom-Left Dock: Bootleg ULTRAKILL on top of Bootleg PvZ + Background Button -->
+      <div class="bottom-left-actions">
+        <a
+          href="ultrakill.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ultrakill-launch-btn"
+          title="Play MEGAKILL (Bootleg ULTRAKILL)"
+        >
+          <span aria-hidden="true">⚡</span>
+          Bootleg ULTRAKILL
+        </a>
+
+        <div class="bottom-left-row">
+          <a
+            href="pvz.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pvz-launch-btn"
+            title="Play Plantz vs Zomboz (Bootleg PvZ)"
+          >
+            <span aria-hidden="true">🌻</span>
+            Bootleg PvZ
+          </a>
+
+          <button
+            type="button"
+            id="open-bg-modal-btn"
+            class="bg-customize-btn"
+            data-bs-toggle="modal"
+            data-bs-target="#bgModal"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293z"
+              />
+            </svg>
+            Background
+          </button>
+        </div>
+      </div>
 
       <!-- Note to Self Widget (Bottom-Right) -->
       <aside class="notes-widget" aria-label="Note to self">

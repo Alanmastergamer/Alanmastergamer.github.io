@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects - Tool Tab</title>
+    <title>My Projects — Padlet Wall</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -11,132 +11,1183 @@
     <style>
       :root {
         --bg-image: url("https://4kwallpapers.com/images/wallpapers/gargantua-black-2560x2560-9659.jpg");
-        --bg-overlay: rgba(15, 16, 18, 0.65);
+        --bg-overlay: rgba(13, 15, 20, 0.72);
+        --padlet-cols: 4;
+      }
+
+      * {
+        box-sizing: border-box;
       }
 
       body {
-        background-color: #202124;
+        background-color: #14161b;
         color: #e8eaed;
         background-image: var(--bg-image);
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
         background-repeat: no-repeat;
+        min-height: 100vh;
         position: relative;
       }
 
+      /* Dark overlay + subtle Padlet dot-board texture */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
         background-color: var(--bg-overlay);
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
         z-index: 0;
         pointer-events: none;
       }
 
-      main {
+      .page-shell {
         position: relative;
         z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
 
-      .project-card-glass {
-        background-color: rgba(32, 33, 36, 0.9);
+      /* Sticky Padlet-Style Board Header */
+      .board-header {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background-color: rgba(24, 26, 32, 0.88);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(14px);
+        padding: 14px 24px;
+      }
+
+      .board-header-inner {
+        max-width: 1840px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .board-top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .board-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .board-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+        flex-shrink: 0;
+      }
+
+      .board-title {
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .board-count-pill {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        background-color: rgba(138, 180, 248, 0.16);
+        color: #8ab4f8;
+        border: 1px solid rgba(138, 180, 248, 0.3);
+      }
+
+      .board-subtitle {
+        font-size: 0.84rem;
+        color: #9aa0a6;
+        margin: 0;
+      }
+
+      .board-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .board-search-wrap {
+        position: relative;
+        width: 240px;
+        max-width: 100%;
+      }
+
+      .board-search-input {
+        width: 100%;
+        height: 36px;
+        background-color: rgba(15, 17, 22, 0.9);
         border: 1px solid #3c4043;
-        backdrop-filter: blur(10px);
-        transition: transform 0.15s ease, border-color 0.15s ease;
+        border-radius: 9999px;
+        color: #e8eaed;
+        font-size: 0.85rem;
+        padding: 0 32px 0 34px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
 
-      .project-card-glass:hover {
-        transform: translateY(-3px);
+      .board-search-input:focus {
         border-color: #8ab4f8;
+        box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.15);
       }
 
-      .hero-title {
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      .board-search-icon {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9aa0a6;
+        pointer-events: none;
+      }
+
+      .board-search-clear {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #9aa0a6;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .board-search-clear:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .control-pill-group {
+        display: inline-flex;
+        background-color: rgba(15, 17, 22, 0.85);
+        border: 1px solid #3c4043;
+        border-radius: 9999px;
+        padding: 2px;
+      }
+
+      .control-pill-btn {
+        border: none;
+        background: transparent;
+        color: #bdc1c6;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .control-pill-btn:hover {
+        color: #ffffff;
+      }
+
+      .control-pill-btn.active {
+        background-color: #8ab4f8;
+        color: #14161b;
+      }
+
+      /* Category Filter Row */
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-chip {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: rgba(255, 255, 255, 0.05);
+        color: #d2d6dc;
+        border-radius: 9999px;
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .filter-chip:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .filter-chip.active {
+        background-color: #ffffff;
+        color: #14161b;
+        border-color: #ffffff;
+        font-weight: 700;
+      }
+
+      /* Really Big Padlet Wall Canvas */
+      .board-canvas {
+        width: 100%;
+        max-width: 1840px;
+        margin: 0 auto;
+        padding: 24px 24px 64px;
+        flex: 1;
+      }
+
+      /* MODE 1: Padlet Wall (True Multi-Column Masonry) */
+      .padlet-wall.layout-masonry {
+        column-count: var(--padlet-cols);
+        column-gap: 18px;
+      }
+
+      .padlet-wall.layout-masonry .padlet-card {
+        display: inline-block;
+        width: 100%;
+        margin-bottom: 18px;
+        break-inside: avoid;
+      }
+
+      /* MODE 2: Uniform Big Grid */
+      .padlet-wall.layout-grid {
+        display: grid;
+        grid-template-columns: repeat(var(--padlet-cols), minmax(0, 1fr));
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .padlet-wall.layout-grid .padlet-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      /* Responsive column scaling */
+      @media (max-width: 1440px) {
+        .padlet-wall.layout-masonry {
+          column-count: min(var(--padlet-cols), 4);
+        }
+        .padlet-wall.layout-grid {
+          grid-template-columns: repeat(min(var(--padlet-cols), 4), minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 1120px) {
+        .padlet-wall.layout-masonry {
+          column-count: min(var(--padlet-cols), 3);
+        }
+        .padlet-wall.layout-grid {
+          grid-template-columns: repeat(min(var(--padlet-cols), 3), minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 780px) {
+        .padlet-wall.layout-masonry {
+          column-count: 2;
+        }
+        .padlet-wall.layout-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .board-canvas {
+          padding: 16px 14px 48px;
+        }
+        .board-header {
+          padding: 12px 14px;
+        }
+      }
+      @media (max-width: 520px) {
+        .padlet-wall.layout-masonry {
+          column-count: 1;
+        }
+        .padlet-wall.layout-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Padlet Card Styling */
+      .padlet-card {
+        background-color: rgba(30, 33, 41, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+        backdrop-filter: blur(10px);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        position: relative;
+      }
+
+      .padlet-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+        border-color: var(--card-accent, #8ab4f8);
+      }
+
+      .padlet-ribbon {
+        height: 5px;
+        width: 100%;
+        background-color: var(--card-accent, #8ab4f8);
+      }
+
+      .padlet-cover {
+        position: relative;
+        width: 100%;
+        height: 150px;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--card-accent, #8ab4f8) 28%, #1a1d24),
+          rgba(20, 22, 27, 0.95)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .padlet-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.28s ease;
+      }
+
+      .padlet-card:hover .padlet-cover img {
+        transform: scale(1.04);
+      }
+
+      .padlet-cover-icon {
+        font-size: 3.2rem;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+        user-select: none;
+      }
+
+      .padlet-pin-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: rgba(15, 17, 22, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #facc15;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        backdrop-filter: blur(6px);
+      }
+
+      .padlet-status-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: rgba(15, 17, 22, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #e8eaed;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 3px 9px;
+        border-radius: 9999px;
+        backdrop-filter: blur(6px);
+      }
+
+      .padlet-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .padlet-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.75rem;
+        color: #9aa0a6;
+      }
+
+      .padlet-category {
+        font-weight: 700;
+        color: var(--card-accent, #8ab4f8);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .padlet-title {
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      .padlet-desc {
+        font-size: 0.88rem;
+        color: #c4c9d1;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .padlet-highlights {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.82rem;
+        color: #aeb5bf;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .padlet-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 2px;
+      }
+
+      .padlet-tag {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #cbd5e1;
+        font-size: 0.72rem;
+        padding: 2px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .padlet-tag:hover {
+        background-color: rgba(138, 180, 248, 0.22);
+        color: #ffffff;
+      }
+
+      .padlet-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .padlet-open-btn {
+        background-color: var(--card-accent, #8ab4f8);
+        color: #111318;
+        font-weight: 700;
+        font-size: 0.82rem;
+        padding: 6px 14px;
+        border-radius: 9px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: filter 0.15s ease, transform 0.15s ease;
+      }
+
+      .padlet-open-btn:hover {
+        color: #111318;
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+      }
+
+      .padlet-secondary-btn {
+        background-color: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #e8eaed;
+        font-weight: 600;
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        border-radius: 9px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: background-color 0.15s ease;
+      }
+
+      .padlet-secondary-btn:hover {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 64px 20px;
+        background-color: rgba(30, 33, 41, 0.82);
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        border-radius: 18px;
+        max-width: 520px;
+        margin: 32px auto;
       }
     </style>
   </head>
-  <body class="d-flex flex-column min-vh-100">
-    <main class="container py-5 m-auto" style="max-width: 860px">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <h1 class="display-5 fw-bold mb-1 hero-title">My Projects</h1>
-          <p class="text-secondary mb-0">
-            Quick links to my web assignments and tools.
-          </p>
-        </div>
-        <a href="index.html" class="btn btn-outline-light">
-          &larr; Back to Tool Tab
-        </a>
-      </div>
-
-      <div class="row g-4">
-        <!-- Primary Featured Card: Assignment 3 -->
-        <div class="col-12">
-          <div class="card project-card-glass shadow">
-            <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+  <body>
+    <div class="page-shell">
+      <!-- Sticky Padlet Board Header -->
+      <header class="board-header">
+        <div class="board-header-inner">
+          <div class="board-top-row">
+            <div class="board-brand">
+              <div class="board-logo" id="board-logo" aria-hidden="true">📌</div>
               <div>
-                <span class="badge text-bg-primary mb-2">Assignment 3</span>
-                <h3 class="card-title fw-bold mb-2">
-                  Personal CV Website (Assignment 3)
-                </h3>
-                <p class="card-text text-secondary mb-0">
-                  Responsive online CV with email verification, collapsible career
-                  cards, certificates, and project showcase.
+                <h1 class="board-title">
+                  <span id="board-title-text">My Projects</span>
+                  <span class="board-count-pill" id="project-count">0 projects</span>
+                </h1>
+                <p class="board-subtitle" id="board-subtitle-text">
+                  Padlet-style wall of all my websites, tools, games, and assignments.
                 </p>
               </div>
-              <div class="flex-shrink-0">
-                <a
-                  href="assignment3.html"
-                  class="btn btn-primary btn-lg px-4"
+            </div>
+
+            <div class="board-controls">
+              <!-- Live Search -->
+              <div class="board-search-wrap" id="search-wrap">
+                <svg
+                  class="board-search-icon"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
                 >
-                  Open Assignment 3
-                </a>
+                  <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                  />
+                </svg>
+                <input
+                  type="text"
+                  id="board-search"
+                  class="board-search-input"
+                  placeholder="Search projects or tags..."
+                  aria-label="Search projects"
+                />
+                <button
+                  type="button"
+                  id="board-search-clear"
+                  class="board-search-clear d-none"
+                  title="Clear search"
+                >
+                  ×
+                </button>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Secondary Project Cards -->
-        <div class="col-md-6">
-          <div class="card project-card-glass h-100 shadow-sm">
-            <div class="card-body p-4 d-flex flex-column justify-content-between">
-              <div>
-                <h5 class="card-title fw-bold mb-2">Project Charter (Digital CV)</h5>
-                <p class="card-text text-secondary small mb-3">
-                  Goals, scopes, team, primary tasks, and project timeline page
-                  linked from Assignment 3.
-                </p>
+              <!-- Layout Switcher (Wall vs Grid) -->
+              <div class="control-pill-group" role="group" aria-label="Layout mode">
+                <button
+                  type="button"
+                  class="control-pill-btn active"
+                  data-layout="masonry"
+                >
+                  Wall
+                </button>
+                <button
+                  type="button"
+                  class="control-pill-btn"
+                  data-layout="grid"
+                >
+                  Grid
+                </button>
               </div>
-              <a href="digital-cv.html" class="btn btn-outline-light btn-sm align-self-start">
-                Open Digital CV
+
+              <!-- Column Density Switcher -->
+              <div class="control-pill-group d-none d-lg-inline-flex" role="group" aria-label="Columns">
+                <button type="button" class="control-pill-btn" data-cols="3">3 col</button>
+                <button type="button" class="control-pill-btn active" data-cols="4">4 col</button>
+                <button type="button" class="control-pill-btn" data-cols="5">5 col</button>
+              </div>
+
+              <!-- Back Button -->
+              <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                &larr; Tool Tab
               </a>
             </div>
           </div>
-        </div>
 
-        <div class="col-md-6">
-          <div class="card project-card-glass h-100 shadow-sm">
-            <div class="card-body p-4 d-flex flex-column justify-content-between">
-              <div>
-                <h5 class="card-title fw-bold mb-2">Large Number Namer &amp; Calculator</h5>
-                <p class="card-text text-secondary small mb-3">
-                  BigInt calculator and English short-scale / Conway–Wechsler
-                  large number namer.
-                </p>
-              </div>
-              <a
-                href="large_number_namer_calculator.html"
-                class="btn btn-outline-light btn-sm align-self-start"
-              >
-                Open Calculator
-              </a>
-            </div>
-          </div>
+          <!-- Auto-Generated Category Filters -->
+          <div class="filter-bar" id="filter-bar"></div>
         </div>
-      </div>
-    </main>
+      </header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <!-- Big Padlet Wall -->
+      <main class="board-canvas">
+        <div id="padlet-wall" class="padlet-wall layout-masonry"></div>
+        <div id="empty-state" class="empty-state d-none">
+          <div style="font-size: 2.2rem" class="mb-2">🔍</div>
+          <h5 class="fw-bold mb-1">No matching projects</h5>
+          <p class="text-secondary small mb-3">
+            Try clearing your search or switching back to "All".
+          </p>
+          <button type="button" id="reset-filters-btn" class="btn btn-primary btn-sm rounded-pill px-3">
+            Show all projects
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      /* =========================================================================
+         1. BOARD SETTINGS — Edit these to customize your Padlet wall look & feel
+         ========================================================================= */
+      const BOARD_CONFIG = {
+        logo: "📌",
+        title: "My Projects",
+        subtitle:
+          "Big Padlet-style wall of all my websites, browser games, calculators, and assignments.",
+        defaultLayout: "masonry", // "masonry" (Padlet Wall) or "grid" (Even Rows)
+        defaultColumns: 4,        // 3, 4, or 5 columns on desktop
+        showSearch: true,         // true or false
+        showFilters: true,        // true or false
+        backgroundImage:
+          "https://4kwallpapers.com/images/wallpapers/gargantua-black-2560x2560-9659.jpg",
+      };
+
+      /* =========================================================================
+         2. PROJECTS LIST — Add, edit, or reorder your projects right here!
+
+         Available options for each project object:
+         - title          (required): Card title
+         - description    (required): Short summary shown on the card
+         - url            (required): Link to the HTML file or external website
+         - category       (optional): Used to auto-build the top filter buttons
+         - status         (optional): Small pill in the top-right (e.g. "Live", "Game", "WIP")
+         - color          (optional): Hex accent color for ribbon, border hover & button
+         - icon           (optional): Emoji shown on the cover (and fallback if image fails)
+         - image          (optional): Local path (e.g. "images/project_1.png") or image URL
+         - highlights     (optional): Array of bullet points for Padlet-style detail notes
+         - tags           (optional): Array of clickable tag pills
+         - date           (optional): Year or date string
+         - pinned         (optional): true puts the card first with a Pinned badge
+         - openLabel      (optional): Custom main button text (defaults to "Open Project")
+         - openInNewTab   (optional): true or false (defaults to false for local pages)
+         - secondaryUrl   (optional): Extra link button (e.g. GitHub source or companion page)
+         - secondaryLabel (optional): Text for the extra link button
+         ========================================================================= */
+      const PROJECTS = [
+        {
+          title: "MEGAKILL (Bootleg ULTRAKILL)",
+          description:
+            "Fast-paced 2D arena shooter inspired by ULTRAKILL with 50 waves, 5 unique Boss fights (every 10 waves), and 5 interactive Puzzle Rounds (every 5 waves).",
+          highlights: [
+            "Slide, Ground Slam (+Slam Storage jump), Dash i-frames & Double Jump",
+            "Pistol (+Coin Toss Ricoshot) & Shotgun (+Core Eject & Projectile Boost)",
+            "Feedbacker Punch & Parry that deflects enemy orbs back at 2x speed",
+          ],
+          url: "ultrakill.html",
+          category: "Games",
+          status: "Playable",
+          color: "#ef4444",
+          icon: "⚡",
+          tags: ["HTML5 Canvas", "JavaScript", "Game", "ULTRAKILL"],
+          date: "2026",
+          pinned: true,
+          openLabel: "Play MEGAKILL",
+          openInNewTab: false,
+        },
+        {
+          title: "Plantz vs Zomboz (Bootleg PvZ)",
+          description:
+            "A playable 2D bootleg Plants vs. Zombies tower-defense game built from scratch in HTML5 Canvas with Web Audio sound effects.",
+          highlights: [
+            "6 plants: Sunbud, Pea Guy, Snow Pea, Nut Wall, Cherry Boom & Double Pea",
+            "5 zombie types, working lawnmowers, 10 waves + Endless Mode",
+            "2x speed toggle, Auto-Sun option, and keyboard shortcuts (1–6, S)",
+          ],
+          url: "pvz.html",
+          category: "Games",
+          status: "Playable",
+          color: "#4ade80",
+          icon: "🌻",
+          tags: ["HTML5 Canvas", "JavaScript", "Game", "PvZ"],
+          date: "2026",
+          pinned: true,
+          openLabel: "Play Game",
+          openInNewTab: false,
+        },
+        {
+          title: "Personal CV Website (Assignment 3)",
+          description:
+            "Responsive personal portfolio and CV website built for FUNiX Assignment 03 with interactive email validation and expandable sections.",
+          highlights: [
+            "Email verification form to unlock personal contact details",
+            "Collapsible View More / View Less career & skills cards",
+            "Full desktop, tablet, and mobile responsive media queries",
+          ],
+          url: "assignment3.html",
+          secondaryUrl: "digital-cv.html",
+          secondaryLabel: "Digital CV",
+          category: "Assignments",
+          status: "Assignment 3",
+          color: "#60a5fa",
+          icon: "📄",
+          image: "images/project_1.png",
+          tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5", "FUNiX"],
+          date: "Assignment 03",
+          pinned: true,
+          openLabel: "Open Assignment 3",
+        },
+        {
+          title: "Tool Tab (Main Dashboard)",
+          description:
+            "My custom dark-mode browser New Tab replacement with a Chrome-style omnibox, bookmarks bar, unlimited 10-per-row shortcuts, and cloud notes.",
+          highlights: [
+            "Password gate with full-screen red lockout screen",
+            "Firebase Realtime Database sync for Note to Self across PCs",
+            "Custom Gargantua wallpaper + live background uploader",
+          ],
+          url: "index.html",
+          category: "Web Apps",
+          status: "Main Hub",
+          color: "#a78bfa",
+          icon: "🚀",
+          tags: ["Bootstrap 5", "Firebase", "LocalStorage", "Dashboard"],
+          date: "2026",
+          pinned: true,
+          openLabel: "Open Tool Tab",
+        },
+        {
+          title: "REALLY Large Number Namer & Calculator",
+          description:
+            "Arbitrary-precision BigInt calculator and number namer using the English short scale and Conway–Wechsler Latin prefix system.",
+          highlights: [
+            "Names numbers way past a googol & symbolic googolplex towers",
+            "Supports decimals (. or ,), √, ∛, powers, factorials up to 20,000!",
+            "Built-in math symbol click-to-insert sidebar",
+          ],
+          url: "large_number_namer_calculator.html",
+          category: "Tools",
+          status: "Live",
+          color: "#facc15",
+          icon: "🔢",
+          tags: ["BigInt", "Math", "Calculator", "JavaScript"],
+          date: "2026",
+          openLabel: "Open Calculator",
+        },
+        {
+          title: "Project Charter — Digital CV",
+          description:
+            "Five-section Project Charter dashboard covering Goals, Scopes (IN/OUT), Team, Primary Objectives, and Milestone Timeline.",
+          highlights: [
+            "CSS Grid multi-panel layout on desktop",
+            "Reordered single-column responsive view on tablet & mobile",
+          ],
+          url: "digital-cv.html",
+          secondaryUrl: "assignment3.html",
+          secondaryLabel: "Assignment 3",
+          category: "Assignments",
+          status: "Charter",
+          color: "#38bdf8",
+          icon: "🧭",
+          image: "images/project_2.png",
+          tags: ["CSS Grid", "Bootstrap Icons", "Responsive"],
+          date: "FUNiX",
+          openLabel: "Open Charter",
+        },
+        {
+          title: "Ridge Regression Lab 4 (ML Notebook)",
+          description:
+            "Jupyter Notebook exploring polynomial regression overfitting, L2 Ridge regularization with scikit-learn, and 10-fold cross-validation on housing prices.",
+          highlights: [
+            "Degree-15 polynomial feature scaling with StandardScaler",
+            "Manual k-fold cross-validation loop across logspace L2 penalties",
+          ],
+          url: "https://github.com/Alanmastergamer/Alanmastergamer.github.io/blob/main/%5BVN%5DLab-4.ipynb",
+          secondaryUrl: "[VN]Lab-4.ipynb",
+          secondaryLabel: "Download .ipynb",
+          category: "Data & ML",
+          status: "Notebook",
+          color: "#fb923c",
+          icon: "📈",
+          tags: ["Python", "Jupyter", "scikit-learn", "Machine Learning"],
+          date: "Lab 4",
+          openLabel: "View on GitHub",
+          openInNewTab: true,
+        },
+        {
+          title: "Custom Icon Reference Sheet",
+          description:
+            "Visual cheatsheet displaying all custom font-icon classes from css/font.css used across the CV and project pages.",
+          url: "icon-list.html",
+          category: "Tools",
+          status: "Reference",
+          color: "#2dd4bf",
+          icon: "🎨",
+          tags: ["CSS", "Icons", "Reference"],
+          date: "Utility",
+          openLabel: "View Icons",
+        },
+        {
+          title: "GitHub Repository (Source Code)",
+          description:
+            "Full source repository for Alanmastergamer.github.io containing all HTML pages, scripts, stylesheets, assets, and notebooks.",
+          url: "https://github.com/Alanmastergamer/Alanmastergamer.github.io/tree/main",
+          category: "Web Apps",
+          status: "Repo",
+          color: "#f472b6",
+          icon: "💻",
+          tags: ["GitHub Pages", "Source Code", "Open"],
+          date: "Main Branch",
+          openLabel: "Open GitHub",
+          openInNewTab: true,
+        },
+
+        /* =======================================================================
+           COPY & UNCOMMENT THIS TEMPLATE TO ADD A NEW PROJECT CARD ANYTIME:
+           =======================================================================
+        {
+          title: "My New Awesome Project",
+          description: "Write a short description of what this project does.",
+          highlights: [
+            "Feature 1",
+            "Feature 2",
+          ],
+          url: "my-new-page.html",          // or "https://..."
+          secondaryUrl: "",                 // optional second button link
+          secondaryLabel: "Source",         // optional second button label
+          category: "Web Apps",             // creates/joins a filter pill automatically
+          status: "WIP",                    // "Live", "Game", "WIP", "Demo", etc.
+          color: "#f87171",                 // any hex color
+          icon: "✨",                       // emoji fallback for cover banner
+          image: "",                        // optional: "images/screenshot.png" or URL
+          tags: ["HTML", "JS"],
+          date: "2026",
+          pinned: false,
+          openLabel: "Open Project",
+          openInNewTab: false,
+        },
+        */
+      ];
+
+      /* =========================================================================
+         3. BOARD RENDERER (No edits needed below unless customizing behavior)
+         ========================================================================= */
+      const wallEl = document.getElementById("padlet-wall");
+      const emptyStateEl = document.getElementById("empty-state");
+      const filterBarEl = document.getElementById("filter-bar");
+      const searchInputEl = document.getElementById("board-search");
+      const searchClearEl = document.getElementById("board-search-clear");
+      const searchWrapEl = document.getElementById("search-wrap");
+      const projectCountEl = document.getElementById("project-count");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+      let activeCategory = "All";
+      let searchQuery = "";
+      let activeLayout = BOARD_CONFIG.defaultLayout || "masonry";
+      let activeCols = BOARD_CONFIG.defaultColumns || 4;
+
+      function initBoard() {
+        document.getElementById("board-logo").textContent = BOARD_CONFIG.logo || "📌";
+        document.getElementById("board-title-text").textContent = BOARD_CONFIG.title || "My Projects";
+        document.getElementById("board-subtitle-text").textContent = BOARD_CONFIG.subtitle || "";
+
+        if (BOARD_CONFIG.backgroundImage) {
+          document.documentElement.style.setProperty(
+            "--bg-image",
+            `url("${BOARD_CONFIG.backgroundImage.replace(/"/g, '\\"')}")`
+          );
+        }
+
+        if (!BOARD_CONFIG.showSearch) {
+          searchWrapEl.classList.add("d-none");
+        }
+        if (!BOARD_CONFIG.showFilters) {
+          filterBarEl.classList.add("d-none");
+        }
+
+        applyLayout(activeLayout);
+        applyColumns(activeCols);
+        renderFilters();
+        renderWall();
+      }
+
+      function applyLayout(layout) {
+        activeLayout = layout;
+        wallEl.classList.toggle("layout-masonry", layout === "masonry");
+        wallEl.classList.toggle("layout-grid", layout === "grid");
+        document.querySelectorAll("[data-layout]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.layout === layout);
+        });
+      }
+
+      function applyColumns(cols) {
+        activeCols = Number(cols);
+        document.documentElement.style.setProperty("--padlet-cols", String(activeCols));
+        document.querySelectorAll("[data-cols]").forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.cols) === activeCols);
+        });
+      }
+
+      function renderFilters() {
+        const categories = [
+          "All",
+          ...Array.from(new Set(PROJECTS.map((p) => p.category || "Other"))),
+        ];
+        filterBarEl.innerHTML = "";
+        categories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-chip" + (cat === activeCategory ? " active" : "");
+          const count =
+            cat === "All"
+              ? PROJECTS.length
+              : PROJECTS.filter((p) => (p.category || "Other") === cat).length;
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener("click", () => {
+            activeCategory = cat;
+            renderFilters();
+            renderWall();
+          });
+          filterBarEl.appendChild(btn);
+        });
+      }
+
+      function getFilteredProjects() {
+        const q = searchQuery.trim().toLowerCase();
+        return PROJECTS.slice()
+          .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
+          .filter((p) => {
+            const cat = p.category || "Other";
+            if (activeCategory !== "All" && cat !== activeCategory) return false;
+            if (!q) return true;
+            const haystack = [
+              p.title,
+              p.description,
+              cat,
+              p.status,
+              p.date,
+              ...(p.tags || []),
+              ...(p.highlights || []),
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            return haystack.includes(q);
+          });
+      }
+
+      function buildCard(project) {
+        const card = document.createElement("article");
+        card.className = "padlet-card";
+        card.style.setProperty("--card-accent", project.color || "#8ab4f8");
+
+        // Top color ribbon
+        const ribbon = document.createElement("div");
+        ribbon.className = "padlet-ribbon";
+        card.appendChild(ribbon);
+
+        // Cover banner (image with automatic fallback to emoji icon)
+        const cover = document.createElement("div");
+        cover.className = "padlet-cover";
+
+        const fallbackIcon = () => {
+          cover.innerHTML = "";
+          const iconSpan = document.createElement("span");
+          iconSpan.className = "padlet-cover-icon";
+          iconSpan.textContent = project.icon || "📁";
+          cover.appendChild(iconSpan);
+          attachCoverBadges();
+        };
+
+        const attachCoverBadges = () => {
+          if (project.pinned) {
+            const pin = document.createElement("span");
+            pin.className = "padlet-pin-badge";
+            pin.textContent = "★ Pinned";
+            cover.appendChild(pin);
+          }
+          if (project.status) {
+            const status = document.createElement("span");
+            status.className = "padlet-status-badge";
+            status.textContent = project.status;
+            cover.appendChild(status);
+          }
+        };
+
+        if (project.image) {
+          const img = document.createElement("img");
+          img.src = project.image;
+          img.alt = project.title;
+          img.loading = "lazy";
+          img.onerror = fallbackIcon;
+          cover.appendChild(img);
+          attachCoverBadges();
+        } else {
+          fallbackIcon();
+        }
+        card.appendChild(cover);
+
+        // Card Body
+        const body = document.createElement("div");
+        body.className = "padlet-body";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "padlet-meta-row";
+        const catSpan = document.createElement("span");
+        catSpan.className = "padlet-category";
+        catSpan.textContent = project.category || "Project";
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = project.date || "";
+        metaRow.appendChild(catSpan);
+        metaRow.appendChild(dateSpan);
+        body.appendChild(metaRow);
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "padlet-title";
+        titleEl.textContent = project.title;
+        body.appendChild(titleEl);
+
+        if (project.description) {
+          const descEl = document.createElement("p");
+          descEl.className = "padlet-desc";
+          descEl.textContent = project.description;
+          body.appendChild(descEl);
+        }
+
+        if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+          const ul = document.createElement("ul");
+          ul.className = "padlet-highlights";
+          project.highlights.forEach((h) => {
+            const li = document.createElement("li");
+            li.textContent = h;
+            ul.appendChild(li);
+          });
+          body.appendChild(ul);
+        }
+
+        if (Array.isArray(project.tags) && project.tags.length > 0) {
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "padlet-tags";
+          project.tags.forEach((tag) => {
+            const tagBtn = document.createElement("button");
+            tagBtn.type = "button";
+            tagBtn.className = "padlet-tag";
+            tagBtn.textContent = `#${tag}`;
+            tagBtn.title = `Filter by "${tag}"`;
+            tagBtn.addEventListener("click", () => {
+              searchQuery = tag;
+              searchInputEl.value = tag;
+              searchClearEl.classList.remove("d-none");
+              renderWall();
+            });
+            tagsWrap.appendChild(tagBtn);
+          });
+          body.appendChild(tagsWrap);
+        }
+
+        // Action Buttons
+        const actions = document.createElement("div");
+        actions.className = "padlet-actions";
+
+        const openLink = document.createElement("a");
+        openLink.className = "padlet-open-btn";
+        openLink.href = project.url;
+        if (project.openInNewTab) {
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+        }
+        openLink.textContent = project.openLabel || "Open Project";
+        actions.appendChild(openLink);
+
+        if (project.secondaryUrl) {
+          const secLink = document.createElement("a");
+          secLink.className = "padlet-secondary-btn";
+          secLink.href = project.secondaryUrl;
+          if (/^https?:\/\//i.test(project.secondaryUrl)) {
+            secLink.target = "_blank";
+            secLink.rel = "noopener noreferrer";
+          }
+          secLink.textContent = project.secondaryLabel || "More";
+          actions.appendChild(secLink);
+        }
+
+        body.appendChild(actions);
+        card.appendChild(body);
+        return card;
+      }
+
+      function renderWall() {
+        const items = getFilteredProjects();
+        wallEl.innerHTML = "";
+        projectCountEl.textContent = `${items.length} ${
+          items.length === 1 ? "project" : "projects"
+        }`;
+
+        if (items.length === 0) {
+          emptyStateEl.classList.remove("d-none");
+          return;
+        }
+        emptyStateEl.classList.add("d-none");
+
+        items.forEach((proj) => {
+          wallEl.appendChild(buildCard(proj));
+        });
+      }
+
+      // Event Listeners
+      document.querySelectorAll("[data-layout]").forEach((btn) => {
+        btn.addEventListener("click", () => applyLayout(btn.dataset.layout));
+      });
+
+      document.querySelectorAll("[data-cols]").forEach((btn) => {
+        btn.addEventListener("click", () => applyColumns(btn.dataset.cols));
+      });
+
+      searchInputEl.addEventListener("input", () => {
+        searchQuery = searchInputEl.value;
+        searchClearEl.classList.toggle("d-none", searchQuery.length === 0);
+        renderWall();
+      });
+
+      searchClearEl.addEventListener("click", () => {
+        searchQuery = "";
+        searchInputEl.value = "";
+        searchClearEl.classList.add("d-none");
+        renderWall();
+        searchInputEl.focus();
+      });
+
+      resetFiltersBtn.addEventListener("click", () => {
+        activeCategory = "All";
+        searchQuery = "";
+        searchInputEl.value = "";
+        searchClearEl.classList.add("d-none");
+        renderFilters();
+        renderWall();
+      });
+
+      initBoard();
+    </script>
   </body>
 </html>
