@@ -2,7 +2,7 @@
 <html lang="en" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>MEGAKILL — 50-Wave Bootleg ULTRAKILL</title>
     <style>
       * {
@@ -11,16 +11,31 @@
         -webkit-user-select: none;
       }
 
+      html,
+      body {
+        overscroll-behavior: none;
+      }
+
       body {
         margin: 0;
         min-height: 100vh;
+        min-height: 100dvh;
         background: radial-gradient(circle at top, #280a0d 0%, #09090d 72%);
         color: #f8fafc;
         font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 12px 14px 22px;
+        padding: 10px 12px 18px;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .game-shell {
+        width: 100%;
+        max-width: 1020px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
       }
 
       /* Top Utility Bar */
@@ -224,6 +239,22 @@
         box-shadow: 0 0 12px rgba(249, 115, 22, 0.32);
       }
 
+      .weapon-card.whiplash {
+        border-color: rgba(34, 197, 94, 0.55);
+        background: linear-gradient(135deg, rgba(22, 163, 74, 0.16), rgba(16, 32, 22, 0.9));
+      }
+
+      .weapon-card.whiplash.active {
+        border-color: #4ade80;
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.34), rgba(16, 42, 26, 0.95));
+        box-shadow: 0 0 14px rgba(74, 222, 128, 0.48);
+      }
+
+      .weapon-card.whiplash.cooldown {
+        opacity: 0.6;
+        border-color: #3f3f46;
+      }
+
       .weapon-key {
         font-size: 0.72rem;
         font-weight: 900;
@@ -306,6 +337,8 @@
         width: 100%;
         height: auto;
         cursor: crosshair;
+        touch-action: none;
+        -webkit-touch-callout: none;
       }
 
       /* Overlays (Start, Pause, Victory, Game Over) */
@@ -489,9 +522,659 @@
       .bottom-strip code {
         color: #fca5a5;
       }
+
+      /* Top-Bar Password Slot & Cheat Toggle */
+      .cheat-pass-form {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background-color: #18181b;
+        border: 1px solid #3f3f46;
+        border-radius: 8px;
+        padding: 2px 4px 2px 8px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .cheat-pass-form:focus-within {
+        border-color: #facc15;
+        box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.2);
+      }
+
+      .cheat-pass-form.error {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+      }
+
+      .cheat-pass-input {
+        width: 96px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #f8fafc;
+        font-size: 0.76rem;
+        font-weight: 700;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      .cheat-pass-input::placeholder {
+        color: #71717a;
+        font-weight: 600;
+      }
+
+      .cheat-unlock-btn {
+        background-color: #27272a;
+        border: 1px solid #52525b;
+        color: #facc15;
+        border-radius: 6px;
+        padding: 3px 7px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .cheat-unlock-btn:hover {
+        background-color: #3f3f46;
+      }
+
+      .cheat-open-btn {
+        display: none;
+        background: linear-gradient(135deg, #ca8a04, #ea580c);
+        border: 1px solid #fde047;
+        color: #111318;
+        border-radius: 8px;
+        padding: 6px 11px;
+        font-size: 0.78rem;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+      }
+
+      .cheat-open-btn.unlocked {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .cheat-open-btn:hover {
+        filter: brightness(1.1);
+      }
+
+      /* Floating Cheat Menu Drawer inside Stage */
+      .cheat-panel {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 318px;
+        max-width: calc(100% - 24px);
+        max-height: calc(100% - 24px);
+        overflow-y: auto;
+        background: rgba(15, 16, 22, 0.94);
+        border: 2px solid #facc15;
+        border-radius: 14px;
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(10px);
+        z-index: 30;
+        padding: 12px 14px 14px;
+        display: none;
+        flex-direction: column;
+        gap: 11px;
+        text-align: left;
+      }
+
+      .cheat-panel.open {
+        display: flex;
+      }
+
+      .cheat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(250, 204, 21, 0.28);
+        padding-bottom: 8px;
+      }
+
+      .cheat-title {
+        font-size: 0.92rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: #fde047;
+        margin: 0;
+      }
+
+      .cheat-close-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #f8fafc;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cheat-close-btn:hover {
+        background: rgba(239, 68, 68, 0.35);
+      }
+
+      .cheat-section-lbl {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #a1a1aa;
+        margin-bottom: 5px;
+      }
+
+      .cheat-wave-row {
+        display: flex;
+        gap: 6px;
+      }
+
+      .cheat-wave-input {
+        flex: 1;
+        background-color: #18181b;
+        border: 1px solid #52525b;
+        border-radius: 7px;
+        color: #f8fafc;
+        font-size: 0.84rem;
+        font-weight: 800;
+        padding: 5px 9px;
+        outline: none;
+        min-width: 0;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      .cheat-wave-input:focus {
+        border-color: #facc15;
+      }
+
+      .cheat-go-btn {
+        background: linear-gradient(135deg, #eab308, #f97316);
+        color: #111318;
+        border: none;
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 0.78rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .cheat-go-btn:hover {
+        filter: brightness(1.1);
+      }
+
+      .cheat-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .cheat-chip {
+        background-color: #27272a;
+        border: 1px solid #3f3f46;
+        color: #e4e4e7;
+        border-radius: 6px;
+        padding: 3px 7px;
+        font-size: 0.69rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .cheat-chip:hover {
+        border-color: #facc15;
+        color: #fde047;
+      }
+
+      .cheat-chip.boss {
+        border-color: rgba(239, 68, 68, 0.55);
+        color: #fca5a5;
+      }
+
+      .cheat-toggle-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+
+      .cheat-toggle-btn {
+        background-color: #1f1f26;
+        border: 1px solid #3f3f46;
+        color: #d4d4d8;
+        border-radius: 8px;
+        padding: 7px 8px;
+        font-size: 0.73rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.12s ease;
+      }
+
+      .cheat-toggle-btn:hover {
+        border-color: #71717a;
+      }
+
+      .cheat-toggle-btn.on {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.28), rgba(20, 83, 45, 0.9));
+        border-color: #4ade80;
+        color: #bbf7d0;
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
+      }
+
+      .cheat-speed-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+      }
+
+      .cheat-speed-btn {
+        background-color: #1f1f26;
+        border: 1px solid #3f3f46;
+        color: #d4d4d8;
+        border-radius: 7px;
+        padding: 5px 4px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .cheat-speed-btn.on {
+        background-color: #38bdf8;
+        border-color: #7dd3fc;
+        color: #09090d;
+      }
+
+      .cheat-action-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+
+      .cheat-action-btn {
+        background-color: rgba(239, 68, 68, 0.16);
+        border: 1px solid rgba(239, 68, 68, 0.45);
+        color: #fecaca;
+        border-radius: 8px;
+        padding: 7px 8px;
+        font-size: 0.73rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .cheat-action-btn:hover {
+        background-color: rgba(239, 68, 68, 0.32);
+        color: #ffffff;
+      }
+      /* =====================================================================
+         FULLSCREEN MODE (Native Fullscreen API + iOS/Mobile Pseudo-Fullscreen)
+         ===================================================================== */
+      .game-shell:fullscreen,
+      .game-shell:-webkit-full-screen,
+      body.pseudo-fullscreen .game-shell {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: none;
+        margin: 0;
+        padding: 6px 8px;
+        padding-left: max(8px, env(safe-area-inset-left));
+        padding-right: max(8px, env(safe-area-inset-right));
+        padding-bottom: max(6px, env(safe-area-inset-bottom));
+        background: #07070b;
+        z-index: 9999;
+        overflow: hidden;
+        justify-content: flex-start;
+      }
+
+      body.pseudo-fullscreen {
+        overflow: hidden;
+        padding: 0;
+      }
+
+      body.pseudo-fullscreen .bottom-strip {
+        display: none;
+      }
+
+      .game-shell:fullscreen .top-bar,
+      .game-shell:-webkit-full-screen .top-bar,
+      body.pseudo-fullscreen .top-bar {
+        max-width: 100%;
+        margin-bottom: 4px;
+        gap: 6px;
+      }
+
+      .game-shell:fullscreen .combat-hud,
+      .game-shell:-webkit-full-screen .combat-hud,
+      body.pseudo-fullscreen .combat-hud {
+        max-width: 100%;
+        margin-bottom: 5px;
+        padding: 5px 10px;
+        gap: 8px;
+      }
+
+      .game-shell:fullscreen .stage-wrap,
+      .game-shell:-webkit-full-screen .stage-wrap,
+      body.pseudo-fullscreen .stage-wrap {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+      }
+
+      .game-shell:fullscreen #gameCanvas,
+      .game-shell:-webkit-full-screen #gameCanvas,
+      body.pseudo-fullscreen #gameCanvas {
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        aspect-ratio: 1020 / 580;
+        object-fit: contain;
+      }
+
+      /* =====================================================================
+         MOBILE ON-SCREEN TOUCH CONTROLS (Multi-Touch Overlay)
+         ===================================================================== */
+      .mobile-controls {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        display: none;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 12px 14px;
+        touch-action: none;
+      }
+
+      body.touch-on .mobile-controls {
+        display: flex;
+      }
+
+      .touch-cluster {
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .touch-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .touch-btn {
+        pointer-events: auto;
+        touch-action: none;
+        -webkit-touch-callout: none;
+        background: rgba(24, 24, 32, 0.62);
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        color: #f8fafc;
+        border-radius: 14px;
+        min-width: 56px;
+        height: 48px;
+        padding: 0 10px;
+        font-size: 0.74rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.05;
+        backdrop-filter: blur(4px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        cursor: pointer;
+        transition: transform 0.06s ease, background-color 0.06s ease;
+      }
+
+      .touch-btn.pressed,
+      .touch-btn:active {
+        transform: scale(0.93);
+        background: rgba(255, 255, 255, 0.25);
+        border-color: #ffffff;
+      }
+
+      .touch-move-pad {
+        pointer-events: auto;
+        touch-action: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 144px;
+        height: 62px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: rgba(24, 24, 32, 0.62);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+      }
+
+      .touch-move-half {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: #f8fafc;
+        pointer-events: none;
+      }
+
+      .touch-move-half:first-child {
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .touch-move-half.pressed {
+        background: rgba(56, 189, 248, 0.38);
+        color: #ffffff;
+      }
+
+      .touch-btn.fire {
+        background: rgba(220, 38, 38, 0.62);
+        border-color: rgba(252, 165, 165, 0.72);
+        min-width: 68px;
+        height: 56px;
+        font-size: 0.82rem;
+      }
+
+      .touch-btn.fire.pressed {
+        background: rgba(239, 68, 68, 0.9);
+      }
+
+      .touch-btn.alt {
+        background: rgba(202, 138, 4, 0.56);
+        border-color: rgba(253, 224, 71, 0.68);
+        color: #fef9c3;
+      }
+
+      .touch-btn.parry {
+        background: rgba(14, 165, 233, 0.56);
+        border-color: rgba(125, 211, 252, 0.75);
+        color: #e0f2fe;
+      }
+
+      .touch-btn.whip {
+        background: rgba(22, 163, 74, 0.58);
+        border-color: rgba(134, 239, 172, 0.75);
+        color: #dcfce7;
+      }
+
+      .touch-btn.jump {
+        background: rgba(99, 102, 241, 0.58);
+        border-color: rgba(165, 180, 252, 0.75);
+        min-width: 64px;
+        height: 54px;
+      }
+
+      .touch-btn.dash {
+        background: rgba(2, 132, 199, 0.55);
+        border-color: rgba(125, 211, 252, 0.7);
+        min-width: 68px;
+      }
+
+      .touch-btn.slam {
+        background: rgba(234, 88, 12, 0.55);
+        border-color: rgba(253, 186, 116, 0.7);
+        min-width: 68px;
+      }
+
+      .touch-hint-pill {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: rgba(248, 250, 252, 0.62);
+        background: rgba(9, 9, 13, 0.55);
+        padding: 2px 9px;
+        border-radius: 9999px;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      /* =====================================================================
+         RESPONSIVE MOBILE & SMALL-LANDSCAPE POLISH
+         ===================================================================== */
+      .overlay-card {
+        max-height: 94%;
+        overflow-y: auto;
+      }
+
+      @media (max-width: 900px), (max-height: 560px) {
+        body {
+          padding: 6px 6px 10px;
+        }
+        .top-bar {
+          margin-bottom: 5px;
+          gap: 5px;
+        }
+        .game-title {
+          font-size: 1rem;
+        }
+        .back-btn,
+        .hud-btn,
+        .cheat-open-btn {
+          padding: 4px 8px;
+          font-size: 0.7rem;
+        }
+        .cheat-pass-input {
+          width: 72px;
+          font-size: 0.7rem;
+        }
+        .combat-hud {
+          padding: 5px 8px;
+          margin-bottom: 5px;
+          gap: 6px;
+        }
+        .vital-group {
+          gap: 8px;
+        }
+        .bar-block {
+          min-width: 118px;
+          gap: 2px;
+        }
+        .hp-bar-track {
+          width: 120px;
+          height: 10px;
+        }
+        .stamina-pip {
+          width: 36px;
+          height: 9px;
+        }
+        .bar-label-row {
+          font-size: 0.64rem;
+        }
+        .weapon-card {
+          padding: 3px 7px;
+          gap: 5px;
+        }
+        .weapon-alt {
+          display: none;
+        }
+        .weapon-name {
+          font-size: 0.7rem;
+        }
+        .style-pill {
+          min-width: 96px;
+          padding: 3px 8px;
+          gap: 6px;
+        }
+        .style-rank {
+          font-size: 1.2rem;
+          min-width: 28px;
+        }
+        .style-score {
+          font-size: 0.74rem;
+        }
+        .style-label {
+          font-size: 0.56rem;
+        }
+        .overlay-card {
+          padding: 14px 16px;
+        }
+        .overlay-title {
+          font-size: 1.35rem;
+        }
+        .overlay-sub {
+          font-size: 0.78rem;
+          margin-bottom: 10px;
+        }
+        .controls-grid {
+          grid-template-columns: 1fr;
+          font-size: 0.7rem;
+          padding: 8px 10px;
+        }
+        .mobile-controls {
+          padding: 8px 10px;
+        }
+        .touch-btn {
+          min-width: 48px;
+          height: 42px;
+          font-size: 0.68rem;
+          border-radius: 12px;
+        }
+        .touch-btn.fire {
+          min-width: 58px;
+          height: 48px;
+        }
+        .touch-btn.jump {
+          min-width: 56px;
+          height: 48px;
+        }
+        .touch-move-pad {
+          width: 124px;
+          height: 52px;
+        }
+        .touch-btn.dash,
+        .touch-btn.slam {
+          min-width: 58px;
+        }
+        .touch-hint-pill {
+          display: none;
+        }
+        body.touch-on .bottom-strip {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
+    <div id="game-shell" class="game-shell">
     <!-- Top Header -->
     <div class="top-bar">
       <div class="brand-group">
@@ -500,8 +1183,24 @@
       </div>
 
       <div class="hud-actions">
+        <span id="map-pill" class="hud-btn" style="cursor: default; border-color: #ef4444; color: #fca5a5">MAP 1: CYBER GRIND</span>
         <span id="wave-pill" class="hud-btn" style="cursor: default">WAVE 1 / 50</span>
         <span id="enemies-pill" class="hud-btn" style="cursor: default">HOSTILES: 0</span>
+        <form id="cheat-pass-form" class="cheat-pass-form" autocomplete="off" title="Enter cheat password to unlock Wave Jumper & Cheats">
+          <input
+            type="password"
+            id="cheat-pass-input"
+            class="cheat-pass-input"
+            placeholder="Password..."
+            aria-label="Cheat password"
+          />
+          <button type="submit" class="cheat-unlock-btn">🔓</button>
+        </form>
+        <button type="button" id="cheat-open-btn" class="cheat-open-btn" title="Open / Close Cheat Menu (Hotkey: G)">
+          ⚡ CHEATS [G]
+        </button>
+        <button type="button" id="touch-toggle-btn" class="hud-btn" title="Toggle On-Screen Mobile Controls">📱 Touch</button>
+        <button type="button" id="fullscreen-btn" class="hud-btn" title="Toggle Fullscreen (PC &amp; Mobile)">⛶ Full</button>
         <button type="button" id="mute-btn" class="hud-btn">SFX: ON</button>
         <button type="button" id="pause-btn" class="hud-btn">Pause [P]</button>
         <button type="button" id="restart-btn" class="hud-btn">Restart</button>
@@ -549,6 +1248,13 @@
             <span class="weapon-alt">RMB: Core Eject</span>
           </div>
         </button>
+        <button type="button" id="arm-whiplash" class="weapon-card whiplash" title="Press R to fire the Whiplash grappling hook">
+          <span class="weapon-key" style="color: #86efac">R</span>
+          <div class="weapon-info">
+            <span class="weapon-name" style="color: #86efac">WHIPLASH</span>
+            <span id="whiplash-status" class="weapon-alt">READY</span>
+          </div>
+        </button>
       </div>
 
       <div class="style-pill">
@@ -564,6 +1270,85 @@
     <div class="stage-wrap">
       <canvas id="gameCanvas" width="1020" height="580"></canvas>
 
+      <!-- Password-Protected Cheat Menu Drawer -->
+      <aside id="cheat-panel" class="cheat-panel" aria-label="Cheat Menu">
+        <div class="cheat-header">
+          <h3 class="cheat-title">⚡ MAJOR ASSISTS / CHEATS</h3>
+          <button type="button" id="cheat-close-btn" class="cheat-close-btn" title="Close Cheat Menu">×</button>
+        </div>
+
+        <div>
+          <div class="cheat-section-lbl">Wave Jumper (1 – 999)</div>
+          <form id="cheat-wave-form" class="cheat-wave-row" autocomplete="off">
+            <input
+              type="number"
+              id="cheat-wave-input"
+              class="cheat-wave-input"
+              min="1"
+              max="999"
+              value="25"
+              placeholder="Wave #"
+            />
+            <button type="submit" class="cheat-go-btn">JUMP</button>
+          </form>
+          <div class="cheat-chips">
+            <button type="button" class="cheat-chip" data-jump-wave="1">W1</button>
+            <button type="button" class="cheat-chip" data-jump-wave="5">W5</button>
+            <button type="button" class="cheat-chip boss" data-jump-wave="10">W10 V2</button>
+            <button type="button" class="cheat-chip" data-jump-wave="11">W11</button>
+            <button type="button" class="cheat-chip boss" data-jump-wave="20">W20</button>
+            <button type="button" class="cheat-chip" data-jump-wave="21">W21</button>
+            <button type="button" class="cheat-chip boss" data-jump-wave="25">W25 TRIO</button>
+            <button type="button" class="cheat-chip boss" data-jump-wave="30">W30</button>
+            <button type="button" class="cheat-chip" data-jump-wave="31">W31</button>
+            <button type="button" class="cheat-chip boss" data-jump-wave="40">W40</button>
+            <button type="button" class="cheat-chip" data-jump-wave="41">W41</button>
+            <button type="button" class="cheat-chip boss" data-jump-wave="50">W50 KING</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="cheat-section-lbl">Cheat Toggles</div>
+          <div class="cheat-toggle-grid">
+            <button type="button" id="cheat-god" class="cheat-toggle-btn">God Mode: OFF</button>
+            <button type="button" id="cheat-inf" class="cheat-toggle-btn">Inf Stam/Coins: OFF</button>
+            <button type="button" id="cheat-nocd" class="cheat-toggle-btn">No Cooldowns: OFF</button>
+            <button type="button" id="cheat-ohk" class="cheat-toggle-btn">One-Hit Kill: OFF</button>
+            <button type="button" id="cheat-fly" class="cheat-toggle-btn" style="grid-column: span 2">
+              Moon Jump &amp; Inf Air Jump: OFF
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="cheat-section-lbl">Game Speed</div>
+          <div class="cheat-speed-row">
+            <button type="button" class="cheat-speed-btn" data-speed="0.5">0.5x</button>
+            <button type="button" class="cheat-speed-btn on" data-speed="1">1x</button>
+            <button type="button" class="cheat-speed-btn" data-speed="1.5">1.5x</button>
+            <button type="button" class="cheat-speed-btn" data-speed="2">2x</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="cheat-section-lbl">Instant Actions</div>
+          <div class="cheat-action-grid">
+            <button type="button" id="cheat-heal-btn" class="cheat-action-btn" style="border-color: #4ade80; color: #bbf7d0; background: rgba(34,197,94,0.16)">
+              +Full Heal
+            </button>
+            <button type="button" id="cheat-style-btn" class="cheat-action-btn" style="border-color: #facc15; color: #fef08a; background: rgba(250,204,21,0.16)">
+              Max ULTRAKILL
+            </button>
+            <button type="button" id="cheat-nuke-btn" class="cheat-action-btn">
+              Kill All Foes
+            </button>
+            <button type="button" id="cheat-skip-btn" class="cheat-action-btn" style="border-color: #38bdf8; color: #bae6fd; background: rgba(56,189,248,0.16)">
+              Skip Wave &rarr;
+            </button>
+          </div>
+        </div>
+      </aside>
+
       <!-- Start / Pause / Victory / Game Over Overlay -->
       <div id="overlay" class="overlay">
         <div id="overlay-card" class="overlay-card">
@@ -572,8 +1357,8 @@
           </h2>
           <p id="overlay-sub" class="overlay-sub">
             <strong>BLOOD IS FUEL.</strong> Battle through <strong>50 escalating waves</strong>:
-            a <strong>Puzzle Round</strong> every 5 waves (5, 15, 25, 35, 45) and a unique
-            <strong>Boss Fight</strong> every 10 waves (10, 20, 30, 40, 50)!
+            <strong>Puzzle Rounds</strong> (Waves 5, 15, 35, 45), <strong>Boss Fights</strong> every 10 waves,
+            and the <strong>Wave 25 Special Trio Boss</strong> (Sans, Immortal Rush E Piano &amp; V3)!
           </p>
 
           <div id="overlay-controls" class="controls-grid">
@@ -583,24 +1368,28 @@
             <div><code>F</code> / <code>E</code> <strong>Punch &amp; Parry</strong> (deflects shots + boosts pellets)</div>
             <div><code>1</code> Pistol (RMB = <strong>Coin Toss</strong>)</div>
             <div><code>2</code> Shotgun (RMB = <strong>Core Grenade</strong>)</div>
-            <div><code>Q</code> / Scroll Swap Weapon</div>
-            <div><code>P</code> / <code>Esc</code> Pause Game</div>
+            <div><code>R</code> <strong>Whiplash</strong> (Pull light foes • Zip to heavies &amp; green orbs)</div>
+            <div><code>Q</code> / Scroll Swap Weapon • <code>P</code> / <code>Esc</code> Pause</div>
           </div>
 
           <div id="wave-select-row" class="wave-select-row">
             <label for="start-wave-select"><strong>Start Checkpoint:</strong></label>
             <select id="start-wave-select" class="wave-select-input">
-              <option value="1">Wave 1 — Full 50-Wave Run</option>
-              <option value="5">Wave 5 — Puzzle: Sequence Switches</option>
-              <option value="10">Wave 10 — BOSS: Red Mirage (V2)</option>
-              <option value="15">Wave 15 — Puzzle: Parry Conduit</option>
-              <option value="20">Wave 20 — BOSS: Obsidian Warden</option>
-              <option value="25">Wave 25 — Puzzle: Slam Pressure Plates</option>
-              <option value="30">Wave 30 — BOSS: Crimson Blade</option>
-              <option value="35">Wave 35 — Puzzle: Ricoshot Relay</option>
-              <option value="40">Wave 40 — BOSS: Archangel Zero</option>
-              <option value="45">Wave 45 — Puzzle: Omega Trial</option>
-              <option value="50">Wave 50 — FINAL BOSS: Judgement King</option>
+              <option value="1">Wave 1 — Map 1: Cyber Grind (Full Run)</option>
+              <option value="5">Wave 5 — Puzzle: Sequence Switches [Map 1]</option>
+              <option value="10">Wave 10 — BOSS: Red Mirage [Map 1]</option>
+              <option value="11">Wave 11 — Map 2: Limbo Cathedral</option>
+              <option value="15">Wave 15 — Puzzle: Parry Conduit [Map 2]</option>
+              <option value="20">Wave 20 — BOSS: Obsidian Warden [Map 2]</option>
+              <option value="21">Wave 21 — Map 3: Lust Skyline</option>
+              <option value="25">Wave 25 — SPECIAL BOSS: Sans, Rush E Piano &amp; V3</option>
+              <option value="30">Wave 30 — BOSS: Crimson Blade [Map 3]</option>
+              <option value="31">Wave 31 — Map 4: Greed Pyramid</option>
+              <option value="35">Wave 35 — Puzzle: Ricoshot Relay [Map 4]</option>
+              <option value="40">Wave 40 — BOSS: Archangel Zero [Map 4]</option>
+              <option value="41">Wave 41 — Map 5: Violence Sanctum</option>
+              <option value="45">Wave 45 — Puzzle: Omega Trial [Map 5]</option>
+              <option value="50">Wave 50 — FINAL BOSS: Judgement King [Map 5]</option>
             </select>
           </div>
 
@@ -630,6 +1419,38 @@
           </div>
         </div>
       </div>
+
+      <!-- Mobile Multi-Touch Controls Overlay -->
+      <div id="mobile-controls" class="mobile-controls" aria-label="Touch Controls">
+        <!-- Left Hand: Dash, Slide/Slam, Continuous Left/Right Pad -->
+        <div class="touch-cluster">
+          <div class="touch-row">
+            <button type="button" id="t-dash" class="touch-btn dash">⚡ DASH</button>
+            <button type="button" id="t-slam" class="touch-btn slam">▼ SLIDE</button>
+          </div>
+          <div id="t-move-pad" class="touch-move-pad" aria-label="Move Left or Right">
+            <div id="t-left" class="touch-move-half">◀</div>
+            <div id="t-right" class="touch-move-half">▶</div>
+          </div>
+        </div>
+
+        <div class="touch-hint-pill">Drag screen to aim &amp; shoot • Or use Fire button (Auto-Aim)</div>
+
+        <!-- Right Hand: Parry, Whiplash, Swap, Alt, Jump, Fire -->
+        <div class="touch-cluster" style="align-items: flex-end">
+          <div class="touch-row">
+            <button type="button" id="t-swap" class="touch-btn">SWAP</button>
+            <button type="button" id="t-whip" class="touch-btn whip">🪝 WHIP</button>
+            <button type="button" id="t-parry" class="touch-btn parry">✋ PARRY</button>
+          </div>
+          <div class="touch-row">
+            <button type="button" id="t-alt" class="touch-btn alt">🪙 ALT</button>
+            <button type="button" id="t-jump" class="touch-btn jump">▲ JUMP</button>
+            <button type="button" id="t-fire" class="touch-btn fire">🔥 FIRE</button>
+          </div>
+        </div>
+      </div>
+    </div>
     </div>
 
     <!-- Bottom Quick Controls Bar -->
@@ -637,10 +1458,10 @@
       <div>
         <code>A/D</code> Move • <code>W/Space</code> Jump • <code>Shift</code> Dash •
         <code>S/C</code> Slide &amp; Ground Slam • <code>LMB</code> Shoot •
-        <code>RMB</code> Coin / Core • <code>F</code> Punch/Parry • <code>P</code> Pause
+        <code>RMB</code> Coin / Core • <code>F</code> Punch/Parry • <code>R</code> Whiplash • <code>P</code> Pause
       </div>
       <div>
-        Every 5 waves: <strong>Puzzle Round</strong> • Every 10 waves: <strong>Boss Fight</strong>
+        Every 5 waves: <strong>Puzzle</strong> • Every 10 waves: <strong>Boss &amp; New Map</strong>
       </div>
     </div>
 
@@ -660,15 +1481,196 @@
       const FLOOR_Y = 532;
       const GRAVITY = 1520;
       const MAX_WAVES = 50;
+      // Change this password anytime to update the Cheat Menu unlock code:
+      const CHEAT_PASSWORD = "tue123@";
 
-      // Arena Platforms (one-way jump-through; slam pads on them catch Ground Slams!)
-      const PLATFORMS = [
-        { x: 110, y: 416, w: 220, h: 14 },
-        { x: 690, y: 416, w: 220, h: 14 },
-        { x: 375, y: 318, w: 270, h: 14 },
-        { x: 145, y: 215, w: 175, h: 14 },
-        { x: 700, y: 215, w: 175, h: 14 },
+      // =========================================================================
+      // 5 Distinct Arena Maps (Rotates automatically every 10 waves!)
+      // =========================================================================
+      const ARENA_MAPS = [
+        {
+          id: "cyber_grind",
+          shortName: "MAP 1: CYBER GRIND",
+          fullName: "PRELUDE // CYBER GRIND",
+          skyTop: "#0b0b12",
+          skyMid: "#150911",
+          skyBot: "#220a0f",
+          gridColor: "rgba(239, 68, 68, 0.09)",
+          floorColor: "#18181f",
+          floorTrim: "#ef4444",
+          platFill: "#272733",
+          platTrim: "#38bdf8",
+          accent: "#ef4444",
+          badgeText: "#fca5a5",
+          theme: "cyber",
+          platforms: [
+            { x: 110, y: 416, w: 220, h: 14 },
+            { x: 690, y: 416, w: 220, h: 14 },
+            { x: 375, y: 318, w: 270, h: 14 },
+            { x: 145, y: 215, w: 175, h: 14 },
+            { x: 700, y: 215, w: 175, h: 14 },
+          ],
+          hookpoints: [
+            { x: 270, y: 120, r: 14 },
+            { x: 510, y: 100, r: 14 },
+            { x: 750, y: 120, r: 14 },
+          ],
+        },
+        {
+          id: "limbo_cathedral",
+          shortName: "MAP 2: LIMBO",
+          fullName: "LAYER 1 // LIMBO CATHEDRAL",
+          skyTop: "#071a19",
+          skyMid: "#0d2926",
+          skyBot: "#133a32",
+          gridColor: "rgba(52, 211, 153, 0.08)",
+          floorColor: "#142622",
+          floorTrim: "#34d399",
+          platFill: "#1d3832",
+          platTrim: "#6ee7b7",
+          accent: "#34d399",
+          badgeText: "#a7f3d0",
+          theme: "limbo",
+          platforms: [
+            { x: 70, y: 428, w: 185, h: 14 },
+            { x: 765, y: 428, w: 185, h: 14 },
+            { x: 325, y: 355, w: 370, h: 14 },
+            { x: 90, y: 242, w: 210, h: 14 },
+            { x: 720, y: 242, w: 210, h: 14 },
+            { x: 420, y: 175, w: 180, h: 14, moveAxis: "y", amp: 24, speed: 1.4 },
+          ],
+          hookpoints: [
+            { x: 210, y: 128, r: 14 },
+            { x: 510, y: 86, r: 14 },
+            { x: 810, y: 128, r: 14 },
+            { x: 510, y: 268, r: 13 },
+          ],
+        },
+        {
+          id: "lust_skyline",
+          shortName: "MAP 3: LUST",
+          fullName: "LAYER 2 // LUST SKYLINE",
+          skyTop: "#140826",
+          skyMid: "#240d40",
+          skyBot: "#3b104c",
+          gridColor: "rgba(232, 121, 249, 0.09)",
+          floorColor: "#1a1026",
+          floorTrim: "#e879f9",
+          platFill: "#2b1742",
+          platTrim: "#f472b6",
+          accent: "#e879f9",
+          badgeText: "#f5d0fe",
+          theme: "lust",
+          platforms: [
+            { x: 80, y: 432, w: 250, h: 14 },
+            { x: 690, y: 432, w: 250, h: 14 },
+            { x: 400, y: 345, w: 220, h: 14, moveAxis: "x", amp: 125, speed: 1.15 },
+            { x: 120, y: 245, w: 165, h: 14 },
+            { x: 735, y: 245, w: 165, h: 14 },
+            { x: 410, y: 185, w: 200, h: 14 },
+          ],
+          hookpoints: [
+            { x: 260, y: 130, r: 14 },
+            { x: 510, y: 102, r: 14 },
+            { x: 760, y: 130, r: 14 },
+          ],
+        },
+        {
+          id: "greed_pyramid",
+          shortName: "MAP 4: GREED",
+          fullName: "LAYER 4 // GREED PYRAMID",
+          skyTop: "#1f1206",
+          skyMid: "#3b1f09",
+          skyBot: "#5c2e0c",
+          gridColor: "rgba(250, 204, 21, 0.09)",
+          floorColor: "#26180a",
+          floorTrim: "#facc15",
+          platFill: "#3d270f",
+          platTrim: "#fbbf24",
+          accent: "#facc15",
+          badgeText: "#fef08a",
+          theme: "greed",
+          platforms: [
+            { x: 110, y: 434, w: 260, h: 14 },
+            { x: 650, y: 434, w: 260, h: 14 },
+            { x: 225, y: 336, w: 215, h: 14 },
+            { x: 580, y: 336, w: 215, h: 14 },
+            { x: 355, y: 238, w: 310, h: 14 },
+          ],
+          hookpoints: [
+            { x: 145, y: 175, r: 14 },
+            { x: 380, y: 112, r: 14 },
+            { x: 640, y: 112, r: 14 },
+            { x: 875, y: 175, r: 14 },
+          ],
+        },
+        {
+          id: "violence_sanctum",
+          shortName: "MAP 5: VIOLENCE",
+          fullName: "LAYER 7 // VIOLENCE SANCTUM",
+          skyTop: "#140406",
+          skyMid: "#29070b",
+          skyBot: "#450a12",
+          gridColor: "rgba(248, 113, 113, 0.11)",
+          floorColor: "#1c1214",
+          floorTrim: "#f87171",
+          platFill: "#2e1a1e",
+          platTrim: "#f8fafc",
+          accent: "#f43f5e",
+          badgeText: "#fecdd3",
+          theme: "violence",
+          platforms: [
+            { x: 95, y: 422, w: 185, h: 14, moveAxis: "y", amp: 28, speed: 1.5, phase: 0 },
+            { x: 740, y: 422, w: 185, h: 14, moveAxis: "y", amp: 28, speed: 1.5, phase: Math.PI },
+            { x: 350, y: 342, w: 320, h: 14 },
+            { x: 135, y: 226, w: 195, h: 14 },
+            { x: 690, y: 226, w: 195, h: 14 },
+            { x: 425, y: 158, w: 170, h: 14, moveAxis: "x", amp: 95, speed: 1.35 },
+          ],
+          hookpoints: [
+            { x: 240, y: 115, r: 14 },
+            { x: 510, y: 84, r: 14 },
+            { x: 780, y: 115, r: 14 },
+            { x: 510, y: 256, r: 13 },
+          ],
+        },
       ];
+
+      let currentMapIndex = 0;
+      let currentMap = ARENA_MAPS[0];
+      let PLATFORMS = [];
+      let HOOKPOINTS = [];
+      let mapFlashTimer = 0;
+      let mapFlashColor = "#ef4444";
+
+      function applyMapForWave(waveNum, announce = false) {
+        const nextIdx = Math.floor((Math.max(1, waveNum) - 1) / 10) % ARENA_MAPS.length;
+        const changed = nextIdx !== currentMapIndex || PLATFORMS.length === 0;
+        currentMapIndex = nextIdx;
+        currentMap = ARENA_MAPS[nextIdx];
+
+        if (changed) {
+          PLATFORMS = currentMap.platforms.map((pl) => ({
+            ...pl,
+            baseX: pl.x,
+            baseY: pl.y,
+            dx: 0,
+            dy: 0,
+          }));
+          HOOKPOINTS = currentMap.hookpoints.map((hp) => ({ ...hp }));
+
+          if (announce) {
+            mapFlashTimer = 0.45;
+            mapFlashColor = currentMap.accent;
+            spawnShockwave(W / 2, H / 2, 540, currentMap.accent, 6);
+            spawnFloatingText(W / 2, 220, `NEW MAP: ${currentMap.fullName}`, currentMap.badgeText, 22);
+          }
+        }
+        return changed;
+      }
+
+      // Initialize Map 1 geometry immediately so the title background renders properly
+      applyMapForWave(1, false);
 
       // Style Ranks
       const STYLE_RANKS = [
@@ -791,6 +1793,52 @@
           playTone(180, 270, 0.25, "sawtooth", 0.11);
           setTimeout(() => playTone(270, 360, 0.3, "sawtooth", 0.11), 150);
         },
+        whiplashThrow: () => {
+          playNoise(0.09, 0.16, 2800);
+          playTone(760, 320, 0.11, "sawtooth", 0.11);
+        },
+        whiplashLatch: () => {
+          playTone(540, 1280, 0.1, "triangle", 0.17);
+          playNoise(0.06, 0.14, 2400);
+        },
+        whiplashCancel: () => {
+          playTone(420, 210, 0.07, "sine", 0.08);
+        },
+        pianoNote: (midi, dur = 0.18, vol = 0.11) => {
+          if (!sfxEnabled || !audioCtx) return;
+          const freq = 440 * Math.pow(2, (midi - 69) / 12);
+          const now = audioCtx.currentTime;
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc1.type = "triangle";
+          osc2.type = "sine";
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.06, dur));
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + Math.max(0.06, dur));
+          osc2.stop(now + Math.max(0.06, dur));
+        },
+        blasterCharge: () => {
+          playTone(220, 880, 0.42, "sawtooth", 0.1);
+        },
+        blasterFire: () => {
+          playNoise(0.38, 0.28, 1200);
+          playTone(180, 48, 0.36, "sawtooth", 0.2);
+        },
+        telekinesis: () => {
+          playTone(340, 170, 0.22, "sine", 0.15);
+          playNoise(0.14, 0.14, 700);
+        },
+        sansBlip: () => {
+          playTone(145, 138, 0.055, "square", 0.08);
+        },
         win: () => {
           [440, 554, 659, 880, 1108].forEach((f, idx) =>
             setTimeout(() => playTone(f, f, 0.24, "triangle", 0.12), idx * 105)
@@ -816,6 +1864,19 @@
       let styleFeed = [];
       let floatingTexts = [];
       let puzzle = null; // Active puzzle round state object (or null)
+      let whiplash = null; // Active Whiplash grappling hook state
+      let wave25 = null;   // Active Wave 25 Undertale Box + Trio Boss state
+
+      const cheats = {
+        unlocked: false,
+        menuOpen: false,
+        godMode: false,
+        infResources: false,
+        noCooldowns: false,
+        oneHitKill: false,
+        moonJump: false,
+        gameSpeed: 1,
+      };
 
       let wave = 1;
       let waveBreakTimer = 0;
@@ -839,6 +1900,7 @@
       const mouse = { x: W / 2, y: H / 2, down: false };
 
       // UI Elements
+      const mapPill = document.getElementById("map-pill");
       const wavePill = document.getElementById("wave-pill");
       const enemiesPill = document.getElementById("enemies-pill");
       const muteBtn = document.getElementById("mute-btn");
@@ -854,6 +1916,8 @@
       ];
       const wepPistolBtn = document.getElementById("wep-pistol");
       const wepShotgunBtn = document.getElementById("wep-shotgun");
+      const armWhiplashBtn = document.getElementById("arm-whiplash");
+      const whiplashStatusEl = document.getElementById("whiplash-status");
       const styleRankEl = document.getElementById("style-rank");
       const styleScoreEl = document.getElementById("style-score");
 
@@ -866,6 +1930,18 @@
       const startWaveSelect = document.getElementById("start-wave-select");
       const overlayStats = document.getElementById("overlay-stats");
       const overlayBtns = document.getElementById("overlay-btns");
+      const cheatPassForm = document.getElementById("cheat-pass-form");
+      const cheatPassInput = document.getElementById("cheat-pass-input");
+      const cheatOpenBtn = document.getElementById("cheat-open-btn");
+      const cheatPanel = document.getElementById("cheat-panel");
+      const cheatCloseBtn = document.getElementById("cheat-close-btn");
+      const cheatWaveForm = document.getElementById("cheat-wave-form");
+      const cheatWaveInput = document.getElementById("cheat-wave-input");
+      const cheatGodBtn = document.getElementById("cheat-god");
+      const cheatInfBtn = document.getElementById("cheat-inf");
+      const cheatNoCdBtn = document.getElementById("cheat-nocd");
+      const cheatOhkBtn = document.getElementById("cheat-ohk");
+      const cheatFlyBtn = document.getElementById("cheat-fly");
 
       // =========================================================================
       // Enemy & Boss Definitions
@@ -1019,7 +2095,7 @@
       };
 
       function getWaveKind(wNum) {
-        if (wNum % 10 === 0) return "boss";
+        if (wNum === 25 || wNum % 10 === 0) return "boss";
         if (wNum % 5 === 0) return "puzzle";
         return "combat";
       }
@@ -1094,6 +2170,21 @@
       // =========================================================================
       // Player Creation & Reset
       // =========================================================================
+      function createWhiplash() {
+        return {
+          mode: "idle", // "idle" | "extending" | "reeling_player" | "reeling_enemy" | "retracting"
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          angle: 0,
+          targetEnemy: null,
+          targetPoint: null,
+          cd: 0,
+          timer: 0,
+        };
+      }
+
       function createPlayer() {
         return {
           x: W / 2,
@@ -1146,6 +2237,8 @@
         styleFeed = [];
         floatingTexts = [];
         puzzle = null;
+        whiplash = createWhiplash();
+        wave25 = null;
 
         wave = startingWave;
         waveBreakTimer = 0;
@@ -1160,6 +2253,7 @@
         stats = { kills: 0, parries: 0, peakStyle: 0, bossesDefeated: 0, puzzlesSolved: 0 };
 
         setWeapon("pistol");
+        PLATFORMS = []; // Force clean map rebuild on fresh run
         startWave(startingWave);
         state = "playing";
         overlay.classList.add("hidden");
@@ -1178,6 +2272,7 @@
       // Puzzle Rounds (Every 5 Waves: 5, 15, 25, 35, 45 + Endless)
       // =========================================================================
       function startPuzzleRound(wNum) {
+        wave25 = null;
         enemies = [];
         spawners = [];
         projectiles = [];
@@ -1231,17 +2326,25 @@
           };
           showBanner(`WAVE ${wNum} // PUZZLE ROUND`, "PARRY CONDUIT — DEFLECT [F] ORBS INTO THE 3 CORES", 2.6);
         } else if (variantIdx === 2) {
-          // PUZZLE 3 (Wave 25): SLAM PRESSURE PLATES (Movement + Ground Slam)
+          // PUZZLE 3 (Wave 25): SLAM PRESSURE PLATES (Dynamically mounted on current map's platforms!)
+          const staticPlats = PLATFORMS.filter((pl) => !pl.moveAxis);
+          const chosen = (staticPlats.length >= 3 ? staticPlats : PLATFORMS).slice(0, 3);
+          const pads = chosen.map((pl) => ({
+            x: pl.x + pl.w / 2,
+            y: pl.y,
+            w: Math.min(106, Math.max(84, pl.w * 0.55)),
+            h: 10,
+            charged: false,
+            timer: 0,
+            maxTime: 18,
+            attachedPlat: pl,
+          }));
+          pads.push({ x: W / 2, y: FLOOR_Y, w: 116, h: 10, charged: false, timer: 0, maxTime: 18 });
           puzzle = {
             kind: "slam_plates",
             title: "PUZZLE: SLAM PRESSURE PLATES",
             hint: "Jump & GROUND SLAM [S/C in air] onto all 4 glowing pads to lock them in!",
-            pads: [
-              { x: 195, y: 416, w: 96, h: 10, charged: false, timer: 0, maxTime: 18 },
-              { x: 825, y: 416, w: 96, h: 10, charged: false, timer: 0, maxTime: 18 },
-              { x: 510, y: 318, w: 106, h: 10, charged: false, timer: 0, maxTime: 18 },
-              { x: 510, y: FLOOR_Y, w: 112, h: 10, charged: false, timer: 0, maxTime: 18 },
-            ],
+            pads,
             solved: false,
           };
           showBanner(`WAVE ${wNum} // PUZZLE ROUND`, "SLAM PLATES — GROUND SLAM [S/C IN AIR] ALL 4 PADS", 2.6);
@@ -1330,9 +2433,759 @@
       }
 
       // =========================================================================
-      // Boss Wave Spawner (Every 10 Waves: 10, 20, 30, 40, 50 + Endless)
+      // WAVE 25 SPECIAL BOSS FIGHT: SANS + IMMORTAL RUSH E PIANO + V3
+      // All 3 stand on top of a movable Undertale-style Battle Box!
+      // =========================================================================
+      // Iconic Rush E melody sequence: [midiNote, bassMidi, durationSec, attackTag]
+      // E5=76, F5=77, D#5=75, G5=79, A5=81, B5=83, C6=84, D6=86, E6=88, E3=52, B2=47, A2=45, C3=48, D3=50
+      const RUSH_E_TRACK = [
+        // Intro: slow dramatic single E's building speed
+        [76, 52, 0.56, "key"], [76, 0, 0.48, null], [76, 52, 0.40, "key"], [76, 0, 0.34, null],
+        [76, 52, 0.28, "key"], [76, 0, 0.24, null], [76, 47, 0.20, "note"], [76, 0, 0.18, null],
+        [76, 52, 0.16, "key"], [76, 0, 0.15, null], [76, 47, 0.14, "key"], [76, 0, 0.13, null],
+        [77, 53, 0.24, "note"], [76, 52, 0.22, null], [75, 51, 0.22, "key"], [76, 52, 0.34, "pulse"],
+
+        // Section 1: Main Rush E theme (accelerating)
+        [76, 52, 0.18, "key"], [76, 0, 0.17, null], [76, 47, 0.17, "key"], [76, 0, 0.17, null],
+        [76, 52, 0.17, "note"], [77, 0, 0.17, null], [76, 47, 0.17, "key"], [75, 0, 0.17, null],
+        [76, 52, 0.18, "key"], [79, 55, 0.24, "note"], [77, 53, 0.22, "key"], [76, 52, 0.26, "pulse"],
+        [81, 57, 0.24, "key"], [79, 55, 0.20, null], [77, 53, 0.20, "note"], [76, 52, 0.26, "key"],
+        [75, 51, 0.22, "key"], [76, 52, 0.20, null], [79, 55, 0.22, "note"], [76, 52, 0.30, "pulse"],
+
+        // Section 2: Faster chromatic climb
+        [76, 52, 0.14, "key"], [76, 0, 0.13, null], [76, 47, 0.13, "key"], [76, 0, 0.13, null],
+        [76, 52, 0.13, "note"], [76, 0, 0.13, null], [77, 53, 0.14, "key"], [76, 0, 0.14, null],
+        [75, 51, 0.14, "key"], [76, 52, 0.14, "note"], [79, 55, 0.16, "key"], [81, 57, 0.16, null],
+        [83, 59, 0.18, "key"], [81, 57, 0.16, "note"], [79, 55, 0.16, "key"], [77, 53, 0.16, null],
+        [76, 52, 0.16, "key"], [77, 53, 0.16, null], [79, 55, 0.18, "note"], [83, 59, 0.24, "pulse"],
+
+        // Section 3: Rapid-fire Rush E madness!
+        [88, 52, 0.11, "key"], [88, 0, 0.11, null], [88, 47, 0.11, "key"], [88, 0, 0.11, null],
+        [88, 52, 0.11, "note"], [88, 0, 0.11, null], [88, 47, 0.11, "key"], [88, 0, 0.11, null],
+        [88, 52, 0.11, "key"], [89, 53, 0.13, "note"], [88, 52, 0.12, null], [87, 51, 0.13, "key"],
+        [88, 52, 0.14, "pulse"], [86, 50, 0.13, "key"], [84, 48, 0.13, "note"], [83, 47, 0.14, "key"],
+        [81, 45, 0.13, "key"], [79, 43, 0.13, null], [77, 41, 0.13, "note"], [76, 40, 0.15, "key"],
+
+        // Section 4: Hyper Tremolo Build-Up
+        [76, 52, 0.09, "key"], [76, 0, 0.09, null], [76, 47, 0.09, "key"], [76, 0, 0.09, null],
+        [79, 55, 0.09, "note"], [79, 0, 0.09, null], [83, 59, 0.09, "key"], [83, 0, 0.09, null],
+        [88, 52, 0.09, "key"], [88, 0, 0.09, null], [88, 47, 0.09, "note"], [88, 0, 0.09, null],
+        [88, 52, 0.08, "key"], [89, 53, 0.08, null], [88, 52, 0.08, "key"], [87, 51, 0.08, null],
+        [88, 52, 0.08, "note"], [88, 47, 0.08, "key"], [88, 52, 0.08, "key"], [88, 47, 0.08, "pulse"],
+
+        // Section 5: Finale Crash!
+        [83, 59, 0.14, "key"], [84, 60, 0.14, "note"], [86, 62, 0.15, "key"], [87, 63, 0.16, "key"],
+        [88, 52, 0.22, "pulse"], [88, 40, 0.24, "note"], [88, 52, 0.28, "key"], [88, 40, 0.55, "finale"],
+      ];
+
+      function startWave25Boss() {
+        puzzle = null;
+        enemies = [];
+        spawners = [];
+        projectiles = [];
+        coins = [];
+        if (whiplash && whiplash.mode !== "idle") cancelWhiplash(false);
+
+        const box = {
+          x: 240,
+          y: 268,
+          w: 540,
+          h: 248,
+          targetX: 240,
+          targetY: 268,
+          targetW: 540,
+          targetH: 248,
+          dx: 0,
+          dy: 0,
+          glowColor: "#ffffff",
+          glowTimer: 0,
+          shoveCd: 0,
+        };
+
+        wave25 = {
+          box,
+          hazards: [],
+          piano: {
+            noteIndex: 0,
+            noteTimer: 0.75,
+            totalNotes: RUSH_E_TRACK.length,
+            overdrive: false,
+            exploded: false,
+            explodeDelay: 0,
+            keyFlash: 0,
+            lastMidi: 76,
+          },
+          sansQuote: "heh. ready for a bad time?",
+          sansQuoteTimer: 3.5,
+          immortalPopupCd: 0,
+        };
+
+        // Place player cleanly inside the Undertale Battle Box
+        player.x = box.x + box.w / 2;
+        player.y = box.y + box.h - 6 - player.h / 2;
+        player.vx = 0;
+        player.vy = 0;
+        player.onGround = true;
+        player.sliding = false;
+        player.slamming = false;
+
+        // 1. SANS (Left on top of the box)
+        enemies.push({
+          isBoss: true,
+          isBoxBoss: true,
+          bossId: "w25_sans",
+          bossName: "SANS",
+          bossTitle: "THE SKELETON",
+          type: "boss",
+          slotFrac: 0.18,
+          slotSway: 0,
+          x: box.x + box.w * 0.18,
+          y: box.y - 34,
+          vx: 0,
+          vy: 0,
+          w: 44,
+          h: 66,
+          hp: 1150,
+          maxHp: 1150,
+          phase: 1,
+          speed: 0,
+          color: "#38bdf8",
+          accent: "#ffffff",
+          flying: false,
+          score: 1500,
+          onGround: true,
+          attackCd: 1.8,
+          patternIdx: 0,
+          windupTimer: 0,
+          lungeTimer: 0,
+          lungeParriable: false,
+          eyeGlow: 0,
+          hitFlash: 0,
+          airTime: 0,
+          dead: false,
+        });
+
+        // 2. IMMORTAL PIANO (Center on top of the box — Plays Rush E & explodes when finished!)
+        enemies.push({
+          isBoss: true,
+          isBoxBoss: true,
+          immortal: true,
+          bossId: "w25_piano",
+          bossName: "IMMORTAL PIANO",
+          bossTitle: "RUSH E",
+          type: "boss",
+          slotFrac: 0.5,
+          slotSway: 0,
+          x: box.x + box.w * 0.5,
+          y: box.y - 34,
+          vx: 0,
+          vy: 0,
+          w: 88,
+          h: 66,
+          hp: 9999,
+          maxHp: 9999,
+          phase: 1,
+          speed: 0,
+          color: "#18181b",
+          accent: "#facc15",
+          flying: false,
+          score: 1200,
+          onGround: true,
+          attackCd: 99,
+          patternIdx: 0,
+          windupTimer: 0,
+          lungeTimer: 0,
+          lungeParriable: false,
+          hitFlash: 0,
+          airTime: 0,
+          dead: false,
+        });
+
+        // 3. V3 — BIG VERSION OF V2 (Right on top of the box)
+        enemies.push({
+          isBoss: true,
+          isBoxBoss: true,
+          bossId: "w25_v3",
+          bossName: "V3",
+          bossTitle: "COLOSSAL V2 UPGRADE",
+          type: "boss",
+          slotFrac: 0.82,
+          slotSway: 0,
+          x: box.x + box.w * 0.82,
+          y: box.y - 45,
+          vx: 0,
+          vy: 0,
+          w: 62,
+          h: 90,
+          hp: 1650,
+          maxHp: 1650,
+          phase: 1,
+          speed: 0,
+          color: "#b91c1c",
+          accent: "#facc15",
+          flying: false,
+          score: 1800,
+          onGround: true,
+          attackCd: 2.2,
+          patternIdx: 0,
+          windupTimer: 0,
+          stompAnim: 0,
+          lungeTimer: 0,
+          lungeParriable: false,
+          hitFlash: 0,
+          airTime: 0,
+          dead: false,
+        });
+
+        SFX.bossIntro();
+        screenShake = 0.35;
+        showBanner(
+          "⚠️ WAVE 25 // THE BAD TIME TRIO ⚠️",
+          "SHOOT SANS & V3 ON TOP OF THE BOX • SURVIVE THE IMMORTAL RUSH E PIANO!",
+          3.4
+        );
+      }
+
+      function shoveBattleBox(newX, newY, newW, newH, glowColor = "#38bdf8", pushVx = 0, pushVy = 0) {
+        if (!wave25) return;
+        const b = wave25.box;
+        const cw = Math.max(360, Math.min(720, newW));
+        const ch = Math.max(185, Math.min(285, newH));
+        b.targetW = cw;
+        b.targetH = ch;
+        b.targetX = Math.max(48, Math.min(W - cw - 48, newX));
+        b.targetY = Math.max(190, Math.min(H - ch - 26, newY));
+        b.glowColor = glowColor;
+        b.glowTimer = 0.65;
+        if (player && (pushVx !== 0 || pushVy !== 0)) {
+          player.vx += pushVx;
+          player.vy += pushVy;
+          if (pushVy < -50) player.onGround = false;
+        }
+      }
+
+      function updateWave25(dt) {
+        if (!wave25 || !player) return;
+        const b = wave25.box;
+        const p = player;
+
+        if (wave25.sansQuoteTimer > 0) wave25.sansQuoteTimer -= dt;
+        if (wave25.immortalPopupCd > 0) wave25.immortalPopupCd -= dt;
+        if (b.glowTimer > 0) b.glowTimer = Math.max(0, b.glowTimer - dt);
+
+        // Smoothly move & resize the Battle Box (boss-controlled arena!)
+        const oldX = b.x;
+        const oldY = b.y;
+        const lerp = Math.min(1, 5.5 * dt);
+        b.x += (b.targetX - b.x) * lerp;
+        b.y += (b.targetY - b.y) * lerp;
+        b.w += (b.targetW - b.w) * lerp;
+        b.h += (b.targetH - b.h) * lerp;
+        b.dx = b.x - oldX;
+        b.dy = b.y - oldY;
+
+        // Keep Hookpoints synced to the upper corners of the movable box
+        HOOKPOINTS = [
+          { x: b.x + 52, y: b.y + 44, r: 12 },
+          { x: b.x + b.w - 52, y: b.y + 44, r: 12 },
+        ];
+
+        // --- Update Each of the 3 Bosses Perched on Top of the Box ---
+        const sans = enemies.find((e) => e.bossId === "w25_sans" && !e.dead);
+        const pianoBoss = enemies.find((e) => e.bossId === "w25_piano" && !e.dead);
+        const v3 = enemies.find((e) => e.bossId === "w25_v3" && !e.dead);
+
+        // Position them cleanly on top of the moving box!
+        enemies.forEach((e) => {
+          if (!e.isBoxBoss || e.dead) return;
+          const sway =
+            e.bossId === "w25_sans"
+              ? Math.sin(globalClock * 2.2) * 28
+              : e.bossId === "w25_v3"
+                ? Math.cos(globalClock * 1.9) * 26
+                : 0;
+          const stompLift = e.stompAnim > 0 ? Math.sin((e.stompAnim / 0.35) * Math.PI) * 34 : 0;
+          if (e.stompAnim > 0) e.stompAnim = Math.max(0, e.stompAnim - dt);
+          if (e.eyeGlow > 0) e.eyeGlow = Math.max(0, e.eyeGlow - dt);
+
+          e.x = b.x + b.w * e.slotFrac + sway;
+          e.y = b.y - e.h / 2 - 4 - stompLift;
+        });
+
+        // 1) SANS AI: Bones (White & Blue), Gaster Blasters, Telekinesis Box Shove
+        if (sans) {
+          sans.attackCd -= dt;
+          if (sans.attackCd <= 0) {
+            sans.patternIdx++;
+            const move = sans.patternIdx % 3;
+            const fast = sans.phase === 2 ? 0.78 : 1.0;
+
+            if (move === 1) {
+              // Bone Wave (mix of jumpable white bones and stand-still cyan blue bones)
+              const fromLeft = Math.random() < 0.5;
+              const isBlue = sans.patternIdx % 2 === 0;
+              const count = sans.phase === 2 ? 4 : 3;
+              for (let i = 0; i < count; i++) {
+                const bh = isBlue ? b.h - 24 : 52 + (i % 2) * 22;
+                wave25.hazards.push({
+                  kind: "bone",
+                  relX: fromLeft ? -24 - i * 82 : b.w + 24 + i * 82,
+                  relY: b.h - 6 - bh,
+                  w: 16,
+                  h: bh,
+                  vx: (fromLeft ? 1 : -1) * (isBlue ? 235 : 275),
+                  isBlue,
+                  dmg: 14,
+                  life: 4.0,
+                });
+              }
+              SFX.sansBlip();
+              sans.attackCd = 2.6 * fast;
+            } else if (move === 2) {
+              // Gaster Blasters aimed right into the box!
+              const count = sans.phase === 2 ? 2 : 1;
+              for (let i = 0; i < count; i++) {
+                const horizontal = Math.random() < 0.55;
+                if (horizontal) {
+                  const leftSide = Math.random() < 0.5;
+                  const gy = b.y + 42 + Math.random() * (b.h - 84);
+                  wave25.hazards.push({
+                    kind: "blaster",
+                    x: leftSide ? b.x - 58 : b.x + b.w + 58,
+                    y: gy,
+                    ang: leftSide ? 0 : Math.PI,
+                    chargeTimer: 0.72,
+                    fireTimer: 0.36,
+                    fired: false,
+                    width: 28,
+                    dmg: 18,
+                  });
+                } else {
+                  const gx = b.x + 55 + Math.random() * (b.w - 110);
+                  wave25.hazards.push({
+                    kind: "blaster",
+                    x: gx,
+                    y: b.y - 84,
+                    ang: Math.PI / 2,
+                    chargeTimer: 0.72,
+                    fireTimer: 0.36,
+                    fired: false,
+                    width: 28,
+                    dmg: 18,
+                  });
+                }
+              }
+              SFX.blasterCharge();
+              sans.attackCd = 2.8 * fast;
+            } else {
+              // TELEKINESIS BOX SHOVE!
+              sans.eyeGlow = 0.85;
+              SFX.telekinesis();
+              const dir = Math.random() < 0.5 ? -1 : 1;
+              const shiftX = dir < 0 ? 75 : W - b.w - 75;
+              const shiftY = 225 + Math.random() * 80;
+              shoveBattleBox(shiftX, shiftY, 520, 244, "#38bdf8", dir * 320, -240);
+              wave25.sansQuote = dir < 0 ? "going left, pal." : "how about over here?";
+              wave25.sansQuoteTimer = 2.0;
+              spawnFloatingText(sans.x, sans.y - 46, "TELEKINESIS!", "#38bdf8", 16);
+              sans.attackCd = 3.1 * fast;
+            }
+          }
+        }
+
+        // 2) IMMORTAL PIANO AI: Plays RUSH E & Fires Piano Attacks, then EXPLODES!
+        if (pianoBoss && !wave25.piano.exploded) {
+          const pn = wave25.piano;
+          if (pn.keyFlash > 0) pn.keyFlash = Math.max(0, pn.keyFlash - dt);
+
+          // Speed up into HYPER OVERDRIVE if Sans & V3 are already dead!
+          if (!sans && !v3 && !pn.overdrive) {
+            pn.overdrive = true;
+            showBanner("🎹 RUSH E OVERDRIVE! 🎹", "SURVIVE UNTIL THE IMMORTAL PIANO EXPLODES!", 2.2);
+          }
+
+          const speedMult = pn.overdrive ? 2.15 : 1.0;
+          pn.noteTimer -= dt * speedMult;
+
+          if (pn.noteTimer <= 0) {
+            if (pn.noteIndex < RUSH_E_TRACK.length) {
+              const [midi, bass, dur, tag] = RUSH_E_TRACK[pn.noteIndex];
+              pn.noteIndex++;
+              pn.noteTimer = dur;
+              pn.lastMidi = midi;
+              pn.keyFlash = 0.14;
+
+              // Play Rush E note + bass chord!
+              SFX.pianoNote(midi, Math.max(0.12, dur * 1.15), 0.12);
+              if (bass > 0) SFX.pianoNote(bass, Math.max(0.18, dur * 1.4), 0.09);
+
+              // Piano-styled attacks synced to the beat!
+              if (tag === "key") {
+                const lanes = 7;
+                const lane = Math.floor(Math.random() * lanes);
+                const keyW = (b.w - 28) / lanes;
+                const isBlack = lane % 2 === 1;
+                wave25.hazards.push({
+                  kind: "piano_key",
+                  relX: 14 + lane * keyW + (isBlack ? keyW * 0.15 : 0),
+                  w: isBlack ? keyW * 0.68 : keyW - 4,
+                  h: isBlack ? 46 : 62,
+                  relY: -64,
+                  vy: pn.overdrive ? 390 : 305,
+                  isBlack,
+                  telegraph: 0.42,
+                  dmg: 14,
+                  life: 2.6,
+                });
+              } else if (tag === "note") {
+                // Parriable Musical Note Orb! (Parry [F] back into Sans or V3!)
+                const ang = Math.atan2(p.y - (pianoBoss.y + 18), p.x - pianoBoss.x);
+                projectiles.push({
+                  kind: "music_note",
+                  fromPlayer: false,
+                  x: pianoBoss.x + (Math.random() - 0.5) * 40,
+                  y: pianoBoss.y + 20,
+                  vx: Math.cos(ang) * 285,
+                  vy: Math.sin(ang) * 285,
+                  r: 10,
+                  damage: 13,
+                  color: "#facc15",
+                  life: 4.5,
+                  dead: false,
+                });
+              } else if (tag === "pulse") {
+                // Beat-synced box width pulse!
+                const nextW = b.targetW > 480 ? 430 : 570;
+                shoveBattleBox(b.targetX + (b.targetW - nextW) / 2, b.targetY, nextW, 246, "#facc15", 0, 0);
+                spawnParticles(pianoBoss.x, pianoBoss.y, "#fde047", 8, 160, 120, 3);
+              } else if (tag === "finale") {
+                // Play giant final E-minor chord crash right before exploding!
+                [40, 52, 64, 71, 76, 88].forEach((n) => SFX.pianoNote(n, 0.75, 0.09));
+                spawnFloatingText(pianoBoss.x, pianoBoss.y - 46, "E!!!!!!", "#fde047", 30);
+                screenShake = 0.45;
+              }
+            } else {
+              // RUSH E FINISHED -> IMMORTAL PIANO EXPLODES!
+              pn.exploded = true;
+              SFX.boom();
+              SFX.win();
+              hitstopTimer = 0.1;
+              screenShake = 0.55;
+              spawnShockwave(pianoBoss.x, pianoBoss.y, 310, "#fde047", 9);
+              spawnShockwave(pianoBoss.x, pianoBoss.y, 210, "#f97316", 6);
+              // Exploding black & white piano keys confetti!
+              spawnParticles(pianoBoss.x, pianoBoss.y, "#ffffff", 26, 420, 520, 6);
+              spawnParticles(pianoBoss.x, pianoBoss.y, "#18181b", 22, 380, 520, 5);
+              spawnParticles(pianoBoss.x, pianoBoss.y, "#facc15", 20, 340, 320, 4);
+              spawnFloatingText(pianoBoss.x, pianoBoss.y - 36, "🎹 RUSH E FINALE BOOM! 🎹", "#fde047", 24);
+              addStyle("+RUSH E SURVIVED", 1000, "#fde047");
+
+              // Splash damage to Sans & V3 if still alive!
+              if (sans) damageEnemy(sans, 240, 0, 0, "+PIANO BLAST");
+              if (v3) damageEnemy(v3, 240, 0, 0, "+PIANO BLAST");
+
+              // Remove the Immortal Piano!
+              pianoBoss.dead = true;
+              stats.bossesDefeated++;
+              shoveBattleBox(240, 268, 540, 248, "#fde047", 0, 0);
+            }
+          }
+        }
+
+        // 3) V3 AI (Big V2): Heavy Red Spreads, Box Stomp / Compression, Crimson Laser
+        if (v3) {
+          v3.attackCd -= dt;
+          if (v3.attackCd <= 0) {
+            v3.patternIdx++;
+            const move = v3.patternIdx % 3;
+            const fast = v3.phase === 2 ? 0.78 : 1.0;
+
+            if (move === 1) {
+              // V3 Heavy Shotgun Spread (parriable red orbs!)
+              SFX.shotgun();
+              const ang = Math.atan2(p.y - v3.y, p.x - v3.x);
+              const spreadArr = v3.phase === 2 ? [-0.32, -0.16, 0, 0.16, 0.32] : [-0.24, 0, 0.24];
+              spreadArr.forEach((off) => {
+                projectiles.push({
+                  kind: "orb",
+                  fromPlayer: false,
+                  x: v3.x,
+                  y: v3.y + 18,
+                  vx: Math.cos(ang + off) * 340,
+                  vy: Math.sin(ang + off) * 340,
+                  r: 9.5,
+                  damage: 15,
+                  color: "#ef4444",
+                  life: 4.5,
+                  dead: false,
+                });
+              });
+              v3.attackCd = 2.2 * fast;
+            } else if (move === 2) {
+              // V3 BOX STOMP: Compresses & shoves the box + launches floor shockwave orbs!
+              v3.stompAnim = 0.35;
+              SFX.slam();
+              screenShake = Math.max(screenShake, 0.28);
+              const pushLeft = b.x > W * 0.25 ? b.x - 105 : b.x + 105;
+              shoveBattleBox(pushLeft, 298, 500, 208, "#ef4444", 0, -180);
+              spawnFloatingText(v3.x, v3.y - 54, "V3 STOMP!", "#f87171", 18);
+              [-1, 1].forEach((dir) => {
+                projectiles.push({
+                  kind: "orb",
+                  fromPlayer: false,
+                  x: b.x + b.w / 2 + dir * 20,
+                  y: b.y + b.h - 18,
+                  vx: dir * 290,
+                  vy: 0,
+                  r: 10,
+                  damage: 15,
+                  color: "#f97316",
+                  life: 3.0,
+                  dead: false,
+                });
+              });
+              v3.attackCd = 2.9 * fast;
+            } else {
+              // V3 Crimson Rail-Beam down through the box
+              wave25.hazards.push({
+                kind: "blaster",
+                isV3: true,
+                x: v3.x,
+                y: v3.y + 22,
+                ang: Math.atan2(p.y - (v3.y + 22), p.x - v3.x),
+                chargeTimer: 0.68,
+                fireTimer: 0.32,
+                fired: false,
+                width: 24,
+                dmg: 18,
+              });
+              SFX.blasterCharge();
+              v3.attackCd = 2.5 * fast;
+            }
+          }
+        }
+
+        // --- Update Wave 25 Box Hazards ---
+        wave25.hazards.forEach((hz) => {
+          if (hz.kind === "bone") {
+            hz.relX += hz.vx * dt;
+            hz.life -= dt;
+            const bx = b.x + hz.relX;
+            const by = b.y + hz.relY;
+            if (
+              bx + hz.w > b.x &&
+              bx < b.x + b.w &&
+              p.x + p.w * 0.38 > bx &&
+              p.x - p.w * 0.38 < bx + hz.w &&
+              p.y + p.h * 0.42 > by &&
+              p.y - p.h * 0.42 < by + hz.h
+            ) {
+              // Blue bones ONLY hurt if player is moving!
+              const moving = Math.abs(p.vx) > 48 || Math.abs(p.vy) > 48;
+              if (!hz.isBlue || moving) {
+                hurtPlayer(hz.dmg, Math.sign(hz.vx || 1) * 160);
+              }
+            }
+          } else if (hz.kind === "piano_key") {
+            hz.life -= dt;
+            if (hz.telegraph > 0) {
+              hz.telegraph -= dt;
+            } else {
+              hz.relY += hz.vy * dt;
+              const kx = b.x + hz.relX;
+              const ky = b.y + hz.relY;
+              if (
+                p.x + p.w * 0.38 > kx &&
+                p.x - p.w * 0.38 < kx + hz.w &&
+                p.y + p.h * 0.42 > ky &&
+                p.y - p.h * 0.42 < ky + hz.h
+              ) {
+                hurtPlayer(hz.dmg, 0);
+                hz.life = 0;
+              }
+              if (hz.relY > b.h) hz.life = 0;
+            }
+          } else if (hz.kind === "blaster") {
+            if (hz.chargeTimer > 0) {
+              hz.chargeTimer -= dt;
+              if (hz.chargeTimer <= 0 && !hz.fired) {
+                hz.fired = true;
+                SFX.blasterFire();
+                screenShake = Math.max(screenShake, 0.22);
+              }
+            } else {
+              hz.fireTimer -= dt;
+              // Distance from player to firing beam ray
+              const dx = Math.cos(hz.ang);
+              const dy = Math.sin(hz.ang);
+              const proj = (p.x - hz.x) * dx + (p.y - hz.y) * dy;
+              if (proj > 0 && proj < 1200) {
+                const perp = Math.abs((p.x - hz.x) * -dy + (p.y - hz.y) * dx);
+                if (perp < hz.width * 0.5 + 12) {
+                  hurtPlayer(hz.dmg, Math.sign(dx || 1) * 180);
+                }
+              }
+            }
+          }
+        });
+        wave25.hazards = wave25.hazards.filter((hz) =>
+          hz.kind === "blaster" ? hz.chargeTimer > 0 || hz.fireTimer > 0 : hz.life > 0
+        );
+      }
+
+      function drawWave25Box() {
+        if (!wave25) return;
+        const b = wave25.box;
+        ctx.save();
+
+        // Dark Undertale Box interior
+        ctx.fillStyle = "rgba(4, 4, 8, 0.92)";
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+
+        // Subtle inner grid inside box
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+        ctx.lineWidth = 1;
+        for (let gx = b.x + 36; gx < b.x + b.w; gx += 36) {
+          ctx.beginPath();
+          ctx.moveTo(gx, b.y);
+          ctx.lineTo(gx, b.y + b.h);
+          ctx.stroke();
+        }
+        for (let gy = b.y + 36; gy < b.y + b.h; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(b.x, gy);
+          ctx.lineTo(b.x + b.w, gy);
+          ctx.stroke();
+        }
+
+        // Clip bone & piano key hazards inside the Battle Box!
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(b.x + 4, b.y + 4, b.w - 8, b.h - 8);
+        ctx.clip();
+
+        wave25.hazards.forEach((hz) => {
+          if (hz.kind === "bone") {
+            const bx = b.x + hz.relX;
+            const by = b.y + hz.relY;
+            ctx.fillStyle = hz.isBlue ? "#38bdf8" : "#f8fafc";
+            ctx.fillRect(bx + 3, by + 6, hz.w - 6, hz.h - 12);
+            // Classic bone knobs on top & bottom
+            ctx.beginPath();
+            ctx.arc(bx + 4, by + 6, 5, 0, Math.PI * 2);
+            ctx.arc(bx + hz.w - 4, by + 6, 5, 0, Math.PI * 2);
+            ctx.arc(bx + 4, by + hz.h - 6, 5, 0, Math.PI * 2);
+            ctx.arc(bx + hz.w - 4, by + hz.h - 6, 5, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (hz.kind === "piano_key") {
+            const kx = b.x + hz.relX;
+            if (hz.telegraph > 0) {
+              ctx.fillStyle = hz.isBlack
+                ? "rgba(168, 85, 247, 0.28)"
+                : "rgba(250, 204, 21, 0.25)";
+              ctx.fillRect(kx, b.y + 4, hz.w, b.h - 8);
+              ctx.fillStyle = "#fde047";
+              ctx.font = '900 12px "Segoe UI", sans-serif';
+              ctx.textAlign = "center";
+              ctx.fillText("♪", kx + hz.w / 2, b.y + 20);
+            } else {
+              const ky = b.y + hz.relY;
+              ctx.fillStyle = hz.isBlack ? "#1e1b4b" : "#f8fafc";
+              ctx.fillRect(kx, ky, hz.w, hz.h);
+              ctx.strokeStyle = hz.isBlack ? "#c084fc" : "#94a3b8";
+              ctx.lineWidth = 2;
+              ctx.strokeRect(kx, ky, hz.w, hz.h);
+            }
+          }
+        });
+        ctx.restore();
+
+        // Crisp White Undertale Battle Box Border (flashes cyan/red/gold when moved!)
+        if (b.glowTimer > 0) {
+          ctx.shadowColor = b.glowColor;
+          ctx.shadowBlur = 22;
+        }
+        ctx.strokeStyle = b.glowTimer > 0 ? b.glowColor : "#ffffff";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+        ctx.shadowBlur = 0;
+
+        // Sans Speech Bubble
+        const sans = enemies.find((e) => e.bossId === "w25_sans" && !e.dead);
+        if (sans && wave25.sansQuoteTimer > 0 && wave25.sansQuote) {
+          ctx.font = '700 12px "Courier New", monospace';
+          const tw = Math.max(120, ctx.measureText(wave25.sansQuote).width + 20);
+          const qx = Math.max(12, Math.min(W - tw - 12, sans.x - tw / 2));
+          const qy = sans.y - sans.h / 2 - 38;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.roundRect(qx, qy, tw, 24, 6);
+          ctx.fill();
+          ctx.fillStyle = "#09090b";
+          ctx.textAlign = "center";
+          ctx.fillText(wave25.sansQuote, qx + tw / 2, qy + 16);
+        }
+
+        ctx.restore();
+      }
+
+      function drawWave25Blasters() {
+        if (!wave25) return;
+        wave25.hazards.forEach((hz) => {
+          if (hz.kind !== "blaster") return;
+          ctx.save();
+          ctx.translate(hz.x, hz.y);
+          ctx.rotate(hz.ang);
+
+          if (hz.chargeTimer > 0) {
+            // Telegraph laser sight
+            ctx.strokeStyle = hz.isV3 ? "rgba(239, 68, 68, 0.75)" : "rgba(56, 189, 248, 0.75)";
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([10, 8]);
+            ctx.beginPath();
+            ctx.moveTo(18, 0);
+            ctx.lineTo(1100, 0);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          } else {
+            // Active thick blaster beam!
+            const ratio = Math.max(0.15, hz.fireTimer / 0.36);
+            ctx.fillStyle = hz.isV3 ? "rgba(239, 68, 68, 0.85)" : "rgba(56, 189, 248, 0.85)";
+            ctx.fillRect(16, (-hz.width * ratio) / 2 - 4, 1100, hz.width * ratio + 8);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(16, (-hz.width * ratio) / 2 + 2, 1100, Math.max(4, hz.width * ratio - 4));
+          }
+
+          // Skull Cannon (Gaster Blaster) or V3 Emitter
+          if (!hz.isV3) {
+            ctx.fillStyle = "#f8fafc";
+            ctx.beginPath();
+            ctx.roundRect(-20, -16, 36, 32, 8);
+            ctx.fill();
+            ctx.fillStyle = "#09090b";
+            ctx.beginPath();
+            ctx.arc(-4, -6, 4.5, 0, Math.PI * 2);
+            ctx.arc(-4, 6, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(-3, -6, 2, 0, Math.PI * 2);
+            ctx.arc(-3, 6, 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+      }
+
+      // =========================================================================
+      // Boss Wave Spawner (Wave 25 Special Trio + Every 10 Waves: 10..50)
       // =========================================================================
       function startBossWave(wNum) {
+        if (wNum === 25) {
+          startWave25Boss();
+          return;
+        }
+        wave25 = null;
         puzzle = null;
         enemies = [];
         spawners = [];
@@ -1441,6 +3294,8 @@
 
       function startWave(waveNum) {
         wave = waveNum;
+        if (whiplash && whiplash.mode !== "idle") cancelWhiplash(false);
+        const mapChanged = applyMapForWave(waveNum, waveNum > 1 && (waveNum - 1) % 10 === 0);
         const kind = getWaveKind(waveNum);
 
         if (kind === "boss") {
@@ -1456,6 +3311,7 @@
 
         // Normal randomized combat wave
         puzzle = null;
+        wave25 = null;
         const pool = buildRandomWavePool(waveNum);
         spawners = [];
         pool.forEach((type, idx) => {
@@ -1471,9 +3327,15 @@
 
         SFX.wave();
         showBanner(
-          endlessMode ? `ENDLESS WAVE ${waveNum}` : `WAVE ${waveNum} / ${MAX_WAVES}`,
-          `${pool.length} RANDOMIZED HOSTILES INBOUND`,
-          2.1
+          mapChanged
+            ? currentMap.fullName
+            : endlessMode
+              ? `ENDLESS WAVE ${waveNum}`
+              : `WAVE ${waveNum} / ${MAX_WAVES}`,
+          mapChanged
+            ? `WAVE ${waveNum} // ${pool.length} HOSTILES INBOUND — NEW ARENA!`
+            : `${pool.length} RANDOMIZED HOSTILES INBOUND`,
+          mapChanged ? 2.7 : 2.1
         );
         updateHUD();
       }
@@ -1514,7 +3376,18 @@
       // =========================================================================
       function damageEnemy(e, dmg, knockX = 0, knockY = 0, sourceTag = "") {
         if (e.dead) return;
-        e.hp -= dmg;
+        if (e.immortal) {
+          e.hitFlash = 0.08;
+          spawnParticles(e.x, e.y, "#fde047", 5, 160, 200, 2.8);
+          if (wave25 && wave25.immortalPopupCd <= 0) {
+            wave25.immortalPopupCd = 0.45;
+            spawnFloatingText(e.x, e.y - 42, "IMMORTAL!", "#facc15", 15);
+            SFX.pianoNote(88, 0.09, 0.08);
+          }
+          return;
+        }
+        const finalDmg = cheats.oneHitKill ? 99999 : dmg;
+        e.hp -= finalDmg;
         e.hitFlash = 0.1;
         const kbMult = e.isBoss ? 0.22 : 1;
         e.vx += knockX * kbMult;
@@ -1556,6 +3429,9 @@
             multiKillCount++;
             multiKillTimer = 1.6;
             addStyle(sourceTag || "+KILL", e.score, "#f87171");
+            if (e.whiplashedTimer > 0 && sourceTag !== "+WHIPLASH") {
+              addStyle("+WHIPLASHED", 90, "#4ade80");
+            }
             if (e.airTime > 0.25 && !e.flying) {
               addStyle("+FIREWORKS", 80, "#38bdf8");
             }
@@ -1594,7 +3470,7 @@
       }
 
       function hurtPlayer(dmg, knockX = 0) {
-        if (!player || player.invulnTimer > 0 || player.dashTimer > 0 || state !== "playing") return;
+        if (!player || cheats.godMode || player.invulnTimer > 0 || player.dashTimer > 0 || state !== "playing") return;
         player.hp = Math.max(0, player.hp - dmg);
         player.invulnTimer = 0.55;
         player.vx += knockX;
@@ -1637,7 +3513,7 @@
         const dy = Math.sin(player.aimAngle);
 
         if (player.weapon === "pistol") {
-          player.fireCd = 0.23;
+          player.fireCd = cheats.noCooldowns ? 0.055 : 0.23;
           SFX.pistol();
           screenShake = Math.max(screenShake, 0.06);
 
@@ -1691,7 +3567,7 @@
             let bestTarget = null;
             let bestD = Infinity;
             enemies.forEach((e) => {
-              if (e.dead) return;
+              if (e.dead || e.immortal) return;
               const d = Math.hypot(e.x - hitCoin.x, e.y - hitCoin.y);
               if (d < bestD) {
                 bestD = d;
@@ -1805,7 +3681,7 @@
             damageEnemy(bestEnemy, dmg, dx * 120, dy * 60 - 40, isHeadshot ? "+HEADSHOT" : "+KILL");
           }
         } else if (player.weapon === "shotgun") {
-          player.fireCd = 0.56;
+          player.fireCd = cheats.noCooldowns ? 0.09 : 0.56;
           SFX.shotgun();
           screenShake = Math.max(screenShake, 0.14);
 
@@ -1839,9 +3715,11 @@
         if (state !== "playing" || !player || player.altCd > 0) return;
 
         if (player.weapon === "pistol") {
-          if (player.coins <= 0) return;
-          player.coins--;
-          player.altCd = 0.2;
+          if (!cheats.infResources) {
+            if (player.coins <= 0) return;
+            player.coins--;
+          }
+          player.altCd = cheats.noCooldowns ? 0.05 : 0.2;
           SFX.coin();
           const dx = Math.cos(player.aimAngle);
           const dy = Math.sin(player.aimAngle);
@@ -1854,8 +3732,8 @@
             dead: false,
           });
         } else if (player.weapon === "shotgun") {
-          player.altCd = 1.05;
-          player.fireCd = 0.35;
+          player.altCd = cheats.noCooldowns ? 0.09 : 1.05;
+          player.fireCd = cheats.noCooldowns ? 0.06 : 0.35;
           SFX.shotgun();
           const dx = Math.cos(player.aimAngle);
           const dy = Math.sin(player.aimAngle);
@@ -1877,7 +3755,7 @@
 
       function doPunchParry() {
         if (state !== "playing" || !player || player.punchCd > 0) return;
-        player.punchCd = 0.34;
+        player.punchCd = cheats.noCooldowns ? 0.07 : 0.34;
         player.punchAnim = 0.18;
         player.punchAngle = player.aimAngle;
 
@@ -1986,11 +3864,302 @@
         }
       }
 
+      // =========================================================================
+      // Whiplash Grapple Arm (Hotkey: R)
+      // =========================================================================
+      function cancelWhiplash(isJumpCancel = false) {
+        if (!whiplash || whiplash.mode === "idle") return;
+        const wasReelingPlayer = whiplash.mode === "reeling_player";
+        if (whiplash.targetEnemy) {
+          whiplash.targetEnemy.whiplashHooked = false;
+        }
+        whiplash.mode = "idle";
+        whiplash.targetEnemy = null;
+        whiplash.targetPoint = null;
+        whiplash.cd = 0.24;
+
+        if (wasReelingPlayer && isJumpCancel && player) {
+          player.vy = Math.min(player.vy * 0.45, -540);
+          player.vx *= 0.85;
+          player.jumpsLeft = Math.max(player.jumpsLeft, 1);
+          SFX.whiplashCancel();
+          spawnShockwave(player.x, player.y + 12, 54, "#4ade80", 3.5);
+          addStyle("+WHIPLASH CANCEL", 45, "#4ade80");
+          spawnFloatingText(player.x, player.y - 28, "WHIPLASH CANCEL!", "#4ade80", 14);
+        } else {
+          SFX.whiplashCancel();
+        }
+      }
+
+      function triggerWhiplash() {
+        if (state !== "playing" || !player || !whiplash) return;
+        if (whiplash.mode !== "idle") {
+          cancelWhiplash(false);
+          return;
+        }
+        if (whiplash.cd > 0 && !cheats.noCooldowns) return;
+
+        const ang = player.aimAngle;
+        const speed = 1780;
+        whiplash.mode = "extending";
+        whiplash.angle = ang;
+        whiplash.x = player.x + Math.cos(ang) * 18;
+        whiplash.y = player.y - 4 + Math.sin(ang) * 18;
+        whiplash.vx = Math.cos(ang) * speed;
+        whiplash.vy = Math.sin(ang) * speed;
+        whiplash.targetEnemy = null;
+        whiplash.targetPoint = null;
+        whiplash.timer = 0.5;
+
+        SFX.whiplashThrow();
+        spawnParticles(whiplash.x, whiplash.y, "#4ade80", 7, 170, 140, 2.8);
+      }
+
+      function updateWhiplash(dt) {
+        if (!whiplash || !player) return;
+        const p = player;
+        if (whiplash.cd > 0) whiplash.cd = Math.max(0, whiplash.cd - dt);
+
+        if (whiplash.mode === "idle") return;
+
+        if (whiplash.mode === "extending") {
+          const prevX = whiplash.x;
+          const prevY = whiplash.y;
+          whiplash.x += whiplash.vx * dt;
+          whiplash.y += whiplash.vy * dt;
+          whiplash.timer -= dt;
+
+          const segDist = (cx, cy) => {
+            const sx = whiplash.x - prevX;
+            const sy = whiplash.y - prevY;
+            const lenSq = sx * sx + sy * sy;
+            if (lenSq < 1e-6) return Math.hypot(cx - prevX, cy - prevY);
+            const t = Math.max(0, Math.min(1, ((cx - prevX) * sx + (cy - prevY) * sy) / lenSq));
+            return Math.hypot(cx - (prevX + sx * t), cy - (prevY + sy * t));
+          };
+
+          const distFromPlayer = Math.hypot(whiplash.x - p.x, whiplash.y - (p.y - 4));
+          if (
+            distFromPlayer > 680 ||
+            whiplash.timer <= 0 ||
+            whiplash.x < 8 ||
+            whiplash.x > W - 8 ||
+            whiplash.y < 8 ||
+            whiplash.y >= FLOOR_Y
+          ) {
+            whiplash.mode = "retracting";
+            return;
+          }
+
+          // 1. Check Enemy / Boss latch (swept collision so fast throws never miss)
+          for (const e of enemies) {
+            if (e.dead) continue;
+            const hitR = Math.max(e.w, e.h) * 0.62 + 16;
+            if (segDist(e.x, e.y) <= hitR) {
+              const isHeavy = e.isBoss || e.type === "brute";
+              e.whiplashedTimer = 2.2;
+              SFX.whiplashLatch();
+              spawnParticles(e.x, e.y, "#4ade80", 12, 220, 200, 3.2);
+              spawnShockwave(e.x, e.y, 46, "#4ade80", 3.5);
+              damageEnemy(e, isHeavy ? 18 : 12, 0, 0, "+WHIPLASH");
+              if (e.dead) {
+                whiplash.mode = "retracting";
+                return;
+              }
+
+              if (e.isBoxBoss) {
+                // Box boss: deal latch dmg & pop player up toward top of box!
+                whiplash.mode = "retracting";
+                p.vy = -480;
+                p.jumpsLeft = 2;
+                addStyle("+WHIPLASH SNAP", 55, "#4ade80");
+                return;
+              }
+              if (isHeavy) {
+                // Heavy enemy or Boss: pull PLAYER toward enemy!
+                whiplash.mode = "reeling_player";
+                whiplash.targetEnemy = e;
+                whiplash.targetPoint = null;
+                whiplash.timer = 1.5;
+                p.slamming = false;
+                p.sliding = false;
+                p.dashTimer = 0;
+                p.onGround = false;
+                addStyle("+WHIPLASH", 55, "#4ade80");
+              } else {
+                // Light enemy: YOINK enemy straight toward PLAYER!
+                e.windupTimer = 0;
+                e.lungeTimer = 0;
+                e.lungeParriable = false;
+                e.whiplashHooked = true;
+                whiplash.mode = "reeling_enemy";
+                whiplash.targetEnemy = e;
+                whiplash.targetPoint = null;
+                whiplash.timer = 1.25;
+                addStyle("+YOINK", 45, "#4ade80");
+                spawnFloatingText(e.x, e.y - 26, "YOINK!", "#4ade80", 15);
+              }
+              return;
+            }
+          }
+
+          // 2. Check Puzzle Sequence Switches (activate from range!)
+          if (
+            puzzle &&
+            !puzzle.solved &&
+            (puzzle.kind === "sequence" || (puzzle.kind === "omega_trial" && puzzle.stage === 3))
+          ) {
+            for (const sw of puzzle.switches) {
+              if (segDist(sw.x, sw.y) <= sw.r + 18) {
+                SFX.whiplashLatch();
+                handlePuzzleSwitchHit(sw, puzzle.switches);
+                whiplash.mode = "retracting";
+                return;
+              }
+            }
+          }
+
+          // 3. Check Tossed Coins (catch & juggle coin cleanly in front of player!)
+          for (const c of coins) {
+            if (c.dead) continue;
+            if (segDist(c.x, c.y) <= 30) {
+              SFX.coin();
+              c.vx = (p.x - c.x) * 2.4;
+              c.vy = -340;
+              c.life = 2.4;
+              addStyle("+COIN CATCH", 35, "#facc15");
+              spawnFloatingText(c.x, c.y - 16, "CATCH!", "#facc15", 14);
+              whiplash.mode = "retracting";
+              return;
+            }
+          }
+
+          // 4. Check Green Arena Hookpoints (aerial grapple zip!)
+          for (const hp of HOOKPOINTS) {
+            if (segDist(hp.x, hp.y) <= hp.r + 24) {
+              SFX.whiplashLatch();
+              spawnShockwave(hp.x, hp.y, 48, "#4ade80", 3.5);
+              spawnParticles(hp.x, hp.y, "#86efac", 10, 180, 140, 3);
+              whiplash.mode = "reeling_player";
+              whiplash.targetPoint = hp;
+              whiplash.targetEnemy = null;
+              whiplash.timer = 1.35;
+              p.slamming = false;
+              p.sliding = false;
+              p.dashTimer = 0;
+              const wasAir = !p.onGround;
+              p.onGround = false;
+              if (wasAir) addStyle("+HOOKPOINT", 30, "#4ade80");
+              return;
+            }
+          }
+        } else if (whiplash.mode === "reeling_player") {
+          whiplash.timer -= dt;
+          let tx, ty;
+          const isEnemyTarget = Boolean(whiplash.targetEnemy);
+          if (isEnemyTarget) {
+            if (whiplash.targetEnemy.dead) {
+              cancelWhiplash(false);
+              return;
+            }
+            tx = whiplash.targetEnemy.x;
+            ty = whiplash.targetEnemy.y;
+          } else if (whiplash.targetPoint) {
+            tx = whiplash.targetPoint.x;
+            ty = whiplash.targetPoint.y;
+          } else {
+            cancelWhiplash(false);
+            return;
+          }
+
+          whiplash.x = tx;
+          whiplash.y = ty;
+          const dx = tx - p.x;
+          const dy = ty - p.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          whiplash.angle = Math.atan2(dy, dx);
+
+          const pullSpeed = 1080;
+          p.vx = (dx / dist) * pullSpeed;
+          p.vy = (dy / dist) * pullSpeed;
+          if (isEnemyTarget) {
+            // Brief contact shield while zipping into a heavy enemy / boss
+            p.invulnTimer = Math.max(p.invulnTimer, 0.14);
+          }
+          ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#22c55e", life: 0.15, maxLife: 0.15 });
+
+          const stopDist = isEnemyTarget ? 76 : 38;
+          if (dist <= stopDist || whiplash.timer <= 0) {
+            p.vy = -370;
+            p.vx *= 0.42;
+            p.jumpsLeft = isEnemyTarget ? 1 : 2;
+            spawnParticles(p.x, p.y, "#4ade80", 10, 190, 180, 3);
+            whiplash.mode = "idle";
+            whiplash.targetEnemy = null;
+            whiplash.targetPoint = null;
+            whiplash.cd = 0.24;
+          }
+        } else if (whiplash.mode === "reeling_enemy") {
+          whiplash.timer -= dt;
+          const e = whiplash.targetEnemy;
+          if (!e || e.dead) {
+            whiplash.targetEnemy = null;
+            whiplash.mode = "retracting";
+            return;
+          }
+
+          const destX = Math.max(36, Math.min(W - 36, p.x + Math.cos(p.aimAngle) * 62));
+          const destY = Math.max(40, Math.min(FLOOR_Y - e.h / 2, p.y - 8));
+          const dx = destX - e.x;
+          const dy = destY - e.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const pullSpeed = 980;
+
+          e.vx = (dx / dist) * pullSpeed;
+          e.vy = (dy / dist) * pullSpeed;
+          e.x += e.vx * dt;
+          e.y += e.vy * dt;
+          e.onGround = false;
+          e.airTime += dt;
+
+          whiplash.x = e.x;
+          whiplash.y = e.y;
+          whiplash.angle = Math.atan2(e.y - (p.y - 4), e.x - p.x);
+
+          if (Math.random() < 0.5) {
+            spawnParticles(e.x, e.y, "#4ade80", 1, 90, 120, 2.6);
+          }
+
+          if (dist <= 44 || Math.hypot(e.x - p.x, e.y - p.y) <= 78 || whiplash.timer <= 0) {
+            e.vx *= 0.18;
+            e.vy = -210;
+            e.whiplashHooked = false;
+            e.whiplashedTimer = 2.4;
+            whiplash.mode = "idle";
+            whiplash.targetEnemy = null;
+            whiplash.cd = 0.24;
+          }
+        } else if (whiplash.mode === "retracting") {
+          const dx = p.x - whiplash.x;
+          const dy = p.y - 4 - whiplash.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const retSpeed = 2200;
+          whiplash.x += (dx / dist) * retSpeed * dt;
+          whiplash.y += (dy / dist) * retSpeed * dt;
+          whiplash.angle = Math.atan2(-dy, -dx);
+          if (dist <= 44) {
+            whiplash.mode = "idle";
+            whiplash.cd = 0.14;
+          }
+        }
+      }
+
       function doDash() {
         if (state !== "playing" || !player) return;
-        if (player.stamina < 1.0 || player.dashTimer > 0) return;
+        if ((!cheats.infResources && player.stamina < 1.0) || player.dashTimer > 0) return;
+        if (whiplash && whiplash.mode === "reeling_player") cancelWhiplash(false);
 
-        player.stamina -= 1.0;
+        if (!cheats.infResources) player.stamina -= 1.0;
         player.dashTimer = 0.16;
         player.slamming = false;
         player.sliding = false;
@@ -2009,6 +4178,10 @@
 
       function doJump() {
         if (state !== "playing" || !player) return;
+        if (whiplash && whiplash.mode === "reeling_player") {
+          cancelWhiplash(true);
+          return;
+        }
 
         if (player.onGround || player.slamStorageTimer > 0) {
           const superJump = player.slamStorageTimer > 0;
@@ -2027,16 +4200,27 @@
             spawnFloatingText(player.x, player.y - 26, "SUPER JUMP!", "#38bdf8", 15);
           }
           playTone(260, 420, 0.08, "triangle", 0.07);
-        } else if (player.x <= 32 || player.x >= W - 32) {
-          const pushDir = player.x <= 32 ? 1 : -1;
+        } else if (
+          (wave25 &&
+            (player.x <= wave25.box.x + 6 + player.w / 2 + 10 ||
+              player.x >= wave25.box.x + wave25.box.w - 6 - player.w / 2 - 10)) ||
+          (!wave25 && (player.x <= 32 || player.x >= W - 32))
+        ) {
+          const pushDir = wave25
+            ? player.x < wave25.box.x + wave25.box.w / 2
+              ? 1
+              : -1
+            : player.x <= 32
+              ? 1
+              : -1;
           player.vx = pushDir * 440;
           player.vy = -580;
           player.slamming = false;
           spawnParticles(player.x, player.y, "#38bdf8", 8, 160, 200, 3);
           playTone(300, 520, 0.09, "triangle", 0.08);
-        } else if (player.jumpsLeft > 0) {
-          player.vy = -555;
-          player.jumpsLeft--;
+        } else if (player.jumpsLeft > 0 || cheats.moonJump) {
+          player.vy = cheats.moonJump ? -610 : -555;
+          if (!cheats.moonJump) player.jumpsLeft--;
           player.slamming = false;
           spawnParticles(player.x, player.y + 20, "#94a3b8", 7, 130, 200, 2.5);
           playTone(320, 500, 0.08, "triangle", 0.07);
@@ -2057,6 +4241,7 @@
             playTone(180, 110, 0.1, "sawtooth", 0.06);
           }
         } else if (!player.slamming) {
+          if (whiplash && whiplash.mode === "reeling_player") cancelWhiplash(false);
           player.slamming = true;
           player.dashTimer = 0;
           player.dropThroughTimer = 0.22;
@@ -2391,6 +4576,27 @@
         if (parryFlash > 0) parryFlash = Math.max(0, parryFlash - dt);
         if (hurtFlash > 0) hurtFlash = Math.max(0, hurtFlash - dt);
         if (screenShake > 0) screenShake = Math.max(0, screenShake - dt);
+        if (mapFlashTimer > 0) mapFlashTimer = Math.max(0, mapFlashTimer - dt);
+
+        // Animate moving platforms for the current map
+        PLATFORMS.forEach((pl) => {
+          const prevX = pl.x;
+          const prevY = pl.y;
+          if (pl.moveAxis === "x") {
+            pl.x = pl.baseX + Math.sin(globalClock * (pl.speed || 1) + (pl.phase || 0)) * (pl.amp || 80);
+          } else if (pl.moveAxis === "y") {
+            pl.y = pl.baseY + Math.sin(globalClock * (pl.speed || 1) + (pl.phase || 0)) * (pl.amp || 24);
+          }
+          pl.dx = pl.x - prevX;
+          pl.dy = pl.y - prevY;
+        });
+
+        // Keep player anchored to a moving platform when standing on it
+        if (player && player.onGround && player.standingPlat) {
+          player.x = Math.max(20, Math.min(W - 20, player.x + player.standingPlat.dx));
+          player.y += player.standingPlat.dy;
+        }
+        if (player) player.standingPlat = null;
 
         if (hitstopTimer > 0) {
           hitstopTimer = Math.max(0, hitstopTimer - dt);
@@ -2422,20 +4628,29 @@
         if (p.slamStorageTimer > 0) p.slamStorageTimer = Math.max(0, p.slamStorageTimer - dt);
         if (p.dropThroughTimer > 0) p.dropThroughTimer = Math.max(0, p.dropThroughTimer - dt);
 
-        if (p.stamina < p.maxStamina) {
-          p.stamina = Math.min(p.maxStamina, p.stamina + 0.88 * dt);
+        if (cheats.godMode) {
+          p.hp = p.maxHp;
         }
+        if (cheats.infResources) {
+          p.stamina = p.maxStamina;
+          p.coins = p.maxCoins;
+        } else {
+          if (p.stamina < p.maxStamina) {
+            p.stamina = Math.min(p.maxStamina, p.stamina + 0.88 * dt);
+          }
 
-        // Fast coin recharge during Ricoshot Relay puzzle so player never waits long
-        const coinInterval = puzzle && puzzle.kind === "ricoshot_relay" ? 0.55 : 2.5;
-        if (p.coins < p.maxCoins) {
-          p.coinRegen += dt;
-          if (p.coinRegen >= coinInterval) {
-            p.coins++;
-            p.coinRegen = 0;
+          // Fast coin recharge during Ricoshot Relay puzzle so player never waits long
+          const coinInterval = puzzle && puzzle.kind === "ricoshot_relay" ? 0.55 : 2.5;
+          if (p.coins < p.maxCoins) {
+            p.coinRegen += dt;
+            if (p.coinRegen >= coinInterval) {
+              p.coins++;
+              p.coinRegen = 0;
+            }
           }
         }
 
+        if (touchFireHeld) applyTouchAutoAim(false);
         if (mouse.down) firePrimary();
 
         const crouchHeld = keys["s"] || keys["c"] || keys["control"];
@@ -2451,7 +4666,11 @@
           p.y = prevBottom - p.h / 2;
         }
 
-        if (p.dashTimer > 0) {
+        updateWhiplash(dt);
+
+        if (whiplash && whiplash.mode === "reeling_player") {
+          // Velocity is driven directly by Whiplash grapple pull
+        } else if (p.dashTimer > 0) {
           p.dashTimer -= dt;
           p.vx = p.dashDir * 740;
           p.vy = 0;
@@ -2461,7 +4680,7 @@
           ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#f97316", life: 0.15, maxLife: 0.15 });
         } else if (p.sliding) {
           p.vx = p.slideDir * Math.max(Math.abs(p.vx), 520);
-          p.vy += GRAVITY * dt;
+          p.vy += (cheats.moonJump ? GRAVITY * 0.55 : GRAVITY) * dt;
           if (Math.random() < 0.7) {
             spawnParticles(p.x - p.slideDir * 10, p.y + p.h / 2, "#facc15", 1, 90, 260, 2.4);
           }
@@ -2472,75 +4691,113 @@
           const targetVx = moveInput * 365;
           const accel = p.onGround ? 15 : 8.5;
           p.vx += (targetVx - p.vx) * Math.min(1, accel * dt);
-          p.vy += GRAVITY * dt;
+          p.vy += (cheats.moonJump ? GRAVITY * 0.55 : GRAVITY) * dt;
         }
 
         const oldBottom = p.y + p.h / 2;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
-        if (p.x < 20) {
-          p.x = 20;
-          if (p.sliding) p.sliding = false;
-        }
-        if (p.x > W - 20) {
-          p.x = W - 20;
-          if (p.sliding) p.sliding = false;
-        }
-        if (p.y < 24) {
-          p.y = 24;
-          p.vy = Math.max(0, p.vy);
-        }
+        if (wave25) {
+          updateWave25(dt);
+          const b = wave25.box;
+          // Carry player smoothly with the moving box
+          p.x += b.dx;
+          p.y += b.dy;
 
-        p.onGround = false;
-        const newBottom = p.y + p.h / 2;
+          const minX = b.x + 6 + p.w / 2;
+          const maxX = b.x + b.w - 6 - p.w / 2;
+          const minY = b.y + 6 + p.h / 2;
+          const floorY = b.y + b.h - 6;
 
-        // Check Slam Pressure Pads on platforms BEFORE dropping through!
-        if (p.slamming && puzzle && puzzle.kind === "slam_plates" && !puzzle.solved) {
-          for (const pad of puzzle.pads) {
-            if (pad.y === FLOOR_Y) continue;
-            if (
-              Math.abs(p.x - pad.x) < pad.w * 0.65 &&
-              oldBottom <= pad.y + 18 &&
-              newBottom >= pad.y
-            ) {
-              p.y = pad.y - p.h / 2;
-              p.vy = 0;
-              p.onGround = true;
-              p.jumpsLeft = 2;
-              triggerGroundSlamImpact(p.x, pad.y);
-              break;
+          if (p.x < minX) {
+            p.x = minX;
+            if (p.sliding) p.sliding = false;
+          }
+          if (p.x > maxX) {
+            p.x = maxX;
+            if (p.sliding) p.sliding = false;
+          }
+          if (p.y < minY) {
+            p.y = minY;
+            p.vy = Math.max(0, p.vy);
+          }
+
+          p.onGround = false;
+          if (p.y + p.h / 2 >= floorY) {
+            p.y = floorY - p.h / 2;
+            if (p.slamming) {
+              triggerGroundSlamImpact(p.x, floorY);
+            }
+            p.vy = 0;
+            p.onGround = true;
+            p.jumpsLeft = 2;
+          }
+        } else {
+          if (p.x < 20) {
+            p.x = 20;
+            if (p.sliding) p.sliding = false;
+          }
+          if (p.x > W - 20) {
+            p.x = W - 20;
+            if (p.sliding) p.sliding = false;
+          }
+          if (p.y < 24) {
+            p.y = 24;
+            p.vy = Math.max(0, p.vy);
+          }
+
+          p.onGround = false;
+          const newBottom = p.y + p.h / 2;
+
+          // Check Slam Pressure Pads on platforms BEFORE dropping through!
+          if (p.slamming && puzzle && puzzle.kind === "slam_plates" && !puzzle.solved) {
+            for (const pad of puzzle.pads) {
+              if (pad.y === FLOOR_Y) continue;
+              if (
+                Math.abs(p.x - pad.x) < pad.w * 0.65 &&
+                oldBottom <= pad.y + 18 &&
+                newBottom >= pad.y
+              ) {
+                p.y = pad.y - p.h / 2;
+                p.vy = 0;
+                p.onGround = true;
+                p.jumpsLeft = 2;
+                triggerGroundSlamImpact(p.x, pad.y);
+                break;
+              }
             }
           }
-        }
 
-        // Standard One-Way Platforms
-        if (!p.onGround && p.vy >= 0 && !p.slamming && p.dropThroughTimer <= 0 && !crouchHeld) {
-          for (const plat of PLATFORMS) {
-            if (
-              p.x + p.w * 0.4 > plat.x &&
-              p.x - p.w * 0.4 < plat.x + plat.w &&
-              oldBottom <= plat.y + 8 &&
-              newBottom >= plat.y
-            ) {
-              p.y = plat.y - p.h / 2;
-              p.vy = 0;
-              p.onGround = true;
-              p.jumpsLeft = 2;
-              break;
+          // Standard One-Way Platforms
+          if (!p.onGround && p.vy >= 0 && !p.slamming && p.dropThroughTimer <= 0 && !crouchHeld) {
+            for (const plat of PLATFORMS) {
+              if (
+                p.x + p.w * 0.4 > plat.x &&
+                p.x - p.w * 0.4 < plat.x + plat.w &&
+                oldBottom <= plat.y + 8 &&
+                newBottom >= plat.y
+              ) {
+                p.y = plat.y - p.h / 2;
+                p.vy = 0;
+                p.onGround = true;
+                p.standingPlat = plat;
+                p.jumpsLeft = 2;
+                break;
+              }
             }
           }
-        }
 
-        // Main Floor
-        if (p.y + p.h / 2 >= FLOOR_Y) {
-          p.y = FLOOR_Y - p.h / 2;
-          if (p.slamming) {
-            triggerGroundSlamImpact(p.x, FLOOR_Y);
+          // Main Floor
+          if (p.y + p.h / 2 >= FLOOR_Y) {
+            p.y = FLOOR_Y - p.h / 2;
+            if (p.slamming) {
+              triggerGroundSlamImpact(p.x, FLOOR_Y);
+            }
+            p.vy = 0;
+            p.onGround = true;
+            p.jumpsLeft = 2;
           }
-          p.vy = 0;
-          p.onGround = true;
-          p.jumpsLeft = 2;
         }
 
         // --- Update Active Puzzle Round ---
@@ -2575,6 +4832,10 @@
           }
           if (puzzle.kind === "slam_plates") {
             puzzle.pads.forEach((pad) => {
+              if (pad.attachedPlat) {
+                pad.x = pad.attachedPlat.x + pad.attachedPlat.w / 2;
+                pad.y = pad.attachedPlat.y;
+              }
               if (pad.charged) {
                 pad.timer -= dt;
                 if (pad.timer <= 0) {
@@ -2604,8 +4865,12 @@
         enemies.forEach((e) => {
           if (e.dead) return;
           if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
+          if (e.whiplashedTimer > 0) e.whiplashedTimer = Math.max(0, e.whiplashedTimer - dt);
+          if (e.whiplashHooked) return;
 
-          if (e.isBoss) {
+          if (e.isBoxBoss) {
+            return;
+          } else if (e.isBoss) {
             updateBossAI(e, p, dt);
           } else {
             const dx = p.x - e.x;
@@ -2820,7 +5085,8 @@
           c.x += c.vx * dt;
           c.y += c.vy * dt;
           c.life -= dt;
-          if (c.y >= FLOOR_Y - 4 || c.life <= 0) c.dead = true;
+          const coinFloor = wave25 ? wave25.box.y + wave25.box.h - 10 : FLOOR_Y - 4;
+          if (c.y >= coinFloor || c.life <= 0) c.dead = true;
         });
         coins = coins.filter((c) => !c.dead);
 
@@ -2967,6 +5233,10 @@
             waveBreakTimer -= dt;
             if (waveBreakTimer <= 0) {
               puzzle = null;
+              if (wave25) {
+                wave25 = null;
+                PLATFORMS = []; // Restore map platforms & hookpoints for Wave 26
+              }
               startWave(wave + 1);
             }
           }
@@ -2989,6 +5259,12 @@
           stamEls[i].style.width = `${fill * 100}%`;
         }
 
+        if (mapPill && currentMap) {
+          mapPill.textContent = currentMap.shortName;
+          mapPill.style.borderColor = currentMap.accent;
+          mapPill.style.color = currentMap.badgeText;
+        }
+
         const kind = getWaveKind(wave);
         wavePill.classList.toggle("wave-badge-boss", kind === "boss");
         wavePill.classList.toggle("wave-badge-puzzle", kind === "puzzle");
@@ -3002,6 +5278,27 @@
           enemiesPill.textContent = puzzle.solved ? "PUZZLE SOLVED" : "PUZZLE ACTIVE";
         } else {
           enemiesPill.textContent = `HOSTILES: ${enemies.length + spawners.length}`;
+        }
+
+        if (whiplash && armWhiplashBtn && whiplashStatusEl) {
+          const isActive = whiplash.mode !== "idle";
+          const isCd = !isActive && whiplash.cd > 0;
+          armWhiplashBtn.classList.toggle("active", isActive);
+          armWhiplashBtn.classList.toggle("cooldown", isCd);
+          whiplashStatusEl.textContent =
+            whiplash.mode === "reeling_enemy"
+              ? "PULLING!"
+              : whiplash.mode === "reeling_player"
+                ? "ZIPPING!"
+                : isActive
+                  ? "LAUNCHED"
+                  : isCd
+                    ? "RELOAD"
+                    : "READY";
+        }
+
+        if (tSlamBtn && player) {
+          tSlamBtn.textContent = player.onGround ? "▼ SLIDE" : "▼ SLAM";
         }
 
         const rank = getCurrentRank();
@@ -3021,26 +5318,25 @@
         }
 
         const kind = getWaveKind(wave);
+        const mp = currentMap || ARENA_MAPS[0];
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         if (kind === "puzzle") {
           bgGrad.addColorStop(0, "#08121f");
           bgGrad.addColorStop(0.65, "#0c1d30");
           bgGrad.addColorStop(1, "#10283d");
-        } else if (kind === "boss") {
-          bgGrad.addColorStop(0, "#17050a");
-          bgGrad.addColorStop(0.65, "#2b0812");
-          bgGrad.addColorStop(1, "#3b0a14");
         } else {
-          bgGrad.addColorStop(0, "#0b0b12");
-          bgGrad.addColorStop(0.65, "#150911");
-          bgGrad.addColorStop(1, "#220a0f");
+          bgGrad.addColorStop(0, mp.skyTop);
+          bgGrad.addColorStop(0.65, mp.skyMid);
+          bgGrad.addColorStop(1, mp.skyBot);
         }
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Cyber Grid Lines
-        ctx.strokeStyle =
-          kind === "puzzle" ? "rgba(56, 189, 248, 0.1)" : "rgba(239, 68, 68, 0.09)";
+        // Theme-Specific Background Architecture
+        drawMapBackdrop(mp, kind);
+
+        // Arena Grid Lines
+        ctx.strokeStyle = kind === "puzzle" ? "rgba(56, 189, 248, 0.1)" : mp.gridColor;
         ctx.lineWidth = 1;
         for (let x = 0; x <= W; x += 48) {
           ctx.beginPath();
@@ -3055,19 +5351,30 @@
           ctx.stroke();
         }
 
-        // Main Floor
-        ctx.fillStyle = "#18181f";
-        ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
-        ctx.fillStyle = kind === "puzzle" ? "#38bdf8" : "#ef4444";
-        ctx.fillRect(0, FLOOR_Y, W, 3);
+        if (wave25) {
+          drawWave25Box();
+        } else {
+          // Main Floor
+          ctx.fillStyle = mp.floorColor;
+          ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
+          ctx.fillStyle = kind === "puzzle" ? "#38bdf8" : kind === "boss" ? "#ef4444" : mp.floorTrim;
+          ctx.fillRect(0, FLOOR_Y, W, 3);
 
-        // Platforms
-        PLATFORMS.forEach((pl) => {
-          ctx.fillStyle = "#272733";
-          ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
-          ctx.fillStyle = "#38bdf8";
-          ctx.fillRect(pl.x, pl.y, pl.w, 3);
-        });
+          // Platforms (with subtle motion indicator arrows on moving platforms)
+          PLATFORMS.forEach((pl) => {
+            ctx.fillStyle = mp.platFill;
+            ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+            ctx.fillStyle = pl.moveAxis ? "#facc15" : mp.platTrim;
+            ctx.fillRect(pl.x, pl.y, pl.w, 3);
+            if (pl.moveAxis) {
+              ctx.fillStyle = "rgba(250, 204, 21, 0.65)";
+              ctx.fillRect(pl.x + pl.w / 2 - 10, pl.y + 6, 20, 3);
+            }
+          });
+        }
+
+        // Green Whiplash Hookpoint Orbs
+        drawHookpoints();
 
         // Puzzle Arena Elements
         if (puzzle) drawPuzzleElements();
@@ -3113,6 +5420,9 @@
 
         // Enemies & Bosses
         enemies.forEach(drawEnemy);
+
+        // Whiplash Cable & Spearhead
+        drawWhiplash();
 
         // Player
         if (player) drawPlayer(player);
@@ -3162,15 +5472,26 @@
               ctx.fill();
             }
           }
-          ctx.fillStyle = pr.color;
-          ctx.beginPath();
-          ctx.arc(0, 0, pr.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = pr.parried ? 2.5 : 1.5;
-          ctx.stroke();
+          if (pr.kind === "music_note") {
+            ctx.fillStyle = pr.parried ? "#fde047" : "#fef08a";
+            ctx.font = '900 22px "Segoe UI", sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("♫", 0, 1);
+          } else {
+            ctx.fillStyle = pr.color;
+            ctx.beginPath();
+            ctx.arc(0, 0, pr.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = pr.parried ? 2.5 : 1.5;
+            ctx.stroke();
+          }
           ctx.restore();
         });
+
+        // Wave 25 Gaster Blasters & V3 Beams
+        if (wave25) drawWave25Blasters();
 
         // Particles
         particles.forEach((pt) => {
@@ -3199,6 +5520,7 @@
         drawBossBar();
         drawPuzzleObjectiveBar();
         drawStyleFeed();
+        drawCheatWatermark();
 
         // Wave Banner
         if (bannerTimer > 0 && bannerText) {
@@ -3226,7 +5548,106 @@
           ctx.fillStyle = `rgba(220, 38, 38, ${hurtFlash * 0.65})`;
           ctx.fillRect(0, 0, W, H);
         }
+        if (mapFlashTimer > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.45, mapFlashTimer);
+          ctx.fillStyle = mapFlashColor;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
 
+        ctx.restore();
+      }
+
+      function drawMapBackdrop(mp, kind) {
+        ctx.save();
+        if (mp.theme === "cyber") {
+          // Distant red monolith towers
+          ctx.fillStyle = "rgba(239, 68, 68, 0.06)";
+          [60, 210, 440, 720, 890].forEach((tx, idx) => {
+            const tw = 64 + (idx % 2) * 32;
+            const th = 190 + (idx % 3) * 75;
+            ctx.fillRect(tx, FLOOR_Y - th, tw, th);
+          });
+        } else if (mp.theme === "limbo") {
+          // Stained-glass Gothic arches
+          ctx.strokeStyle = "rgba(110, 231, 183, 0.14)";
+          ctx.fillStyle = "rgba(16, 185, 129, 0.05)";
+          ctx.lineWidth = 3;
+          [170, 510, 850].forEach((cx) => {
+            ctx.beginPath();
+            ctx.moveTo(cx - 75, FLOOR_Y);
+            ctx.lineTo(cx - 75, 220);
+            ctx.arc(cx, 220, 75, Math.PI, 0, false);
+            ctx.lineTo(cx + 75, FLOOR_Y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+        } else if (mp.theme === "lust") {
+          // Neon skyline skyscrapers + slanted neon rain
+          ctx.fillStyle = "rgba(232, 121, 249, 0.07)";
+          const towers = [
+            [40, 280, 95],
+            [160, 360, 75],
+            [270, 240, 110],
+            [630, 260, 105],
+            [760, 390, 85],
+            [875, 300, 95],
+          ];
+          towers.forEach(([x, h, w]) => {
+            ctx.fillRect(x, FLOOR_Y - h, w, h);
+            ctx.fillStyle = "rgba(244, 114, 182, 0.16)";
+            ctx.fillRect(x, FLOOR_Y - h, w, 3);
+            ctx.fillStyle = "rgba(232, 121, 249, 0.07)";
+          });
+          ctx.strokeStyle = "rgba(244, 114, 182, 0.18)";
+          ctx.lineWidth = 1.2;
+          for (let i = 0; i < 24; i++) {
+            const rx = ((i * 87 + globalClock * 90) % (W + 80)) - 40;
+            const ry = (i * 53 + globalClock * 520) % FLOOR_Y;
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 6, ry + 18);
+            ctx.stroke();
+          }
+        } else if (mp.theme === "greed") {
+          // Blazing desert sun + colossal pyramid silhouette
+          const sunGrad = ctx.createRadialGradient(W / 2, 130, 10, W / 2, 130, 175);
+          sunGrad.addColorStop(0, "rgba(253, 224, 71, 0.32)");
+          sunGrad.addColorStop(0.5, "rgba(245, 158, 11, 0.12)");
+          sunGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
+          ctx.fillStyle = sunGrad;
+          ctx.beginPath();
+          ctx.arc(W / 2, 130, 175, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(250, 204, 21, 0.08)";
+          ctx.strokeStyle = "rgba(250, 204, 21, 0.2)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(W / 2, 110);
+          ctx.lineTo(W / 2 + 340, FLOOR_Y);
+          ctx.lineTo(W / 2 - 340, FLOOR_Y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (mp.theme === "violence") {
+          // Stark crimson pillars + rising ash embers
+          ctx.fillStyle = "rgba(248, 113, 113, 0.08)";
+          [110, 310, 710, 910].forEach((px) => {
+            ctx.fillRect(px - 22, 0, 44, FLOOR_Y);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+            ctx.fillRect(px - 2, 0, 4, FLOOR_Y);
+            ctx.fillStyle = "rgba(248, 113, 113, 0.08)";
+          });
+          ctx.fillStyle = "rgba(251, 146, 60, 0.45)";
+          for (let i = 0; i < 20; i++) {
+            const ex = (i * 97 + Math.sin(globalClock * 1.3 + i) * 35 + W) % W;
+            const ey = FLOOR_Y - ((i * 61 + globalClock * 65) % FLOOR_Y);
+            ctx.fillRect(ex, ey, 3, 3);
+          }
+        }
         ctx.restore();
       }
 
@@ -3369,6 +5790,74 @@
       }
 
       function drawBossBar() {
+        if (wave25) {
+          const sans = enemies.find((e) => e.bossId === "w25_sans" && !e.dead);
+          const pianoBoss = enemies.find((e) => e.bossId === "w25_piano" && !e.dead);
+          const v3 = enemies.find((e) => e.bossId === "w25_v3" && !e.dead);
+          if (!sans && !pianoBoss && !v3) return;
+
+          const totalW = 700;
+          const sx = (W - totalW) / 2;
+          const by = 10;
+          const colW = 216;
+          const gap = 26;
+
+          ctx.save();
+          ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+          ctx.beginPath();
+          ctx.roundRect(sx - 12, by - 4, totalW + 24, 52, 10);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Slot 1: SANS
+          const x1 = sx;
+          ctx.font = '900 11.5px "Segoe UI", sans-serif';
+          ctx.textAlign = "left";
+          ctx.fillStyle = sans ? "#7dd3fc" : "#64748b";
+          ctx.fillText(sans ? `SANS — ${Math.ceil(sans.hp)}` : "SANS — DEFEATED", x1, by + 13);
+          ctx.fillStyle = "#27272a";
+          ctx.fillRect(x1, by + 20, colW, 14);
+          if (sans) {
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(x1, by + 20, colW * Math.max(0, sans.hp / sans.maxHp), 14);
+          }
+
+          // Slot 2: IMMORTAL PIANO (RUSH E Progress!)
+          const x2 = sx + colW + gap;
+          const pn = wave25.piano;
+          const pct = Math.min(1, pn.noteIndex / pn.totalNotes);
+          ctx.fillStyle = pianoBoss ? "#fde047" : "#4ade80";
+          ctx.fillText(
+            pianoBoss
+              ? `PIANO (RUSH E ${Math.round(pct * 100)}%)${pn.overdrive ? " ⚡" : ""}`
+              : "PIANO — EXPLODED!",
+            x2,
+            by + 13
+          );
+          ctx.fillStyle = "#27272a";
+          ctx.fillRect(x2, by + 20, colW, 14);
+          if (pianoBoss) {
+            ctx.fillStyle = pn.overdrive ? "#f97316" : "#facc15";
+            ctx.fillRect(x2, by + 20, colW * pct, 14);
+          }
+
+          // Slot 3: V3 (BIG V2)
+          const x3 = sx + (colW + gap) * 2;
+          ctx.fillStyle = v3 ? "#fca5a5" : "#64748b";
+          ctx.fillText(v3 ? `V3 — ${Math.ceil(v3.hp)}` : "V3 — SCRAPPED", x3, by + 13);
+          ctx.fillStyle = "#27272a";
+          ctx.fillRect(x3, by + 20, colW, 14);
+          if (v3) {
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(x3, by + 20, colW * Math.max(0, v3.hp / v3.maxHp), 14);
+          }
+
+          ctx.restore();
+          return;
+        }
+
         const boss = enemies.find((e) => e.isBoss && !e.dead);
         if (!boss) return;
         const barW = 540;
@@ -3425,6 +5914,87 @@
         ctx.font = '700 12.5px "Segoe UI", sans-serif';
         ctx.fillStyle = "#f8fafc";
         ctx.fillText(puzzle.hint, W / 2, by + 36);
+        ctx.restore();
+      }
+
+      function drawHookpoints() {
+        const pulse = 0.65 + Math.sin(globalClock * 5) * 0.35;
+        HOOKPOINTS.forEach((hp) => {
+          ctx.save();
+          ctx.translate(hp.x, hp.y);
+
+          // Outer pulsing grapple ring
+          ctx.strokeStyle = `rgba(74, 222, 128, ${0.4 + pulse * 0.45})`;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, hp.r + 5 + pulse * 2.5, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Rotating inner diamond
+          ctx.rotate(globalClock * 1.4);
+          ctx.fillStyle = "rgba(22, 163, 74, 0.32)";
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, -hp.r);
+          ctx.lineTo(hp.r, 0);
+          ctx.lineTo(0, hp.r);
+          ctx.lineTo(-hp.r, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Bright center core
+          ctx.fillStyle = "#bbf7d0";
+          ctx.beginPath();
+          ctx.arc(0, 0, 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      function drawWhiplash() {
+        if (!whiplash || !player || whiplash.mode === "idle") return;
+        const sx = player.x;
+        const sy = player.y - 4;
+        const ex = whiplash.x;
+        const ey = whiplash.y;
+
+        ctx.save();
+        // Outer neon green tether glow
+        ctx.strokeStyle = "rgba(34, 197, 94, 0.7)";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        // Inner bright cable core
+        ctx.strokeStyle = "#bbf7d0";
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([8, 6]);
+        ctx.lineDashOffset = -globalClock * 180;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Emerald Grappling Spearhead
+        ctx.translate(ex, ey);
+        ctx.rotate(whiplash.angle);
+        ctx.fillStyle = "#4ade80";
+        ctx.strokeStyle = "#052e16";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(14, 0);
+        ctx.lineTo(-7, -8);
+        ctx.lineTo(-3, 0);
+        ctx.lineTo(-7, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
         ctx.restore();
       }
 
@@ -3528,6 +6098,177 @@
           ctx.stroke();
         }
 
+        if (e.bossId === "w25_sans") {
+          // SANS FROM UNDERTALE (Blue Hoodie, White Skull, Grin, Glowing Cyan Left Eye)
+          // Pink slippers
+          ctx.fillStyle = "#f472b6";
+          ctx.fillRect(-13, 25, 11, 7);
+          ctx.fillRect(2, 25, 11, 7);
+          // Black shorts with white stripe
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(-14, 10, 28, 16);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(-14, 12, 3, 12);
+          ctx.fillRect(11, 12, 3, 12);
+          // Iconic Blue Hoodie
+          ctx.fillStyle = "#2563eb";
+          ctx.beginPath();
+          ctx.roundRect(-19, -12, 38, 25, 8);
+          ctx.fill();
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillRect(-5, -11, 10, 22);
+          // Skull
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.arc(0, -22, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(-12, -16, 24, 9);
+          // Eye Sockets + Glowing Cyan Eye!
+          ctx.fillStyle = "#09090b";
+          ctx.beginPath();
+          ctx.arc(-6, -24, 4.5, 0, Math.PI * 2);
+          ctx.arc(6, -24, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          if (e.eyeGlow > 0 || Math.sin(globalClock * 6) > 0.3) {
+            ctx.fillStyle = "#38bdf8";
+            ctx.shadowColor = "#38bdf8";
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(6, -24, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          } else {
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(-6, -24, 1.5, 0, Math.PI * 2);
+            ctx.arc(6, -24, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Classic Skeleton Grin
+          ctx.strokeStyle = "#09090b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-10, -13);
+          ctx.lineTo(10, -13);
+          for (let tx = -8; tx <= 8; tx += 4) {
+            ctx.moveTo(tx, -15);
+            ctx.lineTo(tx, -10);
+          }
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+
+        if (e.bossId === "w25_piano") {
+          // IMMORTAL GRAND PIANO (Shakes with Rush E + Glowing Keys!)
+          const pn = wave25 ? wave25.piano : null;
+          const bounce = pn && pn.keyFlash > 0 ? -5 : 0;
+          const shake = pn && pn.noteIndex > pn.totalNotes * 0.75 ? (Math.random() - 0.5) * 6 : 0;
+          ctx.translate(shake, bounce);
+
+          // Propped Grand Piano Lid
+          ctx.fillStyle = "#09090b";
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(-40, -10);
+          ctx.lineTo(-26, -34);
+          ctx.lineTo(38, -22);
+          ctx.lineTo(38, -10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Piano Body
+          ctx.fillStyle = "#18181b";
+          ctx.fillRect(-42, -10, 84, 34);
+          ctx.strokeStyle = pn && pn.keyFlash > 0 ? "#fde047" : "#a1a1aa";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(-42, -10, 84, 34);
+
+          // Legs
+          ctx.fillStyle = "#09090b";
+          ctx.fillRect(-36, 22, 8, 12);
+          ctx.fillRect(28, 22, 8, 12);
+
+          // White & Black Piano Keys!
+          const kw = 76 / 8;
+          for (let k = 0; k < 8; k++) {
+            const activeKey = pn && pn.keyFlash > 0 && k === pn.lastMidi % 8;
+            ctx.fillStyle = activeKey ? "#fde047" : "#f8fafc";
+            ctx.fillRect(-38 + k * kw, 4, kw - 1, 16);
+          }
+          for (let k = 0; k < 7; k++) {
+            if (k === 2 || k === 6) continue;
+            ctx.fillStyle = "#09090b";
+            ctx.fillRect(-38 + k * kw + kw * 0.65, 4, kw * 0.62, 10);
+          }
+
+          // Floating "RUSH E" badge
+          ctx.fillStyle = "#fde047";
+          ctx.font = '900 11px "Segoe UI", sans-serif';
+          ctx.textAlign = "center";
+          ctx.fillText(pn && pn.overdrive ? "♫ HYPER RUSH E ♫" : "♫ RUSH E ♫", 0, -38);
+          ctx.restore();
+          return;
+        }
+
+        if (e.bossId === "w25_v3") {
+          // V3 — BIGGER, MEANER VERSION OF V2 (Massive Crimson Armor + Golden Wings + Visor)
+          // Giant golden mechanical wings
+          ctx.fillStyle = "#facc15";
+          [-1, 1].forEach((side) => {
+            ctx.beginPath();
+            ctx.moveTo(side * 24, -14);
+            ctx.lineTo(side * 66, -46);
+            ctx.lineTo(side * 48, -6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(side * 24, 0);
+            ctx.lineTo(side * 62, 6);
+            ctx.lineTo(side * 42, 22);
+            ctx.closePath();
+            ctx.fill();
+          });
+
+          // Heavy Crimson Chassis
+          ctx.fillStyle = "#991b1b";
+          ctx.beginPath();
+          ctx.roundRect(-e.w / 2, -e.h / 2, e.w, e.h, 9);
+          ctx.fill();
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+
+          // Chest Reactor Plate
+          ctx.fillStyle = "#450a0a";
+          ctx.fillRect(-20, -8, 40, 28);
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(-14, -2, 28, 8);
+
+          // Iconic V-Series Glowing Golden Optic Visor
+          ctx.fillStyle = "#09090b";
+          ctx.beginPath();
+          ctx.roundRect(-20, -e.h / 2 + 6, 40, 24, 6);
+          ctx.fill();
+          ctx.fillStyle = "#fde047";
+          ctx.shadowColor = "#facc15";
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.arc(0, -e.h / 2 + 18, 9.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // "V3" Crown Label
+          ctx.fillStyle = "#fca5a5";
+          ctx.font = '900 13px "Segoe UI", sans-serif';
+          ctx.textAlign = "center";
+          ctx.fillText("V3", 0, -e.h / 2 - 8);
+          ctx.restore();
+          return;
+        }
+
         if (e.isBoss && e.bossId === "archangel_zero") {
           // Winged Archangel Boss
           ctx.fillStyle = "#facc15";
@@ -3594,6 +6335,33 @@
           ctx.fillRect(-bw / 2, -e.h / 2 - 11, bw * Math.max(0, e.hp / e.maxHp), 5);
         }
 
+        ctx.restore();
+      }
+
+      function drawCheatWatermark() {
+        const activeList = [];
+        if (cheats.godMode) activeList.push("GOD");
+        if (cheats.infResources) activeList.push("INF");
+        if (cheats.noCooldowns) activeList.push("NO-CD");
+        if (cheats.oneHitKill) activeList.push("OHK");
+        if (cheats.moonJump) activeList.push("MOON");
+        if (cheats.gameSpeed !== 1) activeList.push(`${cheats.gameSpeed}x`);
+        if (activeList.length === 0) return;
+
+        ctx.save();
+        const label = `⚡ CHEATS: ${activeList.join(" · ")}`;
+        ctx.font = '800 11.5px "Segoe UI", sans-serif';
+        const tw = ctx.measureText(label).width + 18;
+        ctx.fillStyle = "rgba(15, 16, 22, 0.78)";
+        ctx.beginPath();
+        ctx.roundRect(12, 12, tw, 24, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.textAlign = "left";
+        ctx.fillText(label, 21, 28);
         ctx.restore();
       }
 
@@ -3712,6 +6480,10 @@
         if (state === "playing") {
           state = "paused";
           mouse.down = false;
+          touchFireHeld = false;
+          aimTouchId = null;
+          clearMovePad();
+          keys["c"] = false;
           pauseBtn.textContent = "Resume [P]";
           showOverlay("paused");
         } else if (state === "paused") {
@@ -3760,7 +6532,18 @@
       );
 
       window.addEventListener("keydown", (evt) => {
+        const tag = evt.target && evt.target.tagName ? evt.target.tagName.toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+          return;
+        }
+
         const k = evt.key.toLowerCase();
+
+        if (k === "g" && cheats.unlocked) {
+          evt.preventDefault();
+          toggleCheatPanel();
+          return;
+        }
 
         if (k === "p" || k === "escape") {
           if (state === "playing" || state === "paused") {
@@ -3785,6 +6568,7 @@
           else if (k === "shift") doDash();
           else if (k === "s" || k === "c" || k === "control") triggerSlideOrSlam();
           else if (k === "f" || k === "e") doPunchParry();
+          else if (k === "r") triggerWhiplash();
           else if (k === "1") setWeapon("pistol");
           else if (k === "2") setWeapon("shotgun");
           else if (k === "q") setWeapon(player.weapon === "pistol" ? "shotgun" : "pistol");
@@ -3798,6 +6582,9 @@
       window.addEventListener("blur", () => {
         Object.keys(keys).forEach((k) => (keys[k] = false));
         mouse.down = false;
+        touchFireHeld = false;
+        aimTouchId = null;
+        clearMovePad();
       });
 
       // UI Buttons
@@ -3820,6 +6607,586 @@
 
       wepPistolBtn.addEventListener("click", () => setWeapon("pistol"));
       wepShotgunBtn.addEventListener("click", () => setWeapon("shotgun"));
+      armWhiplashBtn.addEventListener("click", () => {
+        ensureAudio();
+        triggerWhiplash();
+      });
+
+
+      // =========================================================================
+      // Password-Protected Cheat Menu & Wave Jumper
+      // =========================================================================
+      function toggleCheatPanel(forceState = null) {
+        if (!cheats.unlocked) return;
+        cheats.menuOpen = forceState === null ? !cheats.menuOpen : Boolean(forceState);
+        cheatPanel.classList.toggle("open", cheats.menuOpen);
+        if (cheats.menuOpen) {
+          cheatWaveInput.value = String(wave);
+        }
+      }
+
+      function syncCheatButtons() {
+        cheatGodBtn.textContent = `God Mode: ${cheats.godMode ? "ON" : "OFF"}`;
+        cheatGodBtn.classList.toggle("on", cheats.godMode);
+
+        cheatInfBtn.textContent = `Inf Stam/Coins: ${cheats.infResources ? "ON" : "OFF"}`;
+        cheatInfBtn.classList.toggle("on", cheats.infResources);
+
+        cheatNoCdBtn.textContent = `No Cooldowns: ${cheats.noCooldowns ? "ON" : "OFF"}`;
+        cheatNoCdBtn.classList.toggle("on", cheats.noCooldowns);
+
+        cheatOhkBtn.textContent = `One-Hit Kill: ${cheats.oneHitKill ? "ON" : "OFF"}`;
+        cheatOhkBtn.classList.toggle("on", cheats.oneHitKill);
+
+        cheatFlyBtn.textContent = `Moon Jump & Inf Air Jump: ${cheats.moonJump ? "ON" : "OFF"}`;
+        cheatFlyBtn.classList.toggle("on", cheats.moonJump);
+
+        document.querySelectorAll(".cheat-speed-btn").forEach((btn) => {
+          btn.classList.toggle("on", Number(btn.dataset.speed) === cheats.gameSpeed);
+        });
+      }
+
+      function jumpToWave(rawWave) {
+        const target = Math.max(1, Math.min(999, Math.floor(Number(rawWave) || 1)));
+        ensureAudio();
+
+        if (!player || state === "start" || state === "gameover" || state === "victory") {
+          resetGame(target);
+        } else {
+          // Jump mid-run seamlessly!
+          if (state === "paused") {
+            state = "playing";
+            pauseBtn.textContent = "Pause [P]";
+            overlay.classList.add("hidden");
+          }
+          enemies = [];
+          spawners = [];
+          projectiles = [];
+          coins = [];
+          puzzle = null;
+          wave25 = null;
+          waveBreakTimer = 0;
+          PLATFORMS = [];
+          player.hp = player.maxHp;
+          player.stamina = player.maxStamina;
+          player.coins = player.maxCoins;
+          player.x = W / 2;
+          player.y = FLOOR_Y - player.standH / 2;
+          player.vx = 0;
+          player.vy = 0;
+          endlessMode = target > MAX_WAVES;
+          startWave(target);
+        }
+
+        endlessMode = target > MAX_WAVES;
+        cheatWaveInput.value = String(target);
+        updateHUD();
+        SFX.chime(3);
+      }
+
+      cheatPassForm.addEventListener("submit", (evt) => {
+        evt.preventDefault();
+        ensureAudio();
+        const entered = cheatPassInput.value.trim();
+        if (entered === CHEAT_PASSWORD) {
+          cheats.unlocked = true;
+          cheatPassInput.value = "";
+          cheatPassInput.blur();
+          cheatPassForm.style.display = "none";
+          cheatOpenBtn.classList.add("unlocked");
+          SFX.chime(4);
+          toggleCheatPanel(true);
+          showBanner("⚡ CHEAT MENU UNLOCKED ⚡", "SET ANY WAVE OR TOGGLE MAJOR ASSISTS", 2.0);
+        } else {
+          SFX.buzz();
+          cheatPassForm.classList.add("error");
+          cheatPassInput.value = "";
+          cheatPassInput.placeholder = "Wrong code!";
+          setTimeout(() => {
+            cheatPassForm.classList.remove("error");
+            cheatPassInput.placeholder = "Password...";
+          }, 900);
+        }
+      });
+
+      cheatOpenBtn.addEventListener("click", () => {
+        ensureAudio();
+        toggleCheatPanel();
+      });
+
+      cheatCloseBtn.addEventListener("click", () => toggleCheatPanel(false));
+
+      cheatWaveForm.addEventListener("submit", (evt) => {
+        evt.preventDefault();
+        cheatWaveInput.blur();
+        jumpToWave(cheatWaveInput.value);
+      });
+
+      document.querySelectorAll("[data-jump-wave]").forEach((btn) => {
+        btn.addEventListener("click", () => jumpToWave(btn.dataset.jumpWave));
+      });
+
+      cheatGodBtn.addEventListener("click", () => {
+        cheats.godMode = !cheats.godMode;
+        if (cheats.godMode && player) player.hp = player.maxHp;
+        syncCheatButtons();
+        SFX.chime(0);
+      });
+
+      cheatInfBtn.addEventListener("click", () => {
+        cheats.infResources = !cheats.infResources;
+        if (cheats.infResources && player) {
+          player.stamina = player.maxStamina;
+          player.coins = player.maxCoins;
+        }
+        syncCheatButtons();
+        SFX.chime(1);
+      });
+
+      cheatNoCdBtn.addEventListener("click", () => {
+        cheats.noCooldowns = !cheats.noCooldowns;
+        syncCheatButtons();
+        SFX.chime(2);
+      });
+
+      cheatOhkBtn.addEventListener("click", () => {
+        cheats.oneHitKill = !cheats.oneHitKill;
+        syncCheatButtons();
+        SFX.chime(3);
+      });
+
+      cheatFlyBtn.addEventListener("click", () => {
+        cheats.moonJump = !cheats.moonJump;
+        syncCheatButtons();
+        SFX.chime(4);
+      });
+
+      document.querySelectorAll(".cheat-speed-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cheats.gameSpeed = Number(btn.dataset.speed) || 1;
+          syncCheatButtons();
+          SFX.chime(2);
+        });
+      });
+
+      document.getElementById("cheat-heal-btn").addEventListener("click", () => {
+        if (!player) return;
+        ensureAudio();
+        player.hp = player.maxHp;
+        player.stamina = player.maxStamina;
+        player.coins = player.maxCoins;
+        SFX.chime(4);
+        spawnShockwave(player.x, player.y, 90, "#4ade80", 4);
+        spawnFloatingText(player.x, player.y - 30, "FULL RESTORE!", "#4ade80", 16);
+        updateHUD();
+      });
+
+      document.getElementById("cheat-style-btn").addEventListener("click", () => {
+        ensureAudio();
+        stylePoints = 7500;
+        stats.peakStyle = Math.max(stats.peakStyle, 7500);
+        styleDecayTimer = 6.0;
+        addStyle("+CHEAT STYLE", 500, "#fde047");
+        SFX.win();
+        updateHUD();
+      });
+
+      document.getElementById("cheat-nuke-btn").addEventListener("click", () => {
+        ensureAudio();
+        spawners = [];
+        enemies.forEach((e) => {
+          if (e.dead) return;
+          if (e.immortal && wave25 && e.bossId === "w25_piano") {
+            // Force Rush E Piano finale explosion!
+            wave25.piano.noteIndex = wave25.piano.totalNotes;
+            wave25.piano.noteTimer = 0;
+          } else {
+            e.immortal = false;
+            damageEnemy(e, 999999, 0, -200, "+CHEAT NUKE");
+          }
+        });
+        if (puzzle && !puzzle.solved) {
+          completePuzzleRound();
+        }
+        screenShake = 0.35;
+        SFX.boom();
+      });
+
+      document.getElementById("cheat-skip-btn").addEventListener("click", () => {
+        jumpToWave(wave + 1);
+      });
+
+
+      // =========================================================================
+      // Fullscreen (PC & Mobile + iOS Fallback) & Mobile Multi-Touch Controls
+      // =========================================================================
+      const gameShell = document.getElementById("game-shell");
+      const fullscreenBtn = document.getElementById("fullscreen-btn");
+      const touchToggleBtn = document.getElementById("touch-toggle-btn");
+      const tMovePad = document.getElementById("t-move-pad");
+      const tLeftEl = document.getElementById("t-left");
+      const tRightEl = document.getElementById("t-right");
+      const tDashBtn = document.getElementById("t-dash");
+      const tSlamBtn = document.getElementById("t-slam");
+      const tSwapBtn = document.getElementById("t-swap");
+      const tWhipBtn = document.getElementById("t-whip");
+      const tParryBtn = document.getElementById("t-parry");
+      const tAltBtn = document.getElementById("t-alt");
+      const tJumpBtn = document.getElementById("t-jump");
+      const tFireBtn = document.getElementById("t-fire");
+
+      const isTouchDevice =
+        "ontouchstart" in window ||
+        navigator.maxTouchPoints > 0 ||
+        (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+
+      let touchControlsOn = isTouchDevice;
+      let aimTouchId = null;
+      let moveTouchId = null;
+      let touchFireHeld = false;
+      let lastManualAimTime = -10;
+
+      function syncTouchModeUI() {
+        document.body.classList.toggle("touch-on", touchControlsOn);
+        touchToggleBtn.classList.toggle("active", touchControlsOn);
+        touchToggleBtn.textContent = touchControlsOn ? "📱 Touch: ON" : "📱 Touch";
+      }
+
+      touchToggleBtn.addEventListener("click", () => {
+        touchControlsOn = !touchControlsOn;
+        syncTouchModeUI();
+      });
+
+      syncTouchModeUI();
+
+      // --- Fullscreen Handling (Works on PC, Android, & iOS Safari) ---
+      function isFullscreenActive() {
+        return Boolean(
+          document.fullscreenElement ||
+            document.webkitFullscreenElement ||
+            document.body.classList.contains("pseudo-fullscreen")
+        );
+      }
+
+      function syncFullscreenUI() {
+        const fs = isFullscreenActive();
+        fullscreenBtn.textContent = fs ? "⛶ Exit" : "⛶ Full";
+        fullscreenBtn.classList.toggle("active", fs);
+      }
+
+      async function toggleFullscreen() {
+        ensureAudio();
+        if (isFullscreenActive()) {
+          document.body.classList.remove("pseudo-fullscreen");
+          try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+              await document.exitFullscreen();
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            }
+          } catch {}
+          syncFullscreenUI();
+          return;
+        }
+
+        // Try native Fullscreen API first; gracefully fall back to CSS Fullscreen (iOS Safari)
+        let enteredNative = false;
+        try {
+          if (gameShell.requestFullscreen) {
+            await gameShell.requestFullscreen({ navigationUI: "hide" });
+            enteredNative = true;
+          } else if (gameShell.webkitRequestFullscreen) {
+            gameShell.webkitRequestFullscreen();
+            enteredNative = true;
+          }
+        } catch {
+          enteredNative = false;
+        }
+
+        if (!enteredNative) {
+          document.body.classList.add("pseudo-fullscreen");
+          window.scrollTo(0, 0);
+        }
+
+        // Best-effort landscape lock on mobile browsers that allow it
+        if (isTouchDevice && screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
+        syncFullscreenUI();
+      }
+
+      fullscreenBtn.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", syncFullscreenUI);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+
+      // --- Smart Touch Auto-Aim Helper (when using FIRE/WHIP/ALT buttons without dragging) ---
+      function applyTouchAutoAim(forWhiplash = false) {
+        if (!player) return;
+        const now = performance.now() / 1000;
+        // Respect recent direct finger aim on canvas
+        if (aimTouchId !== null || now - lastManualAimTime < 0.85) return;
+
+        let targetX = null;
+        let targetY = null;
+        let bestDist = Infinity;
+
+        // 1. Prioritize active mortal enemies/bosses
+        enemies.forEach((e) => {
+          if (e.dead || (e.immortal && !forWhiplash)) return;
+          const d = Math.hypot(e.x - player.x, e.y - player.y);
+          if (d < bestDist) {
+            bestDist = d;
+            targetX = e.x;
+            targetY = e.y;
+          }
+        });
+
+        // 2. Check active puzzle targets (sequence switches / coins / hookpoints)
+        if (targetX === null && puzzle && !puzzle.solved) {
+          if (puzzle.kind === "sequence" || (puzzle.kind === "omega_trial" && puzzle.stage === 3)) {
+            const nextSw = puzzle.switches.find((s) => !s.activated && s.orderNum === puzzle.nextStep);
+            if (nextSw) {
+              targetX = nextSw.x;
+              targetY = nextSw.y;
+            }
+          }
+        }
+
+        // 3. If Whiplashing and no enemy nearby, aim at nearest green Hookpoint
+        if (targetX === null && forWhiplash && HOOKPOINTS.length > 0) {
+          HOOKPOINTS.forEach((hp) => {
+            const d = Math.hypot(hp.x - player.x, hp.y - player.y);
+            if (d < bestDist) {
+              bestDist = d;
+              targetX = hp.x;
+              targetY = hp.y;
+            }
+          });
+        }
+
+        if (targetX !== null && targetY !== null) {
+          mouse.x = targetX;
+          mouse.y = targetY;
+          player.aimAngle = Math.atan2(mouse.y - (player.y - 4), mouse.x - player.x);
+          player.facing = Math.cos(player.aimAngle) >= 0 ? 1 : -1;
+        }
+      }
+
+      // --- Canvas Direct Multi-Touch Aim & Fire ---
+      function setMouseFromClient(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = ((clientX - rect.left) * W) / rect.width;
+        mouse.y = ((clientY - rect.top) * H) / rect.height;
+        lastManualAimTime = performance.now() / 1000;
+      }
+
+      canvas.addEventListener(
+        "touchstart",
+        (evt) => {
+          if (state !== "playing") return;
+          evt.preventDefault();
+          ensureAudio();
+          for (const t of evt.changedTouches) {
+            if (aimTouchId === null) {
+              aimTouchId = t.identifier;
+              setMouseFromClient(t.clientX, t.clientY);
+              mouse.down = true;
+              firePrimary();
+              break;
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      canvas.addEventListener(
+        "touchmove",
+        (evt) => {
+          if (state !== "playing") return;
+          evt.preventDefault();
+          for (const t of evt.changedTouches) {
+            if (t.identifier === aimTouchId) {
+              setMouseFromClient(t.clientX, t.clientY);
+              break;
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      function endCanvasAimTouch(evt) {
+        for (const t of evt.changedTouches) {
+          if (t.identifier === aimTouchId) {
+            aimTouchId = null;
+            if (!touchFireHeld) mouse.down = false;
+            break;
+          }
+        }
+      }
+      canvas.addEventListener("touchend", endCanvasAimTouch);
+      canvas.addEventListener("touchcancel", endCanvasAimTouch);
+
+      // --- Left Continuous Move Pad (Slide thumb seamlessly between Left & Right) ---
+      function updateMovePadFromClientX(clientX) {
+        const rect = tMovePad.getBoundingClientRect();
+        const rel = (clientX - rect.left) / rect.width;
+        const goLeft = rel < 0.5;
+        keys["a"] = goLeft;
+        keys["d"] = !goLeft;
+        tLeftEl.classList.toggle("pressed", goLeft);
+        tRightEl.classList.toggle("pressed", !goLeft);
+      }
+
+      function clearMovePad() {
+        moveTouchId = null;
+        keys["a"] = false;
+        keys["d"] = false;
+        tLeftEl.classList.remove("pressed");
+        tRightEl.classList.remove("pressed");
+      }
+
+      tMovePad.addEventListener(
+        "touchstart",
+        (evt) => {
+          evt.preventDefault();
+          ensureAudio();
+          const t = evt.changedTouches[0];
+          moveTouchId = t.identifier;
+          updateMovePadFromClientX(t.clientX);
+        },
+        { passive: false }
+      );
+
+      tMovePad.addEventListener(
+        "touchmove",
+        (evt) => {
+          evt.preventDefault();
+          for (const t of evt.changedTouches) {
+            if (t.identifier === moveTouchId) {
+              updateMovePadFromClientX(t.clientX);
+              break;
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      tMovePad.addEventListener("touchend", (evt) => {
+        for (const t of evt.changedTouches) {
+          if (t.identifier === moveTouchId) {
+            clearMovePad();
+            break;
+          }
+        }
+      });
+      tMovePad.addEventListener("touchcancel", clearMovePad);
+
+      // Mouse support for testing touch pad on desktop too
+      let movePadMouseDown = false;
+      tMovePad.addEventListener("mousedown", (evt) => {
+        evt.preventDefault();
+        ensureAudio();
+        movePadMouseDown = true;
+        updateMovePadFromClientX(evt.clientX);
+      });
+      window.addEventListener("mousemove", (evt) => {
+        if (movePadMouseDown) updateMovePadFromClientX(evt.clientX);
+      });
+      window.addEventListener("mouseup", () => {
+        if (movePadMouseDown) {
+          movePadMouseDown = false;
+          clearMovePad();
+        }
+      });
+
+      // Helper to bind tap/hold touch buttons cleanly for both touch & mouse clicks
+      function bindTouchButton(el, onDown, onUp = null) {
+        let activeTouch = null;
+
+        el.addEventListener(
+          "touchstart",
+          (evt) => {
+            evt.preventDefault();
+            ensureAudio();
+            if (activeTouch === null) {
+              activeTouch = evt.changedTouches[0].identifier;
+              el.classList.add("pressed");
+              onDown();
+            }
+          },
+          { passive: false }
+        );
+
+        const releaseTouch = (evt) => {
+          for (const t of evt.changedTouches) {
+            if (t.identifier === activeTouch) {
+              activeTouch = null;
+              el.classList.remove("pressed");
+              if (onUp) onUp();
+              break;
+            }
+          }
+        };
+        el.addEventListener("touchend", releaseTouch);
+        el.addEventListener("touchcancel", releaseTouch);
+
+        el.addEventListener("mousedown", (evt) => {
+          evt.preventDefault();
+          ensureAudio();
+          el.classList.add("pressed");
+          onDown();
+        });
+        const releaseMouse = () => {
+          if (el.classList.contains("pressed") && activeTouch === null) {
+            el.classList.remove("pressed");
+            if (onUp) onUp();
+          }
+        };
+        el.addEventListener("mouseup", releaseMouse);
+        el.addEventListener("mouseleave", releaseMouse);
+      }
+
+      bindTouchButton(tDashBtn, () => doDash());
+      bindTouchButton(
+        tSlamBtn,
+        () => {
+          keys["c"] = true;
+          triggerSlideOrSlam();
+        },
+        () => {
+          keys["c"] = false;
+        }
+      );
+      bindTouchButton(tJumpBtn, () => doJump());
+      bindTouchButton(tParryBtn, () => {
+        applyTouchAutoAim(false);
+        doPunchParry();
+      });
+      bindTouchButton(tWhipBtn, () => {
+        applyTouchAutoAim(true);
+        triggerWhiplash();
+      });
+      bindTouchButton(tAltBtn, () => {
+        applyTouchAutoAim(false);
+        fireAlt();
+      });
+      bindTouchButton(tSwapBtn, () => {
+        if (!player) return;
+        setWeapon(player.weapon === "pistol" ? "shotgun" : "pistol");
+      });
+      bindTouchButton(
+        tFireBtn,
+        () => {
+          touchFireHeld = true;
+          mouse.down = true;
+          applyTouchAutoAim(false);
+          firePrimary();
+        },
+        () => {
+          touchFireHeld = false;
+          if (aimTouchId === null) mouse.down = false;
+        }
+      );
 
       // =========================================================================
       // Main Loop
@@ -3829,7 +7196,7 @@
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        update(dt);
+        update(dt * cheats.gameSpeed);
         draw();
         requestAnimationFrame(loop);
       }
