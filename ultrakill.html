@@ -2478,6 +2478,160 @@
         [88, 52, 0.22, "pulse"], [88, 40, 0.24, "note"], [88, 52, 0.28, "key"], [88, 40, 0.55, "finale"],
       ];
 
+      function spawnWave25StageBoss(stageNum) {
+        if (!wave25) return;
+        const b = wave25.box;
+        wave25.stage = stageNum;
+        wave25.hazards = [];
+        projectiles = projectiles.filter((pr) => pr.fromPlayer);
+
+        if (stageNum === 1) {
+          // STAGE 1 / 3: SANS
+          shoveBattleBox(240, 268, 540, 248, "#38bdf8", 0, 0);
+          wave25.sansQuote = "heh. first up is me. ready for a bad time?";
+          wave25.sansQuoteTimer = 3.2;
+
+          enemies.push({
+            isBoss: true,
+            isBoxBoss: true,
+            bossId: "w25_sans",
+            bossName: "SANS [1/3]",
+            bossTitle: "THE SKELETON",
+            type: "boss",
+            slotFrac: 0.5,
+            x: b.x + b.w * 0.5,
+            y: b.y - 34,
+            vx: 0,
+            vy: 0,
+            w: 44,
+            h: 66,
+            hp: 1200,
+            maxHp: 1200,
+            phase: 1,
+            speed: 0,
+            color: "#38bdf8",
+            accent: "#ffffff",
+            flying: false,
+            score: 1500,
+            onGround: true,
+            attackCd: 1.5,
+            patternIdx: 0,
+            windupTimer: 0,
+            lungeTimer: 0,
+            lungeParriable: false,
+            eyeGlow: 0,
+            hitFlash: 0,
+            airTime: 0,
+            dead: false,
+          });
+
+          SFX.bossIntro();
+          screenShake = 0.32;
+          spawnShockwave(b.x + b.w * 0.5, b.y - 34, 130, "#38bdf8", 5);
+          showBanner(
+            "⚠️ WAVE 25 [1/3] // SANS ⚠️",
+            "SHOOT SANS ON TOP OF THE BOX • STAND STILL FOR BLUE BONES!",
+            2.8
+          );
+        } else if (stageNum === 2) {
+          // STAGE 2 / 3: IMMORTAL PIANO (RUSH E)
+          shoveBattleBox(230, 268, 560, 248, "#facc15", 0, 0);
+          wave25.piano.noteIndex = 0;
+          wave25.piano.noteTimer = 0.75;
+          wave25.piano.exploded = false;
+          wave25.piano.keyFlash = 0;
+
+          enemies.push({
+            isBoss: true,
+            isBoxBoss: true,
+            immortal: true,
+            bossId: "w25_piano",
+            bossName: "IMMORTAL PIANO [2/3]",
+            bossTitle: "RUSH E",
+            type: "boss",
+            slotFrac: 0.5,
+            x: b.x + b.w * 0.5,
+            y: b.y - 34,
+            vx: 0,
+            vy: 0,
+            w: 88,
+            h: 66,
+            hp: 9999,
+            maxHp: 9999,
+            phase: 1,
+            speed: 0,
+            color: "#18181b",
+            accent: "#facc15",
+            flying: false,
+            score: 1400,
+            onGround: true,
+            attackCd: 99,
+            patternIdx: 0,
+            windupTimer: 0,
+            lungeTimer: 0,
+            lungeParriable: false,
+            hitFlash: 0,
+            airTime: 0,
+            dead: false,
+          });
+
+          SFX.bossIntro();
+          screenShake = 0.32;
+          spawnShockwave(b.x + b.w * 0.5, b.y - 34, 140, "#facc15", 5);
+          showBanner(
+            "🎹 WAVE 25 [2/3] // IMMORTAL PIANO 🎹",
+            "IT'S IMMORTAL! SURVIVE RUSH E UNTIL IT EXPLODES!",
+            2.8
+          );
+        } else if (stageNum === 3) {
+          // STAGE 3 / 3: V3 (BIG VERSION OF V2)
+          shoveBattleBox(220, 264, 580, 252, "#ef4444", 0, 0);
+
+          enemies.push({
+            isBoss: true,
+            isBoxBoss: true,
+            bossId: "w25_v3",
+            bossName: "V3 [3/3]",
+            bossTitle: "COLOSSAL V2 UPGRADE",
+            type: "boss",
+            slotFrac: 0.5,
+            x: b.x + b.w * 0.5,
+            y: b.y - 45,
+            vx: 0,
+            vy: 0,
+            w: 62,
+            h: 90,
+            hp: 1750,
+            maxHp: 1750,
+            phase: 1,
+            speed: 0,
+            color: "#b91c1c",
+            accent: "#facc15",
+            flying: false,
+            score: 2000,
+            onGround: true,
+            attackCd: 1.6,
+            patternIdx: 0,
+            windupTimer: 0,
+            stompAnim: 0,
+            lungeTimer: 0,
+            lungeParriable: false,
+            hitFlash: 0,
+            airTime: 0,
+            dead: false,
+          });
+
+          SFX.bossIntro();
+          screenShake = 0.38;
+          spawnShockwave(b.x + b.w * 0.5, b.y - 45, 160, "#ef4444", 6);
+          showBanner(
+            "⚡ WAVE 25 [3/3] // V3 ⚡",
+            "FINAL GUARDIAN ON THE BOX — SHOOT & PARRY V3 TO CLEAR WAVE 25!",
+            2.8
+          );
+        }
+      }
+
       function startWave25Boss() {
         puzzle = null;
         enemies = [];
@@ -2504,6 +2658,8 @@
 
         wave25 = {
           box,
+          stage: 1, // 1 = Sans, 2 = Immortal Piano (Rush E), 3 = V3
+          transitionTimer: 0,
           hazards: [],
           piano: {
             noteIndex: 0,
@@ -2511,12 +2667,11 @@
             totalNotes: RUSH_E_TRACK.length,
             overdrive: false,
             exploded: false,
-            explodeDelay: 0,
             keyFlash: 0,
             lastMidi: 76,
           },
-          sansQuote: "heh. ready for a bad time?",
-          sansQuoteTimer: 3.5,
+          sansQuote: "",
+          sansQuoteTimer: 0,
           immortalPopupCd: 0,
         };
 
@@ -2529,121 +2684,8 @@
         player.sliding = false;
         player.slamming = false;
 
-        // 1. SANS (Left on top of the box)
-        enemies.push({
-          isBoss: true,
-          isBoxBoss: true,
-          bossId: "w25_sans",
-          bossName: "SANS",
-          bossTitle: "THE SKELETON",
-          type: "boss",
-          slotFrac: 0.18,
-          slotSway: 0,
-          x: box.x + box.w * 0.18,
-          y: box.y - 34,
-          vx: 0,
-          vy: 0,
-          w: 44,
-          h: 66,
-          hp: 1150,
-          maxHp: 1150,
-          phase: 1,
-          speed: 0,
-          color: "#38bdf8",
-          accent: "#ffffff",
-          flying: false,
-          score: 1500,
-          onGround: true,
-          attackCd: 1.8,
-          patternIdx: 0,
-          windupTimer: 0,
-          lungeTimer: 0,
-          lungeParriable: false,
-          eyeGlow: 0,
-          hitFlash: 0,
-          airTime: 0,
-          dead: false,
-        });
-
-        // 2. IMMORTAL PIANO (Center on top of the box — Plays Rush E & explodes when finished!)
-        enemies.push({
-          isBoss: true,
-          isBoxBoss: true,
-          immortal: true,
-          bossId: "w25_piano",
-          bossName: "IMMORTAL PIANO",
-          bossTitle: "RUSH E",
-          type: "boss",
-          slotFrac: 0.5,
-          slotSway: 0,
-          x: box.x + box.w * 0.5,
-          y: box.y - 34,
-          vx: 0,
-          vy: 0,
-          w: 88,
-          h: 66,
-          hp: 9999,
-          maxHp: 9999,
-          phase: 1,
-          speed: 0,
-          color: "#18181b",
-          accent: "#facc15",
-          flying: false,
-          score: 1200,
-          onGround: true,
-          attackCd: 99,
-          patternIdx: 0,
-          windupTimer: 0,
-          lungeTimer: 0,
-          lungeParriable: false,
-          hitFlash: 0,
-          airTime: 0,
-          dead: false,
-        });
-
-        // 3. V3 — BIG VERSION OF V2 (Right on top of the box)
-        enemies.push({
-          isBoss: true,
-          isBoxBoss: true,
-          bossId: "w25_v3",
-          bossName: "V3",
-          bossTitle: "COLOSSAL V2 UPGRADE",
-          type: "boss",
-          slotFrac: 0.82,
-          slotSway: 0,
-          x: box.x + box.w * 0.82,
-          y: box.y - 45,
-          vx: 0,
-          vy: 0,
-          w: 62,
-          h: 90,
-          hp: 1650,
-          maxHp: 1650,
-          phase: 1,
-          speed: 0,
-          color: "#b91c1c",
-          accent: "#facc15",
-          flying: false,
-          score: 1800,
-          onGround: true,
-          attackCd: 2.2,
-          patternIdx: 0,
-          windupTimer: 0,
-          stompAnim: 0,
-          lungeTimer: 0,
-          lungeParriable: false,
-          hitFlash: 0,
-          airTime: 0,
-          dead: false,
-        });
-
-        SFX.bossIntro();
-        screenShake = 0.35;
-        showBanner(
-          "⚠️ WAVE 25 // THE BAD TIME TRIO ⚠️",
-          "SHOOT SANS & V3 ON TOP OF THE BOX • SURVIVE THE IMMORTAL RUSH E PIANO!",
-          3.4
-        );
+        // Spawn Boss 1 (Sans) first!
+        spawnWave25StageBoss(1);
       }
 
       function shoveBattleBox(newX, newY, newW, newH, glowColor = "#38bdf8", pushVx = 0, pushVy = 0) {
@@ -2690,19 +2732,35 @@
           { x: b.x + b.w - 52, y: b.y + 44, r: 12 },
         ];
 
-        // --- Update Each of the 3 Bosses Perched on Top of the Box ---
+        // --- Sequential Boss Transition Handler ---
+        const activeBoss = enemies.find((e) => e.isBoxBoss && !e.dead);
+        if (!activeBoss && wave25.stage < 3) {
+          if (wave25.transitionTimer <= 0) {
+            wave25.transitionTimer = 1.45;
+            wave25.hazards = [];
+            player.hp = Math.min(player.maxHp, player.hp + 25);
+            spawnFloatingText(player.x, player.y - 34, "+25 HP • NEXT BOSS!", "#4ade80", 16);
+          } else {
+            wave25.transitionTimer -= dt;
+            if (wave25.transitionTimer <= 0) {
+              spawnWave25StageBoss(wave25.stage + 1);
+            }
+          }
+          return;
+        }
+
         const sans = enemies.find((e) => e.bossId === "w25_sans" && !e.dead);
         const pianoBoss = enemies.find((e) => e.bossId === "w25_piano" && !e.dead);
         const v3 = enemies.find((e) => e.bossId === "w25_v3" && !e.dead);
 
-        // Position them cleanly on top of the moving box!
+        // Position active boss cleanly on top of the moving box!
         enemies.forEach((e) => {
           if (!e.isBoxBoss || e.dead) return;
           const sway =
             e.bossId === "w25_sans"
-              ? Math.sin(globalClock * 2.2) * 28
+              ? Math.sin(globalClock * 2.4) * (b.w * 0.24)
               : e.bossId === "w25_v3"
-                ? Math.cos(globalClock * 1.9) * 26
+                ? Math.cos(globalClock * 2.0) * (b.w * 0.22)
                 : 0;
           const stompLift = e.stompAnim > 0 ? Math.sin((e.stompAnim / 0.35) * Math.PI) * 34 : 0;
           if (e.stompAnim > 0) e.stompAnim = Math.max(0, e.stompAnim - dt);
@@ -2718,29 +2776,29 @@
           if (sans.attackCd <= 0) {
             sans.patternIdx++;
             const move = sans.patternIdx % 3;
-            const fast = sans.phase === 2 ? 0.78 : 1.0;
+            const fast = sans.phase === 2 ? 0.76 : 1.0;
 
             if (move === 1) {
               // Bone Wave (mix of jumpable white bones and stand-still cyan blue bones)
               const fromLeft = Math.random() < 0.5;
               const isBlue = sans.patternIdx % 2 === 0;
-              const count = sans.phase === 2 ? 4 : 3;
+              const count = sans.phase === 2 ? 5 : 4;
               for (let i = 0; i < count; i++) {
                 const bh = isBlue ? b.h - 24 : 52 + (i % 2) * 22;
                 wave25.hazards.push({
                   kind: "bone",
-                  relX: fromLeft ? -24 - i * 82 : b.w + 24 + i * 82,
+                  relX: fromLeft ? -24 - i * 76 : b.w + 24 + i * 76,
                   relY: b.h - 6 - bh,
                   w: 16,
                   h: bh,
-                  vx: (fromLeft ? 1 : -1) * (isBlue ? 235 : 275),
+                  vx: (fromLeft ? 1 : -1) * (isBlue ? 245 : 285),
                   isBlue,
                   dmg: 14,
                   life: 4.0,
                 });
               }
               SFX.sansBlip();
-              sans.attackCd = 2.6 * fast;
+              sans.attackCd = 2.25 * fast;
             } else if (move === 2) {
               // Gaster Blasters aimed right into the box!
               const count = sans.phase === 2 ? 2 : 1;
@@ -2754,7 +2812,7 @@
                     x: leftSide ? b.x - 58 : b.x + b.w + 58,
                     y: gy,
                     ang: leftSide ? 0 : Math.PI,
-                    chargeTimer: 0.72,
+                    chargeTimer: 0.68,
                     fireTimer: 0.36,
                     fired: false,
                     width: 28,
@@ -2767,7 +2825,7 @@
                     x: gx,
                     y: b.y - 84,
                     ang: Math.PI / 2,
-                    chargeTimer: 0.72,
+                    chargeTimer: 0.68,
                     fireTimer: 0.36,
                     fired: false,
                     width: 28,
@@ -2776,7 +2834,7 @@
                 }
               }
               SFX.blasterCharge();
-              sans.attackCd = 2.8 * fast;
+              sans.attackCd = 2.4 * fast;
             } else {
               // TELEKINESIS BOX SHOVE!
               sans.eyeGlow = 0.85;
@@ -2788,7 +2846,7 @@
               wave25.sansQuote = dir < 0 ? "going left, pal." : "how about over here?";
               wave25.sansQuoteTimer = 2.0;
               spawnFloatingText(sans.x, sans.y - 46, "TELEKINESIS!", "#38bdf8", 16);
-              sans.attackCd = 3.1 * fast;
+              sans.attackCd = 2.75 * fast;
             }
           }
         }
@@ -2798,14 +2856,7 @@
           const pn = wave25.piano;
           if (pn.keyFlash > 0) pn.keyFlash = Math.max(0, pn.keyFlash - dt);
 
-          // Speed up into HYPER OVERDRIVE if Sans & V3 are already dead!
-          if (!sans && !v3 && !pn.overdrive) {
-            pn.overdrive = true;
-            showBanner("🎹 RUSH E OVERDRIVE! 🎹", "SURVIVE UNTIL THE IMMORTAL PIANO EXPLODES!", 2.2);
-          }
-
-          const speedMult = pn.overdrive ? 2.15 : 1.0;
-          pn.noteTimer -= dt * speedMult;
+          pn.noteTimer -= dt * 1.15;
 
           if (pn.noteTimer <= 0) {
             if (pn.noteIndex < RUSH_E_TRACK.length) {
@@ -2831,22 +2882,22 @@
                   w: isBlack ? keyW * 0.68 : keyW - 4,
                   h: isBlack ? 46 : 62,
                   relY: -64,
-                  vy: pn.overdrive ? 390 : 305,
+                  vy: 335,
                   isBlack,
-                  telegraph: 0.42,
+                  telegraph: 0.4,
                   dmg: 14,
                   life: 2.6,
                 });
               } else if (tag === "note") {
-                // Parriable Musical Note Orb! (Parry [F] back into Sans or V3!)
+                // Parriable Musical Note Orb! (Parry [F] for +30 HP!)
                 const ang = Math.atan2(p.y - (pianoBoss.y + 18), p.x - pianoBoss.x);
                 projectiles.push({
                   kind: "music_note",
                   fromPlayer: false,
                   x: pianoBoss.x + (Math.random() - 0.5) * 40,
                   y: pianoBoss.y + 20,
-                  vx: Math.cos(ang) * 285,
-                  vy: Math.sin(ang) * 285,
+                  vx: Math.cos(ang) * 305,
+                  vy: Math.sin(ang) * 305,
                   r: 10,
                   damage: 13,
                   color: "#facc15",
@@ -2855,7 +2906,7 @@
                 });
               } else if (tag === "pulse") {
                 // Beat-synced box width pulse!
-                const nextW = b.targetW > 480 ? 430 : 570;
+                const nextW = b.targetW > 490 ? 430 : 590;
                 shoveBattleBox(b.targetX + (b.targetW - nextW) / 2, b.targetY, nextW, 246, "#facc15", 0, 0);
                 spawnParticles(pianoBoss.x, pianoBoss.y, "#fde047", 8, 160, 120, 3);
               } else if (tag === "finale") {
@@ -2880,14 +2931,9 @@
               spawnFloatingText(pianoBoss.x, pianoBoss.y - 36, "🎹 RUSH E FINALE BOOM! 🎹", "#fde047", 24);
               addStyle("+RUSH E SURVIVED", 1000, "#fde047");
 
-              // Splash damage to Sans & V3 if still alive!
-              if (sans) damageEnemy(sans, 240, 0, 0, "+PIANO BLAST");
-              if (v3) damageEnemy(v3, 240, 0, 0, "+PIANO BLAST");
-
-              // Remove the Immortal Piano!
+              // Remove the Immortal Piano so Stage 3 (V3) spawns next!
               pianoBoss.dead = true;
               stats.bossesDefeated++;
-              shoveBattleBox(240, 268, 540, 248, "#fde047", 0, 0);
             }
           }
         }
@@ -2898,21 +2944,21 @@
           if (v3.attackCd <= 0) {
             v3.patternIdx++;
             const move = v3.patternIdx % 3;
-            const fast = v3.phase === 2 ? 0.78 : 1.0;
+            const fast = v3.phase === 2 ? 0.76 : 1.0;
 
             if (move === 1) {
               // V3 Heavy Shotgun Spread (parriable red orbs!)
               SFX.shotgun();
               const ang = Math.atan2(p.y - v3.y, p.x - v3.x);
-              const spreadArr = v3.phase === 2 ? [-0.32, -0.16, 0, 0.16, 0.32] : [-0.24, 0, 0.24];
+              const spreadArr = v3.phase === 2 ? [-0.34, -0.17, 0, 0.17, 0.34] : [-0.26, -0.13, 0, 0.13, 0.26];
               spreadArr.forEach((off) => {
                 projectiles.push({
                   kind: "orb",
                   fromPlayer: false,
                   x: v3.x,
                   y: v3.y + 18,
-                  vx: Math.cos(ang + off) * 340,
-                  vy: Math.sin(ang + off) * 340,
+                  vx: Math.cos(ang + off) * 355,
+                  vy: Math.sin(ang + off) * 355,
                   r: 9.5,
                   damage: 15,
                   color: "#ef4444",
@@ -2920,14 +2966,14 @@
                   dead: false,
                 });
               });
-              v3.attackCd = 2.2 * fast;
+              v3.attackCd = 1.9 * fast;
             } else if (move === 2) {
               // V3 BOX STOMP: Compresses & shoves the box + launches floor shockwave orbs!
               v3.stompAnim = 0.35;
               SFX.slam();
               screenShake = Math.max(screenShake, 0.28);
               const pushLeft = b.x > W * 0.25 ? b.x - 105 : b.x + 105;
-              shoveBattleBox(pushLeft, 298, 500, 208, "#ef4444", 0, -180);
+              shoveBattleBox(pushLeft, 298, 520, 208, "#ef4444", 0, -180);
               spawnFloatingText(v3.x, v3.y - 54, "V3 STOMP!", "#f87171", 18);
               [-1, 1].forEach((dir) => {
                 projectiles.push({
@@ -2935,7 +2981,7 @@
                   fromPlayer: false,
                   x: b.x + b.w / 2 + dir * 20,
                   y: b.y + b.h - 18,
-                  vx: dir * 290,
+                  vx: dir * 305,
                   vy: 0,
                   r: 10,
                   damage: 15,
@@ -2944,7 +2990,7 @@
                   dead: false,
                 });
               });
-              v3.attackCd = 2.9 * fast;
+              v3.attackCd = 2.55 * fast;
             } else {
               // V3 Crimson Rail-Beam down through the box
               wave25.hazards.push({
@@ -2953,14 +2999,14 @@
                 x: v3.x,
                 y: v3.y + 22,
                 ang: Math.atan2(p.y - (v3.y + 22), p.x - v3.x),
-                chargeTimer: 0.68,
+                chargeTimer: 0.65,
                 fireTimer: 0.32,
                 fired: false,
                 width: 24,
                 dmg: 18,
               });
               SFX.blasterCharge();
-              v3.attackCd = 2.5 * fast;
+              v3.attackCd = 2.2 * fast;
             }
           }
         }
@@ -5217,7 +5263,11 @@
         floatingTexts = floatingTexts.filter((ft) => ft.life > 0);
 
         // --- Check Wave Clear / Break Countdown ---
-        const waveFinished = puzzle ? puzzle.solved : spawners.length === 0 && enemies.length === 0;
+        const waveFinished = puzzle
+          ? puzzle.solved
+          : wave25
+            ? wave25.stage >= 3 && enemies.length === 0
+            : spawners.length === 0 && enemies.length === 0;
         if (waveFinished) {
           if (waveBreakTimer <= 0) {
             if (!endlessMode && wave >= MAX_WAVES) {
@@ -5791,67 +5841,70 @@
 
       function drawBossBar() {
         if (wave25) {
-          const sans = enemies.find((e) => e.bossId === "w25_sans" && !e.dead);
-          const pianoBoss = enemies.find((e) => e.bossId === "w25_piano" && !e.dead);
-          const v3 = enemies.find((e) => e.bossId === "w25_v3" && !e.dead);
-          if (!sans && !pianoBoss && !v3) return;
+          const activeBoss = enemies.find((e) => e.isBoxBoss && !e.dead);
+          if (!activeBoss) return;
 
-          const totalW = 700;
-          const sx = (W - totalW) / 2;
-          const by = 10;
-          const colW = 216;
-          const gap = 26;
+          const barW = 540;
+          const barH = 18;
+          const bx = (W - barW) / 2;
+          const by = 16;
 
           ctx.save();
-          ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.74)";
           ctx.beginPath();
-          ctx.roundRect(sx - 12, by - 4, totalW + 24, 52, 10);
+          ctx.roundRect(bx - 12, by - 6, barW + 24, 48, 10);
           ctx.fill();
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
 
-          // Slot 1: SANS
-          const x1 = sx;
-          ctx.font = '900 11.5px "Segoe UI", sans-serif';
-          ctx.textAlign = "left";
-          ctx.fillStyle = sans ? "#7dd3fc" : "#64748b";
-          ctx.fillText(sans ? `SANS — ${Math.ceil(sans.hp)}` : "SANS — DEFEATED", x1, by + 13);
-          ctx.fillStyle = "#27272a";
-          ctx.fillRect(x1, by + 20, colW, 14);
-          if (sans) {
-            ctx.fillStyle = "#38bdf8";
-            ctx.fillRect(x1, by + 20, colW * Math.max(0, sans.hp / sans.maxHp), 14);
-          }
+          if (activeBoss.bossId === "w25_piano") {
+            const pn = wave25.piano;
+            const pct = Math.min(1, pn.noteIndex / pn.totalNotes);
+            ctx.strokeStyle = "#facc15";
+            ctx.lineWidth = 2;
+            ctx.stroke();
 
-          // Slot 2: IMMORTAL PIANO (RUSH E Progress!)
-          const x2 = sx + colW + gap;
-          const pn = wave25.piano;
-          const pct = Math.min(1, pn.noteIndex / pn.totalNotes);
-          ctx.fillStyle = pianoBoss ? "#fde047" : "#4ade80";
-          ctx.fillText(
-            pianoBoss
-              ? `PIANO (RUSH E ${Math.round(pct * 100)}%)${pn.overdrive ? " ⚡" : ""}`
-              : "PIANO — EXPLODED!",
-            x2,
-            by + 13
-          );
-          ctx.fillStyle = "#27272a";
-          ctx.fillRect(x2, by + 20, colW, 14);
-          if (pianoBoss) {
-            ctx.fillStyle = pn.overdrive ? "#f97316" : "#facc15";
-            ctx.fillRect(x2, by + 20, colW * pct, 14);
-          }
+            ctx.font = '900 13px "Segoe UI", sans-serif';
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#fde047";
+            ctx.fillText(
+              `IMMORTAL PIANO [2/3] — RUSH E (${Math.round(pct * 100)}%)`,
+              W / 2,
+              by + 9
+            );
 
-          // Slot 3: V3 (BIG V2)
-          const x3 = sx + (colW + gap) * 2;
-          ctx.fillStyle = v3 ? "#fca5a5" : "#64748b";
-          ctx.fillText(v3 ? `V3 — ${Math.ceil(v3.hp)}` : "V3 — SCRAPPED", x3, by + 13);
-          ctx.fillStyle = "#27272a";
-          ctx.fillRect(x3, by + 20, colW, 14);
-          if (v3) {
-            ctx.fillStyle = "#ef4444";
-            ctx.fillRect(x3, by + 20, colW * Math.max(0, v3.hp / v3.maxHp), 14);
+            ctx.fillStyle = "#27272a";
+            ctx.fillRect(bx, by + 17, barW, barH);
+            const grad = ctx.createLinearGradient(bx, 0, bx + barW, 0);
+            grad.addColorStop(0, "#ca8a04");
+            grad.addColorStop(1, "#fde047");
+            ctx.fillStyle = grad;
+            ctx.fillRect(bx, by + 17, barW * pct, barH);
+          } else {
+            const isSans = activeBoss.bossId === "w25_sans";
+            ctx.strokeStyle = isSans ? "#38bdf8" : activeBoss.phase === 2 ? "#ef4444" : "#facc15";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.font = '900 13px "Segoe UI", sans-serif';
+            ctx.textAlign = "center";
+            ctx.fillStyle = isSans ? "#7dd3fc" : activeBoss.phase === 2 ? "#fca5a5" : "#fde047";
+            ctx.fillText(
+              `${activeBoss.bossName}${activeBoss.phase === 2 ? " [ENRAGED]" : ""} — ${Math.ceil(activeBoss.hp)} / ${activeBoss.maxHp}`,
+              W / 2,
+              by + 9
+            );
+
+            ctx.fillStyle = "#27272a";
+            ctx.fillRect(bx, by + 17, barW, barH);
+            const grad = ctx.createLinearGradient(bx, 0, bx + barW, 0);
+            if (isSans) {
+              grad.addColorStop(0, "#0284c7");
+              grad.addColorStop(1, "#38bdf8");
+            } else {
+              grad.addColorStop(0, "#b91c1c");
+              grad.addColorStop(1, activeBoss.phase === 2 ? "#f97316" : "#ef4444");
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(bx, by + 17, barW * Math.max(0, activeBoss.hp / activeBoss.maxHp), barH);
           }
 
           ctx.restore();
@@ -6208,7 +6261,7 @@
           ctx.fillStyle = "#fde047";
           ctx.font = '900 11px "Segoe UI", sans-serif';
           ctx.textAlign = "center";
-          ctx.fillText(pn && pn.overdrive ? "♫ HYPER RUSH E ♫" : "♫ RUSH E ♫", 0, -38);
+          ctx.fillText("♫ RUSH E ♫", 0, -38);
           ctx.restore();
           return;
         }
