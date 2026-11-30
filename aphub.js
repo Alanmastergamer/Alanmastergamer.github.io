@@ -622,3 +622,292 @@ notesRefreshBtn.addEventListener("click", loadNotes);
 notesToggleBtn.addEventListener("click", () => {
   notesBody.classList.toggle("d-none");
 });
+
+
+// =========================================================================
+// Compact Mini Music Player (Supports YouTube Music Videos & Playlists)
+// =========================================================================
+(function initMiniMusicPlayer() {
+  const MUSIC_STORAGE_KEY = "tooltab_music_player_v1";
+
+  const barEl = document.getElementById("mini-music-bar");
+  const titleEl = document.getElementById("music-track-title");
+  const prevBtn = document.getElementById("music-prev-btn");
+  const playBtn = document.getElementById("music-play-btn");
+  const nextBtn = document.getElementById("music-next-btn");
+  const videoToggleBtn = document.getElementById("music-video-toggle");
+  const queueToggleBtn = document.getElementById("music-queue-toggle");
+  const drawerEl = document.getElementById("mini-music-drawer");
+  const videoWrapEl = document.getElementById("mini-video-frame-wrap");
+  const iframeEl = document.getElementById("mini-music-iframe");
+  const playlistPanelEl = document.getElementById("mini-playlist-panel");
+  const playlistFormEl = document.getElementById("mini-playlist-form");
+  const playlistInputEl = document.getElementById("mini-playlist-input");
+  const queueListEl = document.getElementById("mini-queue-list");
+
+  if (!barEl || !iframeEl) return;
+
+  const DEFAULT_ITEMS = [
+    {
+      title: "Lofi Hip Hop Radio (Beats)",
+      kind: "video",
+      videoId: "jfKfPfyJRdk",
+      listId: "",
+    },
+    {
+      title: "Synthwave / Chillwave Radio",
+      kind: "video",
+      videoId: "4xDzrJKXOOY",
+      listId: "",
+    },
+    {
+      title: "ULTRAKILL OST — The Cyber Grind",
+      kind: "video",
+      videoId: "e9vrfEoc8_g",
+      listId: "",
+    },
+  ];
+
+  let state = {
+    items: DEFAULT_ITEMS.slice(),
+    currentIndex: 0,
+    isPlaying: false,
+    showVideo: false,
+    showQueue: false,
+  };
+
+  try {
+    const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+        state.items = parsed.items;
+        state.currentIndex = Math.max(0, Math.min(parsed.items.length - 1, Number(parsed.currentIndex) || 0));
+      }
+      state.showVideo = Boolean(parsed.showVideo);
+    }
+  } catch {}
+
+  function saveMusicState() {
+    try {
+      localStorage.setItem(
+        MUSIC_STORAGE_KEY,
+        JSON.stringify({
+          items: state.items,
+          currentIndex: state.currentIndex,
+          showVideo: state.showVideo,
+        })
+      );
+    } catch {}
+  }
+
+  function parseYouTubeInput(rawInput) {
+    const trimmed = (rawInput || "").trim();
+    if (!trimmed) return null;
+
+    let listId = "";
+    let videoId = "";
+
+    try {
+      const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+      const u = new URL(withProto);
+      const host = u.hostname.replace(/^www\./, "").toLowerCase();
+
+      if (u.searchParams.get("list")) {
+        listId = u.searchParams.get("list");
+      }
+      if (host === "youtu.be") {
+        videoId = u.pathname.replace(/^\//, "").split("/")[0];
+      } else if (host.includes("youtube.com")) {
+        if (u.pathname === "/watch") {
+          videoId = u.searchParams.get("v") || "";
+        } else if (u.pathname.startsWith("/shorts/")) {
+          videoId = u.pathname.split("/")[2] || "";
+        } else if (u.pathname.startsWith("/embed/")) {
+          const seg = u.pathname.split("/")[2] || "";
+          if (seg !== "videoseries") videoId = seg;
+        }
+      }
+    } catch {
+      // Allow raw 11-char video ID or PL... playlist ID
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+        videoId = trimmed;
+      } else if (/^(PL|UU|OLAK5uy_|RD)[a-zA-Z0-9_-]+$/.test(trimmed)) {
+        listId = trimmed;
+      }
+    }
+
+    if (!videoId && !listId) return null;
+
+    if (listId) {
+      return {
+        title: videoId ? `Playlist + Video (${listId.slice(0, 10)}...)` : `YouTube Playlist (${listId.slice(0, 12)}...)`,
+        kind: "playlist",
+        videoId,
+        listId,
+      };
+    }
+    return {
+      title: `YouTube Video (${videoId})`,
+      kind: "video",
+      videoId,
+      listId: "",
+    };
+  }
+
+  function buildEmbedUrl(item, autoplay) {
+    const auto = autoplay ? 1 : 0;
+    if (item.kind === "playlist" && item.listId) {
+      const base = item.videoId
+        ? `https://www.youtube.com/embed/${encodeURIComponent(item.videoId)}`
+        : "https://www.youtube.com/embed/videoseries";
+      return `${base}?list=${encodeURIComponent(item.listId)}&autoplay=${auto}&loop=1&enablejsapi=1`;
+    }
+
+    // Build a continuous loop queue from all saved single videos starting at currentIndex
+    const videoItems = state.items.filter((it) => it.kind === "video" && it.videoId);
+    const orderedIds = [];
+    if (item.videoId) orderedIds.push(item.videoId);
+    videoItems.forEach((it) => {
+      if (it.videoId && it.videoId !== item.videoId) orderedIds.push(it.videoId);
+    });
+    const playlistParam = orderedIds.length > 0 ? `&playlist=${orderedIds.map(encodeURIComponent).join(",")}` : "";
+    return `https://www.youtube.com/embed/${encodeURIComponent(item.videoId)}?autoplay=${auto}&loop=1${playlistParam}&enablejsapi=1`;
+  }
+
+  function postPlayerCommand(funcName) {
+    if (!iframeEl.contentWindow) return;
+    iframeEl.contentWindow.postMessage(
+      JSON.stringify({ event: "command", func: funcName, args: [] }),
+      "*"
+    );
+  }
+
+  function syncDrawerVisibility() {
+    const anyOpen = state.showVideo || state.showQueue;
+    drawerEl.classList.toggle("d-none", !anyOpen);
+    videoWrapEl.classList.toggle("collapsed", !state.showVideo);
+    playlistPanelEl.classList.toggle("d-none", !state.showQueue);
+    videoToggleBtn.classList.toggle("active", state.showVideo);
+    queueToggleBtn.classList.toggle("active", state.showQueue);
+  }
+
+  function renderQueueList() {
+    queueListEl.innerHTML = "";
+    state.items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "mini-queue-item" + (idx === state.currentIndex ? " active" : "");
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "mini-queue-name";
+      nameSpan.textContent = `${idx + 1}. ${item.title}`;
+      row.appendChild(nameSpan);
+
+      if (state.items.length > 1) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-queue-del";
+        delBtn.textContent = "×";
+        delBtn.title = "Remove from playlist";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.items.splice(idx, 1);
+          if (state.currentIndex >= state.items.length) {
+            state.currentIndex = Math.max(0, state.items.length - 1);
+          }
+          saveMusicState();
+          loadTrack(state.currentIndex, state.isPlaying);
+        });
+        row.appendChild(delBtn);
+      }
+
+      row.addEventListener("click", () => {
+        loadTrack(idx, true);
+      });
+
+      queueListEl.appendChild(row);
+    });
+  }
+
+  function loadTrack(idx, autoplay) {
+    if (state.items.length === 0) return;
+    state.currentIndex = ((idx % state.items.length) + state.items.length) % state.items.length;
+    const item = state.items[state.currentIndex];
+    titleEl.textContent = item.title;
+    state.isPlaying = Boolean(autoplay);
+    barEl.classList.toggle("playing", state.isPlaying);
+    playBtn.innerHTML = state.isPlaying ? "&#9208;" : "&#9654;";
+    iframeEl.src = buildEmbedUrl(item, state.isPlaying);
+    saveMusicState();
+    renderQueueList();
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (!iframeEl.src) {
+      loadTrack(state.currentIndex, true);
+      return;
+    }
+    state.isPlaying = !state.isPlaying;
+    barEl.classList.toggle("playing", state.isPlaying);
+    playBtn.innerHTML = state.isPlaying ? "&#9208;" : "&#9654;";
+    if (state.isPlaying) {
+      postPlayerCommand("playVideo");
+    } else {
+      postPlayerCommand("pauseVideo");
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    const cur = state.items[state.currentIndex];
+    if (cur && cur.kind === "playlist" && state.items.length === 1) {
+      postPlayerCommand("previousVideo");
+    } else {
+      loadTrack(state.currentIndex - 1, true);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const cur = state.items[state.currentIndex];
+    if (cur && cur.kind === "playlist" && state.items.length === 1) {
+      postPlayerCommand("nextVideo");
+    } else {
+      loadTrack(state.currentIndex + 1, true);
+    }
+  });
+
+  videoToggleBtn.addEventListener("click", () => {
+    state.showVideo = !state.showVideo;
+    if (state.showVideo && !iframeEl.src) {
+      loadTrack(state.currentIndex, state.isPlaying);
+    }
+    syncDrawerVisibility();
+    saveMusicState();
+  });
+
+  queueToggleBtn.addEventListener("click", () => {
+    state.showQueue = !state.showQueue;
+    syncDrawerVisibility();
+    if (state.showQueue) {
+      setTimeout(() => playlistInputEl.focus(), 40);
+    }
+  });
+
+  playlistFormEl.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const parsed = parseYouTubeInput(playlistInputEl.value);
+    if (!parsed) {
+      playlistInputEl.style.borderColor = "#f28b82";
+      setTimeout(() => (playlistInputEl.style.borderColor = ""), 900);
+      return;
+    }
+    playlistInputEl.value = "";
+    state.items.unshift(parsed);
+    if (state.items.length > 25) state.items.pop();
+    loadTrack(0, true);
+  });
+
+  // Initialize display without auto-blasting audio until user hits Play or pastes a link
+  titleEl.textContent = state.items[state.currentIndex].title;
+  syncDrawerVisibility();
+  renderQueueList();
+})();

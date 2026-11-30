@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>MEGAKILL — 50-Wave Bootleg ULTRAKILL</title>
+    <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
+    <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
     <style>
       * {
         box-sizing: border-box;
@@ -1057,72 +1059,86 @@
 
       @media (max-width: 900px), (max-height: 560px) {
         body {
-          padding: 6px 6px 10px;
+          padding: 4px 6px 6px;
         }
+        /* Minimal Top Bar on Mobile: keep ONLY Back, Wave, Cheats (if unlocked), Fullscreen, Pause, Restart */
         .top-bar {
-          margin-bottom: 5px;
-          gap: 5px;
+          margin-bottom: 4px;
+          gap: 4px;
+          flex-wrap: nowrap;
         }
-        .game-title {
-          font-size: 1rem;
+        .game-title,
+        #map-pill,
+        #enemies-pill,
+        #cheat-pass-form,
+        #mute-btn,
+        #touch-toggle-btn {
+          display: none !important;
+        }
+        .hud-actions {
+          flex-wrap: nowrap;
+          gap: 4px;
+          margin-left: auto;
         }
         .back-btn,
         .hud-btn,
         .cheat-open-btn {
           padding: 4px 8px;
           font-size: 0.7rem;
+          white-space: nowrap;
         }
-        .cheat-pass-input {
-          width: 72px;
-          font-size: 0.7rem;
-        }
+        /* Minimal Single-Row Combat HUD on Mobile */
         .combat-hud {
-          padding: 5px 8px;
-          margin-bottom: 5px;
+          padding: 4px 8px;
+          margin-bottom: 4px;
           gap: 6px;
+          flex-wrap: nowrap;
         }
         .vital-group {
           gap: 8px;
+          flex-wrap: nowrap;
         }
         .bar-block {
-          min-width: 118px;
+          min-width: 94px;
           gap: 2px;
         }
         .hp-bar-track {
-          width: 120px;
-          height: 10px;
-        }
-        .stamina-pip {
-          width: 36px;
+          width: 98px;
           height: 9px;
         }
+        .stamina-pip {
+          width: 28px;
+          height: 8px;
+        }
         .bar-label-row {
-          font-size: 0.64rem;
+          font-size: 0.62rem;
+        }
+        .weapon-slots {
+          gap: 4px;
         }
         .weapon-card {
-          padding: 3px 7px;
-          gap: 5px;
+          padding: 3px 6px;
+          gap: 4px;
         }
+        .weapon-key,
         .weapon-alt {
           display: none;
         }
         .weapon-name {
-          font-size: 0.7rem;
+          font-size: 0.68rem;
         }
         .style-pill {
-          min-width: 96px;
-          padding: 3px 8px;
-          gap: 6px;
+          min-width: 38px;
+          padding: 3px 7px;
+          gap: 0;
+          justify-content: center;
+        }
+        .style-meta {
+          display: none;
         }
         .style-rank {
-          font-size: 1.2rem;
-          min-width: 28px;
-        }
-        .style-score {
-          font-size: 0.74rem;
-        }
-        .style-label {
-          font-size: 0.56rem;
+          font-size: 1.15rem;
+          min-width: 24px;
         }
         .overlay-card {
           padding: 14px 16px;
@@ -1898,6 +1914,7 @@
 
       const keys = {};
       const mouse = { x: W / 2, y: H / 2, down: false };
+      const camera = { x: W / 2, y: H / 2, zoom: 1 };
 
       // UI Elements
       const mapPill = document.getElementById("map-pill");
@@ -2239,6 +2256,9 @@
         puzzle = null;
         whiplash = createWhiplash();
         wave25 = null;
+        camera.x = W / 2;
+        camera.y = H / 2;
+        camera.zoom = 1;
 
         wave = startingWave;
         waveBreakTimer = 0;
@@ -2258,6 +2278,33 @@
         state = "playing";
         overlay.classList.add("hidden");
         pauseBtn.textContent = "Pause [P]";
+        // --- Update Mobile Camera Zoom & Smooth Player Follow ---
+        const mobileZoomActive =
+          state === "playing" &&
+          (touchControlsOn || window.innerWidth <= 900 || window.innerHeight <= 560);
+        const targetZoom = mobileZoomActive ? 1.42 : 1.0;
+        camera.zoom += (targetZoom - camera.zoom) * Math.min(1, 7.5 * dt);
+        if (Math.abs(camera.zoom - targetZoom) < 0.002) camera.zoom = targetZoom;
+
+        if (camera.zoom > 1.005 && player) {
+          let focusX = player.x;
+          let focusY = player.y - 36;
+          if (wave25) {
+            // Frame both the player inside the box and the boss perched right on top of the box
+            focusX = player.x * 0.65 + (wave25.box.x + wave25.box.w / 2) * 0.35;
+            focusY = player.y * 0.6 + (wave25.box.y - 10) * 0.4;
+          }
+          const halfW = (W / 2) / camera.zoom;
+          const halfH = (H / 2) / camera.zoom;
+          const clampedX = Math.max(halfW, Math.min(W - halfW, focusX));
+          const clampedY = Math.max(halfH, Math.min(H - halfH, focusY));
+          camera.x += (clampedX - camera.x) * Math.min(1, 9.0 * dt);
+          camera.y += (clampedY - camera.y) * Math.min(1, 9.0 * dt);
+        } else {
+          camera.x += (W / 2 - camera.x) * Math.min(1, 9.0 * dt);
+          camera.y += (H / 2 - camera.y) * Math.min(1, 9.0 * dt);
+        }
+
         updateHUD();
       }
 
@@ -5382,6 +5429,14 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
+        // Apply Mobile Camera Zoom on Player for World Layer
+        ctx.save();
+        if (camera.zoom > 1.001) {
+          ctx.translate(W / 2, H / 2);
+          ctx.scale(camera.zoom, camera.zoom);
+          ctx.translate(-camera.x, -camera.y);
+        }
+
         // Theme-Specific Background Architecture
         drawMapBackdrop(mp, kind);
 
@@ -5565,6 +5620,9 @@
           ctx.fillText(ft.text, ft.x, ft.y);
           ctx.restore();
         });
+
+        // Restore Camera Transform before drawing Screen-Space HUD Bars & Banners
+        ctx.restore();
 
         // Boss HP Bar OR Puzzle Objective Strip at top-center
         drawBossBar();
@@ -6549,10 +6607,20 @@
       // =========================================================================
       // Input Listeners
       // =========================================================================
-      function updateMousePos(evt) {
+      function canvasClientToWorld(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        mouse.x = ((evt.clientX - rect.left) * W) / rect.width;
-        mouse.y = ((evt.clientY - rect.top) * H) / rect.height;
+        const cx = ((clientX - rect.left) * W) / rect.width;
+        const cy = ((clientY - rect.top) * H) / rect.height;
+        return {
+          x: camera.x + (cx - W / 2) / camera.zoom,
+          y: camera.y + (cy - H / 2) / camera.zoom,
+        };
+      }
+
+      function updateMousePos(evt) {
+        const pt = canvasClientToWorld(evt.clientX, evt.clientY);
+        mouse.x = pt.x;
+        mouse.y = pt.y;
       }
 
       canvas.addEventListener("mousemove", updateMousePos);
@@ -7027,9 +7095,9 @@
 
       // --- Canvas Direct Multi-Touch Aim & Fire ---
       function setMouseFromClient(clientX, clientY) {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = ((clientX - rect.left) * W) / rect.width;
-        mouse.y = ((clientY - rect.top) * H) / rect.height;
+        const pt = canvasClientToWorld(clientX, clientY);
+        mouse.x = pt.x;
+        mouse.y = pt.y;
         lastManualAimTime = performance.now() / 1000;
       }
 

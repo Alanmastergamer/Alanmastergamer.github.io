@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tool Tab</title>
+    <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
+    <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
     <!-- Bootstrap 5 CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -182,15 +184,16 @@
         text-overflow: ellipsis;
       }
 
-      /* Google New Tab–Style Top-Right Gmail Button */
+      /* Google New Tab–Style Top-Right Gmail Button + Mini Music Player Bar */
       .top-right-google-links {
         position: fixed;
         top: 96px;
         right: 22px;
-        z-index: 1020;
+        z-index: 1025;
         display: flex;
-        align-items: center;
-        gap: 14px;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
       }
 
       .gmail-top-btn {
@@ -211,6 +214,224 @@
         color: #ffffff;
         background-color: rgba(255, 255, 255, 0.12);
         text-decoration: underline;
+      }
+
+      /* Compact Mini Music Player Bar directly under Gmail */
+      .mini-music-bar {
+        width: 268px;
+        height: 36px;
+        background-color: rgba(32, 33, 36, 0.88);
+        border: 1px solid #3c4043;
+        border-radius: 9999px;
+        padding: 0 8px 0 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(10px);
+      }
+
+      .music-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #8ab4f8;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .mini-music-bar.playing .music-dot {
+        background-color: #4ade80;
+        box-shadow: 0 0 8px #4ade80;
+      }
+
+      .music-track-title {
+        flex: 1;
+        min-width: 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: #e8eaed;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: left;
+      }
+
+      .music-ctrl-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+
+      .music-icon-btn {
+        border: none;
+        background: transparent;
+        color: #bdc1c6;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.12s ease, color 0.12s ease;
+      }
+
+      .music-icon-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .music-icon-btn.active {
+        background-color: rgba(138, 180, 248, 0.22);
+        color: #8ab4f8;
+      }
+
+      /* Expandable Mini Video Frame & Playlist Drawer under the bar */
+      .mini-music-drawer {
+        width: 268px;
+        background-color: rgba(32, 33, 36, 0.94);
+        border: 1px solid #3c4043;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(12px);
+        text-align: left;
+      }
+
+      .mini-video-frame-wrap {
+        width: 100%;
+        height: 151px;
+        background-color: #09090d;
+        position: relative;
+      }
+
+      .mini-video-frame-wrap.collapsed {
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .mini-video-frame-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      .mini-playlist-panel {
+        padding: 9px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .mini-playlist-form {
+        display: flex;
+        gap: 5px;
+      }
+
+      .mini-playlist-input {
+        flex: 1;
+        min-width: 0;
+        background-color: #171717;
+        border: 1px solid #3c4043;
+        border-radius: 8px;
+        color: #e8eaed;
+        font-size: 11.5px;
+        padding: 4px 8px;
+        outline: none;
+      }
+
+      .mini-playlist-input:focus {
+        border-color: #8ab4f8;
+      }
+
+      .mini-playlist-add-btn {
+        background-color: #8ab4f8;
+        color: #202124;
+        border: none;
+        border-radius: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 9px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mini-playlist-add-btn:hover {
+        background-color: #aecbfa;
+      }
+
+      .mini-queue-list {
+        max-height: 116px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .mini-queue-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 4px 7px;
+        border-radius: 7px;
+        background-color: rgba(255, 255, 255, 0.04);
+        font-size: 11.5px;
+        color: #d2d6dc;
+        cursor: pointer;
+      }
+
+      .mini-queue-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .mini-queue-item.active {
+        background-color: rgba(138, 180, 248, 0.2);
+        color: #8ab4f8;
+        font-weight: 600;
+      }
+
+      .mini-queue-name {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mini-queue-del {
+        border: none;
+        background: transparent;
+        color: #9aa0a6;
+        font-size: 13px;
+        line-height: 1;
+        padding: 0 3px;
+        cursor: pointer;
+      }
+
+      .mini-queue-del:hover {
+        color: #f28b82;
+      }
+
+      @media (max-width: 575px) {
+        .top-right-google-links {
+          right: 10px;
+          top: 92px;
+        }
+        .mini-music-bar,
+        .mini-music-drawer {
+          width: 224px;
+        }
       }
 
       /* Offset content so it never sits behind the fixed top bar */
@@ -713,7 +934,7 @@
         ></nav>
       </header>
 
-      <!-- Top-Right Gmail Link (Google New Tab Style) -->
+      <!-- Top-Right Gmail Link + Compact Mini Music Player Bar -->
       <div class="top-right-google-links">
         <a
           href="https://mail.google.com/"
@@ -723,6 +944,44 @@
         >
           Gmail
         </a>
+
+        <!-- Small Music Bar directly below Gmail -->
+        <div id="mini-music-bar" class="mini-music-bar" aria-label="Music player">
+          <span class="music-dot" aria-hidden="true"></span>
+          <span id="music-track-title" class="music-track-title">Lofi Beats Mix</span>
+          <div class="music-ctrl-group">
+            <button type="button" id="music-prev-btn" class="music-icon-btn" title="Previous track">&#9198;</button>
+            <button type="button" id="music-play-btn" class="music-icon-btn" title="Play / Pause">&#9654;</button>
+            <button type="button" id="music-next-btn" class="music-icon-btn" title="Next track">&#9197;</button>
+            <button type="button" id="music-video-toggle" class="music-icon-btn" title="Show / Hide Music Video">&#128250;</button>
+            <button type="button" id="music-queue-toggle" class="music-icon-btn" title="Add Music Video or Playlist URL">&#43;</button>
+          </div>
+        </div>
+
+        <!-- Compact Video & Playlist Drawer (Hidden until toggled) -->
+        <div id="mini-music-drawer" class="mini-music-drawer d-none">
+          <div id="mini-video-frame-wrap" class="mini-video-frame-wrap collapsed">
+            <iframe
+              id="mini-music-iframe"
+              title="Music Video Player"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div id="mini-playlist-panel" class="mini-playlist-panel d-none">
+            <form id="mini-playlist-form" class="mini-playlist-form" autocomplete="off">
+              <input
+                type="text"
+                id="mini-playlist-input"
+                class="mini-playlist-input"
+                placeholder="Paste YouTube video or playlist URL..."
+                aria-label="YouTube video or playlist URL"
+              />
+              <button type="submit" class="mini-playlist-add-btn">Play</button>
+            </form>
+            <div id="mini-queue-list" class="mini-queue-list"></div>
+          </div>
+        </div>
       </div>
 
       <h1 class="display-4 fw-bold mb-3 hero-title">Welcome to Tool Tab</h1>
