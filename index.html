@@ -839,6 +839,282 @@
         color: #e8eaed;
       }
 
+
+      /* Lock / Switch Account Button */
+      .lock-site-btn {
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #e2e8f0;
+        border-radius: 9999px;
+        padding: 7px 14px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        backdrop-filter: blur(8px);
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .lock-site-btn:hover {
+        background-color: rgba(239, 68, 68, 0.25);
+        border-color: rgba(248, 113, 113, 0.65);
+        color: #ffffff;
+      }
+
+      /* =====================================================================
+         FRIENDS GAMING-ONLY WEB (#friends-gaming-hub)
+         ===================================================================== */
+      #friends-gaming-hub {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1120px;
+        margin: auto;
+        padding: 36px 20px 56px;
+      }
+
+      .arcade-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(18, 20, 28, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 14px 20px;
+        margin-bottom: 26px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      }
+
+      .arcade-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .arcade-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #dc2626, #f97316);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+        flex-shrink: 0;
+      }
+
+      .arcade-title {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        color: #f8fafc;
+      }
+
+      .arcade-title span {
+        color: #facc15;
+      }
+
+      .arcade-sub {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #94a3b8;
+      }
+
+      .arcade-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      @media (max-width: 780px) {
+        .arcade-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .arcade-card {
+        background: linear-gradient(180deg, rgba(24, 26, 35, 0.94) 0%, rgba(12, 13, 19, 0.96) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        overflow: hidden;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(10px);
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .arcade-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .arcade-card.megakill {
+        border-color: rgba(239, 68, 68, 0.65);
+        grid-column: span 2;
+      }
+
+      @media (max-width: 780px) {
+        .arcade-card.megakill {
+          grid-column: span 1;
+        }
+      }
+
+      .arcade-card.megakill:hover {
+        border-color: #ef4444;
+        box-shadow: 0 20px 48px rgba(239, 68, 68, 0.28);
+      }
+
+      .arcade-card.pvz {
+        border-color: rgba(74, 222, 128, 0.5);
+      }
+
+      .arcade-card.pvz:hover {
+        border-color: #4ade80;
+        box-shadow: 0 18px 42px rgba(34, 197, 94, 0.24);
+      }
+
+      .arcade-card.soon {
+        border-style: dashed;
+        border-color: rgba(148, 163, 184, 0.35);
+      }
+
+      .arcade-banner {
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .arcade-card.megakill .arcade-banner {
+        background: linear-gradient(135deg, rgba(185, 28, 28, 0.55), rgba(234, 88, 12, 0.35), rgba(15, 16, 22, 0.9));
+        border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+      }
+
+      .arcade-card.pvz .arcade-banner {
+        background: linear-gradient(135deg, rgba(22, 163, 74, 0.45), rgba(16, 185, 129, 0.2), rgba(15, 16, 22, 0.9));
+        border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+      }
+
+      .arcade-card.soon .arcade-banner {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.2), rgba(15, 16, 22, 0.9));
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      .arcade-game-title {
+        margin: 0;
+        font-size: 1.45rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+      }
+
+      .arcade-badge {
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #fde047;
+        white-space: nowrap;
+      }
+
+      .arcade-body {
+        padding: 18px 22px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+      }
+
+      .arcade-desc {
+        margin: 0;
+        font-size: 0.92rem;
+        color: #cbd5e1;
+        line-height: 1.5;
+      }
+
+      .arcade-features {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.84rem;
+        color: #94a3b8;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .arcade-features strong {
+        color: #f8fafc;
+      }
+
+      .arcade-actions {
+        margin-top: auto;
+        padding-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .arcade-play-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        border-radius: 9999px;
+        font-weight: 900;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .arcade-play-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+      }
+
+      .arcade-play-btn.red {
+        background: linear-gradient(135deg, #dc2626, #f97316);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
+      }
+
+      .arcade-play-btn.green {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+        color: #052e16;
+        box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
+      }
+
+      .arcade-tag-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .arcade-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #cbd5e1;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+
       .modal-header,
       .modal-footer {
         border-color: #3c4043;
@@ -1019,19 +1295,8 @@
       <!-- Shortcuts Section -->
       <div id="shortcuts-grid" class="shortcuts-grid"></div>
 
-      <!-- Bottom-Left Dock: Bootleg ULTRAKILL on top of Bootleg PvZ + Background Button -->
+      <!-- Bottom-Left Dock: Bootleg PvZ + Background + Lock -->
       <div class="bottom-left-actions">
-        <a
-          href="ultrakill.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ultrakill-launch-btn"
-          title="Play MEGAKILL (Bootleg ULTRAKILL)"
-        >
-          <span aria-hidden="true">⚡</span>
-          Bootleg ULTRAKILL
-        </a>
-
         <div class="bottom-left-row">
           <a
             href="pvz.html"
@@ -1057,6 +1322,15 @@
               />
             </svg>
             Background
+          </button>
+
+          <button
+            type="button"
+            id="owner-lock-btn"
+            class="lock-site-btn"
+            title="Lock Tool Tab / Switch Password"
+          >
+            🔒 Lock
           </button>
         </div>
       </div>
@@ -1128,6 +1402,95 @@
           </form>
         </div>
       </aside>
+    </div>
+
+
+    <!-- Friends Gaming-Only Website (Unlocked with Friends Password) -->
+    <div id="friends-gaming-hub" class="d-none">
+      <header class="arcade-topbar">
+        <div class="arcade-brand">
+          <div class="arcade-logo" aria-hidden="true">🎮</div>
+          <div>
+            <h1 class="arcade-title">SIGMA <span>ARCADE</span></h1>
+            <p class="arcade-sub">Friends Gaming-Only Web • Play directly in your browser (PC &amp; Mobile)</p>
+          </div>
+        </div>
+        <button type="button" id="friends-lock-btn" class="lock-site-btn" title="Lock &amp; return to password screen">
+          🔒 Lock / Switch
+        </button>
+      </header>
+
+      <main class="arcade-grid">
+        <!-- Featured Game: MEGAKILL (Bootleg ULTRAKILL) -->
+        <article class="arcade-card megakill">
+          <div class="arcade-banner">
+            <h2 class="arcade-game-title">⚡ MEGAKILL — Bootleg ULTRAKILL</h2>
+            <span class="arcade-badge">FEATURED • CAMPAIGN</span>
+          </div>
+          <div class="arcade-body">
+            <p class="arcade-desc">
+              Fast-paced 2D ULTRAKILL-inspired action shooter featuring <strong>10 multi-room campaign levels</strong> across
+              Prelude, Limbo, Lust, Greed &amp; Violence, full P-Rank grading, and a <strong>Terminal Weapon Shop</strong>.
+            </p>
+            <ul class="arcade-features">
+              <li><strong>Dynamic Camera:</strong> Zooms in &amp; follows you through Walking Areas, then zooms out to full view in Fighting Rooms.</li>
+              <li><strong>4 Weapon Slots + Alternate Variants:</strong> Spend Style Points (<strong>P</strong>) in the Shop [<code>T</code>] to buy Slab Revolver, Impact Jackhammer, Nailgun / Sawblade, and Electric / Malicious Railcannons.</li>
+              <li><strong>Full Movement &amp; Tech:</strong> Slide, Ground Slam (+Slam Storage), Dash i-frames, Multi-Coin Ricoshot, Feedbacker Parry [<code>F</code>], and Whiplash Hook [<code>R</code>].</li>
+            </ul>
+            <div class="arcade-tag-strip">
+              <span class="arcade-tag">10 Campaign Levels</span>
+              <span class="arcade-tag">5 Boss Fights</span>
+              <span class="arcade-tag">Terminal Shop &amp; Alt Weapons</span>
+              <span class="arcade-tag">PC + Mobile Touch</span>
+            </div>
+            <div class="arcade-actions">
+              <a href="ultrakill.html" class="arcade-play-btn red">
+                ⚡ PLAY MEGAKILL
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Game 2: Plantz vs Zomboz -->
+        <article class="arcade-card pvz">
+          <div class="arcade-banner">
+            <h2 class="arcade-game-title">🌻 Plantz vs Zomboz</h2>
+            <span class="arcade-badge" style="color: #86efac">TOWER DEFENSE</span>
+          </div>
+          <div class="arcade-body">
+            <p class="arcade-desc">
+              Defend your lawn in this custom 2D bootleg Plants vs. Zombies with 6 plants, 5 zombie types, working lawnmowers, and Endless Mode.
+            </p>
+            <ul class="arcade-features">
+              <li><strong>6 Plants:</strong> Sunbud, Pea Guy, Snow Pea, Nut Wall, Cherry Boom &amp; Double Pea.</li>
+              <li><strong>Quality of Life:</strong> 2x speed toggle, Auto-Sun collector, and hotkeys (<code>1</code>–<code>6</code>, <code>S</code>).</li>
+            </ul>
+            <div class="arcade-actions">
+              <a href="pvz.html" class="arcade-play-btn green">
+                🌻 PLAY PLANTZ vs ZOMBOZ
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Arcade Controls & Coming Soon Card -->
+        <article class="arcade-card soon">
+          <div class="arcade-banner">
+            <h2 class="arcade-game-title" style="font-size: 1.2rem; color: #93c5fd">🕹️ Quick Controls &amp; Arcade Info</h2>
+            <span class="arcade-badge" style="color: #93c5fd">GAMING ONLY</span>
+          </div>
+          <div class="arcade-body">
+            <p class="arcade-desc">
+              Progress in <strong>MEGAKILL</strong> (your <code>P</code> Style Points, unlocked weapons, and best level ranks) saves automatically in your browser!
+            </p>
+            <ul class="arcade-features">
+              <li><strong>MEGAKILL:</strong> <code>WASD</code> Move • <code>Shift</code> Dash • <code>F</code> Parry • <code>R</code> Whiplash • <code>1-4</code> Weapons • <code>V</code> Alt Variant • <code>T</code> Shop.</li>
+              <li><strong>Mobile Friendly:</strong> Tap <strong>⛶ Full</strong> inside MEGAKILL for fullscreen landscape touch controls.</li>
+              <li><strong>More Games:</strong> Extra arcade games &amp; secret bosses coming soon!</li>
+            </ul>
+          </div>
+        </article>
+      </main>
     </div>
 
     <!-- Add / Edit Shortcut Modal -->

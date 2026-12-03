@@ -1,4 +1,6 @@
-const CORRECT_PASSWORD = "tue123@";
+const OWNER_PASSWORD = "tueminh@123";
+const FRIENDS_PASSWORD = "yesnoyes@";
+const ACCESS_SESSION_KEY = "tooltab_access_mode";
 const STORAGE_KEY = "tooltab_shortcuts_v6";
 const BG_STORAGE_KEY = "tooltab_custom_bg";
 const NOTES_LOCAL_KEY = "tooltab_notes_local";
@@ -31,6 +33,9 @@ const passwordInput = document.getElementById("password-input");
 const passwordGate = document.getElementById("password-gate");
 const lockoutScreen = document.getElementById("lockout-screen");
 const mainContent = document.getElementById("main-content");
+const friendsGamingHub = document.getElementById("friends-gaming-hub");
+const ownerLockBtn = document.getElementById("owner-lock-btn");
+const friendsLockBtn = document.getElementById("friends-lock-btn");
 
 // Top Bar Elements
 const searchForm = document.getElementById("search-form");
@@ -146,17 +151,60 @@ bgResetBtn.addEventListener("click", function () {
   bgModal.hide();
 });
 
-// --- Password Logic ---
+// --- Dual Password Logic (Owner Tool Tab vs. Friends Gaming-Only Web) ---
+function unlockOwnerMode() {
+  sessionStorage.setItem(ACCESS_SESSION_KEY, "owner");
+  passwordGate.classList.add("d-none");
+  if (friendsGamingHub) friendsGamingHub.classList.add("d-none");
+  mainContent.classList.remove("d-none");
+  renderBookmarks();
+  renderShortcuts();
+  loadNotes();
+  searchInput.focus();
+}
+
+function unlockFriendsMode() {
+  sessionStorage.setItem(ACCESS_SESSION_KEY, "friends");
+  passwordGate.classList.add("d-none");
+  mainContent.classList.add("d-none");
+  if (friendsGamingHub) friendsGamingHub.classList.remove("d-none");
+}
+
+function lockWebsite() {
+  sessionStorage.removeItem(ACCESS_SESSION_KEY);
+  mainContent.classList.add("d-none");
+  if (friendsGamingHub) friendsGamingHub.classList.add("d-none");
+  lockoutScreen.classList.add("d-none");
+  lockoutScreen.classList.remove("d-flex");
+  passwordGate.classList.remove("d-none");
+  passwordInput.disabled = false;
+  passwordInput.value = "";
+  passwordInput.focus();
+}
+
+if (ownerLockBtn) ownerLockBtn.addEventListener("click", lockWebsite);
+if (friendsLockBtn) friendsLockBtn.addEventListener("click", lockWebsite);
+
+// Restore active session seamlessly when returning via the Back button from a game
+(function restoreAccessSession() {
+  const mode = sessionStorage.getItem(ACCESS_SESSION_KEY);
+  if (mode === "owner") {
+    unlockOwnerMode();
+  } else if (mode === "friends") {
+    unlockFriendsMode();
+  }
+})();
+
 passwordForm.addEventListener("submit", function (event) {
   event.preventDefault();
+  const entered = passwordInput.value;
 
-  if (passwordInput.value === CORRECT_PASSWORD) {
-    passwordGate.classList.add("d-none");
-    mainContent.classList.remove("d-none");
-    renderBookmarks();
-    renderShortcuts();
-    loadNotes();
-    searchInput.focus();
+  if (entered === OWNER_PASSWORD) {
+    passwordInput.value = "";
+    unlockOwnerMode();
+  } else if (entered === FRIENDS_PASSWORD) {
+    passwordInput.value = "";
+    unlockFriendsMode();
   } else {
     passwordInput.value = "";
     passwordInput.disabled = true;

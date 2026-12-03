@@ -428,7 +428,7 @@
     <!-- Top Header -->
     <div class="top-bar">
       <div class="brand-group">
-        <a href="index.html" class="back-btn">&larr; Tool Tab</a>
+        <a href="index.html" id="pvz-back-btn" class="back-btn">&larr; Tool Tab</a>
         <h1 class="game-title">🌻 PLANTZ <span>vs</span> ZOMBOZ</h1>
       </div>
 
@@ -2353,6 +2353,10 @@
       buildSeedPackets();
       updateSeedUI();
       requestAnimationFrame(loop);
+      const pvzBackBtn = document.getElementById("pvz-back-btn");
+      if (pvzBackBtn && sessionStorage.getItem("tooltab_access_mode") === "friends") {
+        pvzBackBtn.innerHTML = "&larr; Arcade";
+      }
     </script>
   </body>
 </html>
