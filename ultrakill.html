@@ -47,7 +47,7 @@
          LEFT SIDE UI RAIL (Poki-Style Dock — Keeps 100% Vertical Screen Space)
          ===================================================================== */
       .side-rail {
-        width: 146px;
+        width: 218px;
         flex-shrink: 0;
         height: 100%;
         background: linear-gradient(180deg, #17171e 0%, #0d0d12 100%);
@@ -1531,36 +1531,135 @@
         <h1 class="game-title">⚡ MEGA<span>KILL</span></h1>
 
         <div class="side-status-stack">
-          <span id="wave-pill" class="hud-btn" style="cursor: default">0-0 TRAINING</span>
-          <span id="map-pill" class="hud-btn" style="cursor: default; border-color: #f97316; color: #fed7aa">PRELUDE • 1/7</span>
-          <span id="enemies-pill" class="hud-btn" style="cursor: default">DROP ▼</span>
+          <span id="wave-pill" class="hud-btn" style="cursor: default">0-1 INTO THE FIRE</span>
+          <span id="map-pill" class="hud-btn" style="cursor: default; border-color: #f97316; color: #fed7aa">PRELUDE • RM 1/4</span>
+          <span id="enemies-pill" class="hud-btn" style="cursor: default">WALKING AREA →</span>
+        </div>
+
+        <!-- Style Currency Bank (P) + Terminal Shop Button -->
+        <div class="bank-row">
+          <span id="bank-pill" class="bank-pill" title="Spend Style Points (P) in the Terminal Shop">0 P</span>
+          <button type="button" id="shop-open-btn" class="shop-open-btn" title="Open Hell Terminal Weapon Shop (Hotkey: T)">🛒 SHOP [T]</button>
+        </div>
+
+        <div class="side-divider"></div>
+
+        <!-- Vitals & Style -->
+        <div class="vital-group">
+          <div class="bar-block">
+            <div class="bar-label-row">
+              <span class="bar-label-name">BLOOD / HP</span>
+              <span id="hp-text">100 / 100</span>
+            </div>
+            <div class="hp-bar-track">
+              <div id="hp-bar-fill" class="hp-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="bar-block">
+            <div class="bar-label-row">
+              <span class="bar-label-name">DASH</span>
+              <span id="coin-text" style="color: #facc15">COINS: 4</span>
+            </div>
+            <div class="stamina-pips">
+              <div class="stamina-pip"><div id="stam-0" class="stamina-pip-fill"></div></div>
+              <div class="stamina-pip"><div id="stam-1" class="stamina-pip-fill"></div></div>
+              <div class="stamina-pip"><div id="stam-2" class="stamina-pip-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="style-pill">
+            <div id="style-rank" class="style-rank" style="color: #60a5fa">D</div>
+            <div class="style-meta">
+              <span id="style-score" class="style-score">0 PTS</span>
+              <span class="style-label">STYLE RANK</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-divider"></div>
+
+        <!-- 4 Weapon Slots (Standard + Alternate Variants) & Whiplash -->
+        <div class="weapon-slots">
+          <button type="button" id="wep-pistol" class="weapon-card active" title="Press 1 again or V to swap Standard / Slab Revolver">
+            <span class="weapon-key">1</span>
+            <div class="weapon-info">
+              <span id="wep-pistol-name" class="weapon-name">MARKSMAN</span>
+              <span id="wep-pistol-alt" class="weapon-alt">RMB: Coin Chain</span>
+            </div>
+            <span id="wep-pistol-tag" class="weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="wep-shotgun" class="weapon-card shotgun locked" title="Unlock in Terminal Shop [T] — Press 2 again or V to swap Impact Hammer">
+            <span class="weapon-key">2</span>
+            <div class="weapon-info">
+              <span id="wep-shotgun-name" class="weapon-name">SHOTGUN</span>
+              <span id="wep-shotgun-alt" class="weapon-alt">🔒 900 P [T]</span>
+            </div>
+            <span id="wep-shotgun-tag" class="weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="wep-nailgun" class="weapon-card nailgun locked" title="Unlock in Terminal Shop [T] — Press 3 again or V to swap Sawblade">
+            <span class="weapon-key">3</span>
+            <div class="weapon-info">
+              <span id="wep-nailgun-name" class="weapon-name">NAILGUN</span>
+              <span id="wep-nailgun-alt" class="weapon-alt">🔒 1,800 P [T]</span>
+            </div>
+            <span id="wep-nailgun-tag" class="weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="wep-railcannon" class="weapon-card railcannon locked" title="Unlock in Terminal Shop [T] — Press 4 again or V to swap Malicious">
+            <span class="weapon-key">4</span>
+            <div class="weapon-info" style="flex: 1">
+              <span id="wep-railcannon-name" class="weapon-name">RAILCANNON</span>
+              <span id="wep-railcannon-alt" class="weapon-alt">🔒 3,500 P [T]</span>
+              <div id="rail-charge-track" class="rail-charge-track" style="display: none">
+                <div id="rail-charge-fill" class="rail-charge-fill"></div>
+              </div>
+            </div>
+            <span id="wep-railcannon-tag" class="weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="arm-whiplash" class="weapon-card whiplash" title="Press R to fire the Whiplash grappling hook">
+            <span class="weapon-key" style="color: #86efac">R</span>
+            <div class="weapon-info">
+              <span class="weapon-name" style="color: #86efac">WHIPLASH</span>
+              <span id="whiplash-status" class="weapon-alt">READY</span>
+            </div>
+          </button>
         </div>
 
         <div class="side-divider"></div>
 
         <!-- Action Buttons -->
         <div class="side-actions-grid">
-          <button type="button" id="fullscreen-btn" class="hud-btn" title="Fullscreen">⛶ Full</button>
-          <button type="button" id="pause-btn" class="hud-btn">Pause</button>
+          <button type="button" id="fullscreen-btn" class="hud-btn" title="Toggle Fullscreen (PC &amp; Mobile)">⛶ Full</button>
+          <button type="button" id="pause-btn" class="hud-btn">Pause [P]</button>
           <button type="button" id="mute-btn" class="hud-btn">SFX: ON</button>
-          <button type="button" id="restart-btn" class="hud-btn">Retry</button>
-          <button type="button" id="touch-toggle-btn" class="hud-btn" style="grid-column: span 2" title="Touch Controls">📱 Touch</button>
+          <button type="button" id="restart-btn" class="hud-btn">Restart</button>
+          <button type="button" id="touch-toggle-btn" class="hud-btn" style="grid-column: span 2" title="Toggle On-Screen Mobile Controls">📱 Touch</button>
         </div>
 
         <!-- Password Slot / Cheats Button -->
-        <form id="cheat-pass-form" class="cheat-pass-form" autocomplete="off" title="Cheat password" style="margin-top: auto">
+        <form id="cheat-pass-form" class="cheat-pass-form" autocomplete="off" title="Enter cheat password to unlock Level Jumper & Cheats">
           <input
             type="password"
             id="cheat-pass-input"
             class="cheat-pass-input"
-            placeholder="Code..."
+            placeholder="Password..."
             aria-label="Cheat password"
           />
           <button type="submit" class="cheat-unlock-btn">🔓</button>
         </form>
-        <button type="button" id="cheat-open-btn" class="cheat-open-btn" title="Cheats [G]" style="margin-top: auto">
-          ⚡ CHEATS
+        <button type="button" id="cheat-open-btn" class="cheat-open-btn" title="Open / Close Cheat Menu (Hotkey: G)">
+          ⚡ CHEATS [G]
         </button>
+
+        <div class="side-controls-hint">
+          <code>1-4</code> Weapons • <code>V</code> Alt Variant<br />
+          <code>T</code> Terminal Shop • <code>F</code> Parry<br />
+          <code>R</code> Whip • <code>Shift</code> Dash • <code>S/C</code> Slide/Slam
+        </div>
       </aside>
 
       <!-- Giant Game Stage (Maximizes Screen Like Poki) -->
@@ -1575,16 +1674,16 @@
           <button type="button" id="mini-full-btn" class="poki-mini-btn" title="Fullscreen">⛶</button>
         </div>
 
-        <canvas id="gameCanvas" width="1020" height="600"></canvas>
+        <canvas id="gameCanvas" width="1020" height="580"></canvas>
 
       <!-- HELL TERMINAL WEAPON SHOP MODAL -->
       <div id="terminal-overlay" class="terminal-overlay" aria-label="Hell Terminal Shop">
         <div class="terminal-card">
           <div class="terminal-header">
             <div>
-              <h2 class="terminal-title">🖥️ TERMINAL SHOP</h2>
+              <h2 class="terminal-title">🖥️ HELL TERMINAL // WEAPON SHOP</h2>
               <div style="font-size: 0.72rem; color: #94a3b8">
-                <strong>V</strong> swaps Standard / Alt
+                Spend Style Points (P) to unlock new weapons &amp; Alternate Variants. Press <strong>V</strong> (or tap the slot key again) to switch Standard ↔ Alternate!
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px">
@@ -1606,19 +1705,18 @@
         <div>
           <div class="cheat-section-lbl">Campaign Level Jumper</div>
           <div class="cheat-chips">
-            <button type="button" class="cheat-chip" data-jump-level="0">0-0 TRAIN</button>
-            <button type="button" class="cheat-chip" data-jump-level="1">0-1</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="2">0-2 SWORD</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="3">0-3 MAURICE</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="4">0-5 2x CERB</button>
-            <button type="button" class="cheat-chip" data-jump-level="5">1-1</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="6">1-4 V2</button>
-            <button type="button" class="cheat-chip" data-jump-level="7">2-1</button>
-            <button type="button" class="cheat-chip" data-jump-level="8">2-4</button>
-            <button type="button" class="cheat-chip" data-jump-level="9">4-1</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="10">4-4 GABRIEL</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="11">7-4 EARTHMOVER</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="12">FINAL VICTIM</button>
+            <button type="button" class="cheat-chip" data-jump-level="0">0-1</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="1">0-2 SWORD</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="2">0-3 MAURICE</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="3">0-5 2x CERB</button>
+            <button type="button" class="cheat-chip" data-jump-level="4">1-1</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="5">1-4 V2</button>
+            <button type="button" class="cheat-chip" data-jump-level="6">2-1</button>
+            <button type="button" class="cheat-chip" data-jump-level="7">2-4</button>
+            <button type="button" class="cheat-chip" data-jump-level="8">4-1</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="9">4-4 GABRIEL</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="10">7-4 EARTHMOVER</button>
+            <button type="button" class="cheat-chip boss" data-jump-level="11">FINAL VICTIM</button>
           </div>
         </div>
 
@@ -1671,35 +1769,40 @@
       <div id="overlay" class="overlay">
         <div id="overlay-card" class="overlay-card">
           <h2 id="overlay-title" class="overlay-title" style="color: #ef4444">
-            MEGAKILL
+            MEGAKILL // CAMPAIGN
           </h2>
           <p id="overlay-sub" class="overlay-sub">
-            <strong>BLOOD IS FUEL.</strong>
+            <strong>BLOOD IS FUEL.</strong> Fight through <strong>12 handcrafted multi-room Campaign Levels</strong>
+            across Prelude, Limbo, Lust, Greed &amp; Violence. Earn <strong>Style Points (P)</strong> to buy
+            <strong>new weapons &amp; Alternate Variants</strong> at the Hell Terminal!
           </p>
 
           <div id="overlay-controls" class="controls-grid">
-            <div><code>WASD</code> Move • <code>Shift</code> Dash • <code>S/C</code> Slide/Slam</div>
-            <div><code>LMB</code> Fire • <code>RMB</code> Alt • <code>F</code> Parry</div>
-            <div><code>R</code> Whiplash • <code>1-4</code> Guns • <code>V</code> Alt Gun</div>
-            <div><code>T</code> Terminal Shop • <code>P</code> Pause</div>
+            <div><code>A</code> <code>D</code> Move • <code>W</code>/<code>Space</code> Jump &amp; Double Jump</div>
+            <div><code>Shift</code> Dash (i-frames) • <code>S</code>/<code>C</code> Slide &amp; Slam</div>
+            <div><code>F</code> / <code>E</code> <strong>Punch &amp; Parry</strong> (+Proj Boost)</div>
+            <div><code>R</code> <strong>Whiplash</strong> (Pull light foes • Zip to heavies)</div>
+            <div><code>1</code>–<code>4</code> Weapons • <code>V</code> Swap <strong>Alternate Weapon</strong></div>
+            <div><code>T</code> <strong>Hellevator Terminal Shop</strong> (At Opening/End Hellevator)</div>
+            <div><code>LMB</code> Fire • <code>RMB</code> Coin / Core / Magnet / Blast</div>
+            <div><code>Q</code> / Scroll Cycle Weapons • <code>P</code> / <code>Esc</code> Pause</div>
           </div>
 
           <div id="wave-select-row" class="wave-select-row">
-            <label for="start-wave-select"><strong>Level:</strong></label>
+            <label for="start-wave-select"><strong>Select Level:</strong></label>
             <select id="start-wave-select" class="wave-select-input">
-              <option value="0">0-0: TRAINING [Prelude]</option>
-              <option value="1">0-1: INTO THE FIRE [Prelude]</option>
-              <option value="2">0-2: THE MEATGRINDER [Swordsmachine]</option>
-              <option value="3">0-3: DOUBLE DOWN [Maurice]</option>
-              <option value="4">0-5: CERBERUS [2x Cerberus]</option>
-              <option value="5">1-1: HEART OF THE SUNRISE [Limbo]</option>
-              <option value="6">1-4: CLAIR DE LUNE [V2]</option>
-              <option value="7">2-1: BRIDGEBURNER [Lust]</option>
-              <option value="8">2-4: COURT OF THE CORPSE [Lust]</option>
-              <option value="9">4-1: SLAVES TO POWER [Greed]</option>
-              <option value="10">4-4: CLAIR DE SOLEIL [Gabriel]</option>
-              <option value="11">7-4: LIKE ANTENNAS TO HEAVEN [Earthmover]</option>
-              <option value="12">FINAL VICTIM: MINOS PRIME</option>
+              <option value="0">0-1: INTO THE FIRE [Prelude]</option>
+              <option value="1">0-2: THE MEATGRINDER [Prelude • Swordsmachine]</option>
+              <option value="2">0-3: DOUBLE DOWN [Prelude • Maurice Boss]</option>
+              <option value="3">0-5: CERBERUS [Prelude • 2x Cerberus Boss]</option>
+              <option value="4">1-1: HEART OF THE SUNRISE [Limbo]</option>
+              <option value="5">1-4: CLAIR DE LUNE [Limbo • V2 Boss]</option>
+              <option value="6">2-1: BRIDGEBURNER [Lust]</option>
+              <option value="7">2-4: COURT OF THE CORPSE [Lust]</option>
+              <option value="8">4-1: SLAVES TO POWER [Greed]</option>
+              <option value="9">4-4: CLAIR DE SOLEIL [Greed • Gabriel Boss]</option>
+              <option value="10">7-4: LIKE ANTENNAS TO HEAVEN [Outside • Earthmover]</option>
+              <option value="11">FINAL VICTIM: MINOS PRIME [Prime Sanctum]</option>
             </select>
           </div>
 
@@ -1726,7 +1829,7 @@
 
           <div id="overlay-btns" class="overlay-btn-row">
             <button type="button" id="start-btn" class="primary-action">
-              DROP INTO 0-0
+              DROP INTO 0-1
             </button>
           </div>
         </div>
@@ -1746,7 +1849,7 @@
           </div>
         </div>
 
-        
+        <div class="touch-hint-pill">Drag screen to aim &amp; shoot • Or use Fire button (Auto-Aim)</div>
 
         <!-- Right Hand: Parry, Whiplash, Swap, Alt, Jump, Fire -->
         <div class="touch-cluster" style="align-items: flex-end">
@@ -1950,74 +2053,6 @@
       // (Special Sans/Piano/V3 encounter intentionally omitted until user picks its spot)
       // =========================================================================
       const CAMPAIGN_LEVELS = [
-        {
-          code: "0-0",
-          name: "TRAINING",
-          mapIdx: 0,
-          isBossStage: true,
-          isTutorialStage: true,
-          parTime: 120,
-          parStyle: 1200,
-          clearBonus: 1000,
-          rooms: [
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_move",
-              title: "MOVE & FIRE",
-              tutorialHint: "WASD Move • Shift Dash • LMB Shoot tied-up foes",
-              tiedSpawns: [
-                { type: "husk", x: 510, y: FLOOR_Y - 22 },
-                { type: "husk", x: 745, y: 424 - 22 },
-                { type: "husk", x: 865, y: FLOOR_Y - 22 },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_coin",
-              title: "COIN RICOSHOT",
-              tutorialHint: "RMB Toss Coin • LMB Shoot Coin to ricochet",
-              fastCoins: true,
-              tiedSpawns: [
-                { type: "stray", x: 510, y: 245 - 23 },
-                { type: "stray", x: 790, y: 365 - 23 },
-                { type: "stray", x: 860, y: 215 - 23 },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_slam",
-              title: "SLIDE & SLAM",
-              tutorialHint: "S/C Ground = Slide • S/C Air = Ground Slam • Jump = Super Jump",
-              tiedSpawns: [
-                { type: "husk", x: 465, y: FLOOR_Y - 22 },
-                { type: "husk", x: 540, y: FLOOR_Y - 22 },
-                { type: "husk", x: 615, y: FLOOR_Y - 22 },
-                { type: "husk", x: 790, y: 365 - 22 },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_parry",
-              title: "PARRY [F]",
-              tutorialHint: "Press [F] when red orb approaches to PARRY (+30 HP)",
-              tiedSpawns: [
-                { type: "stray", x: 760, y: 385 - 23, tutorialFire: true },
-                { type: "stray", x: 875, y: FLOOR_Y - 23, tutorialFire: true },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_whiplash",
-              title: "WHIPLASH [R]",
-              tutorialHint: "[R] Pull light foes • Zip to heavy foes & green hooks",
-              tiedSpawns: [
-                { type: "husk", x: 540, y: 245 - 22 },
-                { type: "husk", x: 760, y: 390 - 22 },
-                { type: "brute", x: 855, y: FLOOR_Y - 32 },
-              ],
-            },
-          ],
-        },
         {
           code: "0-1",
           name: "INTO THE FIRE",
@@ -2258,50 +2293,6 @@
       // UNIQUE BATTLE LEVEL DESIGNS (Every Combat & Boss Room Has Its Own Layout!)
       // =========================================================================
       const ARENA_LAYOUTS = {
-        tutorial_move: {
-          arch: "twin_towers",
-          platforms: [
-            { x: 220, y: 424, w: 200, h: 14 },
-            { x: 650, y: 424, w: 200, h: 14 },
-          ],
-          hookpoints: [],
-        },
-        tutorial_coin: {
-          arch: "diagonal_gantry",
-          platforms: [
-            { x: 425, y: 245, w: 170, h: 14 },
-            { x: 705, y: 365, w: 175, h: 14 },
-            { x: 775, y: 215, w: 170, h: 14 },
-          ],
-          hookpoints: [],
-        },
-        tutorial_slam: {
-          arch: "crusher_lifts",
-          platforms: [
-            { x: 220, y: 365, w: 185, h: 14 },
-            { x: 695, y: 365, w: 185, h: 14 },
-            { x: 430, y: 255, w: 160, h: 14 },
-          ],
-          hookpoints: [],
-        },
-        tutorial_parry: {
-          arch: "monolith_ring",
-          platforms: [
-            { x: 675, y: 385, w: 175, h: 14 },
-          ],
-          hookpoints: [],
-        },
-        tutorial_whiplash: {
-          arch: "twin_statue_hall",
-          platforms: [
-            { x: 455, y: 245, w: 170, h: 14 },
-            { x: 675, y: 390, w: 170, h: 14 },
-          ],
-          hookpoints: [
-            { x: 320, y: 170, r: 14 },
-            { x: 670, y: 155, r: 14 },
-          ],
-        },
         incinerator_pit: {
           arch: "twin_towers",
           platforms: [
@@ -3050,17 +3041,17 @@
           std: {
             id: "marksman",
             name: "MARKSMAN",
-            fullName: "Marksman",
-            altLabel: "Coin",
-            desc: "Fast hitscan • RMB Coin",
+            fullName: "Marksman Revolver",
+            altLabel: "RMB: Coin Chain",
+            desc: "Fast hitscan revolver (36 dmg / 55 crit). RMB tosses chainable Coins.",
             cost: 0,
           },
           alt: {
             id: "slab",
-            name: "SLAB",
-            fullName: "Slab Revolver",
-            altLabel: "Pierce",
-            desc: "Piercing • 1.5x Coin",
+            name: "SLAB REVOLVER",
+            fullName: "Alt: Slab Revolver",
+            altLabel: "Pierce • 1.5x Coin",
+            desc: "Heavy handcannon (82 / 130 crit) that pierces all foes + 1.5x Slab Ricoshot!",
             cost: 1500,
           },
         },
@@ -3070,17 +3061,17 @@
           std: {
             id: "core_eject",
             name: "SHOTGUN",
-            fullName: "Core Eject",
-            altLabel: "Core",
-            desc: "8 pellets • RMB Core",
+            fullName: "Core Eject Shotgun",
+            altLabel: "RMB: Core Eject",
+            desc: "8 pellets (punchable for +PROJ BOOST). RMB launches shootable Core Grenade.",
             cost: 900,
           },
           alt: {
             id: "jackhammer",
-            name: "HAMMER",
-            fullName: "Impact Hammer",
-            altLabel: "Blast",
-            desc: "Speed melee • RMB Blast",
+            name: "JACKHAMMER",
+            fullName: "Alt: Impact Hammer",
+            altLabel: "Speed Slam • Blast",
+            desc: "Kinetic piston! Scales 110–265 dmg with movement speed! RMB: Overpump Blast.",
             cost: 2200,
           },
         },
@@ -3090,17 +3081,17 @@
           std: {
             id: "attractor",
             name: "NAILGUN",
-            fullName: "Attractor",
-            altLabel: "Magnet",
-            desc: "Rapid nails • RMB Magnet",
+            fullName: "Attractor Nailgun",
+            altLabel: "RMB: Magnet",
+            desc: "Rapid-fire steel nails (14/s) that curve into stuck Magnets for +CONDUCTOR.",
             cost: 1800,
           },
           alt: {
             id: "sawblade",
             name: "SAWBLADE",
-            fullName: "Sawblade",
-            altLabel: "Sawtrap",
-            desc: "Bouncing saws • Sawtrap",
+            fullName: "Alt: Sawblade Launcher",
+            altLabel: "RMB: Sawtrap Mag",
+            desc: "Fires bouncing piercing sawblades (42 dmg) that orbit Magnets in a Sawtrap!",
             cost: 2800,
           },
         },
@@ -3109,44 +3100,22 @@
           slotName: "RAILCANNON",
           std: {
             id: "electric",
-            name: "RAILGUN",
-            fullName: "Electric Rail",
-            altLabel: "Pierce",
-            desc: "Piercing beam • Chains coins",
+            name: "RAILCANNON",
+            fullName: "Electric Railcannon",
+            altLabel: "Piercing + Coin",
+            desc: "10s charge. Piercing 240 dmg lightning beam that chains Coins (+ULTRARICOSHOT)!",
             cost: 3500,
           },
           alt: {
             id: "malicious",
-            name: "MALICIOUS",
-            fullName: "Malicious Rail",
-            altLabel: "Nuke",
-            desc: "Explosive beam",
+            name: "MALICIOUS RAIL",
+            fullName: "Alt: Malicious Railcannon",
+            altLabel: "Explosive Nuke",
+            desc: "10s charge. Crimson beam triggers a colossal 260 dmg nuke blast on impact!",
             cost: 4200,
           },
         },
       };
-
-      // =========================================================================
-      // FIRST-TIME-ONLY HINT TRACKER (No repeated explanations!)
-      // =========================================================================
-      const SEEN_HINTS_KEY = "megakill_seen_hints_v1";
-      const seenHints = (() => {
-        try {
-          const raw = localStorage.getItem(SEEN_HINTS_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch {
-          return {};
-        }
-      })();
-
-      function consumeFirstHint(key) {
-        if (seenHints[key]) return false;
-        seenHints[key] = true;
-        try {
-          localStorage.setItem(SEEN_HINTS_KEY, JSON.stringify(seenHints));
-        } catch {}
-        return true;
-      }
 
       const SAVE_STORAGE_KEY = "megakill_campaign_save_v2";
 
@@ -4120,16 +4089,15 @@
           camera.x = W / 2;
           camera.y = isStart ? 260 : 352;
 
-          const hvHintKey = isStart ? "hellevator_start" : "hellevator_end";
-          const hvSub = consumeFirstHint(hvHintKey)
-            ? isStart
-              ? "[T] Shop • Drop right shaft ▼"
-              : "[T] Shop • Drop shaft to finish ▼"
-            : "";
+          const roomSummary = lvl.isBossStage
+            ? `${activeBattleRoomCount} SET BATTLE ROOMS (INCL. BOSS)`
+            : `${activeBattleRoomCount} RANDOM BATTLE ROOMS GENERATED`;
           showBanner(
-            isStart ? `${lvl.code} // ${lvl.name}` : `${lvl.code} // EXIT`,
-            hvSub,
-            2.1
+            isStart ? `${lvl.code} // ${lvl.name}` : `${lvl.code} // ENDING HELLEVATOR`,
+            isStart
+              ? `${roomSummary} • TERMINAL [T] SHOP • DROP RIGHT SHAFT ▼`
+              : "USE TERMINAL [T] BEFORE DESCENDING • DROP DOWN THE HELLEVATOR SHAFT TO FINISH ▼",
+            3.2
           );
           updateHUD();
           return;
@@ -4199,8 +4167,12 @@
             camera.y = H / 2;
           }
 
-          const walkSub = consumeFirstHint("walk_area") ? "Move right →" : "";
-          showBanner(`${lvl.code} // ${rm.title}`, walkSub, 1.5);
+          const nextInfo = getUpcomingRoomInfo(roomIdx + 1);
+          showBanner(
+            `${lvl.code} // ${rm.title}`,
+            `MOVE RIGHT → ${nextInfo.label}`,
+            2.3
+          );
           updateHUD();
           return;
         }
@@ -4268,17 +4240,6 @@
           startPuzzleRoundByVariant(rm.variant, `${lvl.code} // ${rm.title}`);
         } else if (rm.kind === "boss") {
           startCampaignBoss(rm.bossKey, rm.hpOverride || null, rm.title, rm.bossCount || 1);
-        } else if (Array.isArray(rm.tiedSpawns) && rm.tiedSpawns.length > 0) {
-          // Dedicated Training Room: spawn tied-up enemies directly in place!
-          spawners = [];
-          rm.tiedSpawns.forEach((ts) => {
-            materializeEnemy(ts.type, ts.x, ts.y, {
-              tiedUp: true,
-              tutorialFire: Boolean(ts.tutorialFire),
-            });
-          });
-          SFX.wave();
-          showBanner(`${lvl.code} // ${rm.title}`, rm.tutorialHint || "", 2.4);
         } else {
           const pool = rm.enemies || ["husk", "stray"];
           spawners = [];
@@ -4293,8 +4254,11 @@
             });
           });
           SFX.wave();
-          const combatSub = consumeFirstHint("first_combat") ? "Clear all foes to unlock exit" : "";
-          showBanner(`${lvl.code} // ${rm.title}`, combatSub, 1.8);
+          showBanner(
+            `${lvl.code} // ${rm.title}`,
+            `ELIMINATE ALL ${pool.length} HOSTILES TO UNLOCK THE EXIT`,
+            2.2
+          );
         }
         updateHUD();
       }
@@ -4308,11 +4272,10 @@
         const isEnd = isFinalRoomOfLevel();
         spawnShockwave(W - 22, FLOOR_Y - 54, 150, isEnd ? "#fde047" : "#4ade80", 5);
         spawnParticles(W - 22, FLOOR_Y - 54, isEnd ? "#fde047" : "#86efac", 18, 220, 180, 3.5);
-        const exitSub = customSub || (consumeFirstHint("first_exit") ? "Walk right →" : "");
         showBanner(
-          isEnd ? "HELLEVATOR OPEN" : "EXIT OPEN",
-          exitSub,
-          1.7
+          isEnd ? "HELLEVATOR UNLOCKED!" : "ROOM CLEARED!",
+          customSub || (isEnd ? "STEP INTO THE RIGHT HELLEVATOR SHAFT TO FINISH LEVEL →" : "+20 BLOOD RESTORED • WALK THROUGH THE RIGHT EXIT GATE →"),
+          2.6
         );
         updateHUD();
       }
@@ -4518,7 +4481,7 @@
         if (!isPlayerAtHellevatorTerminal()) {
           SFX.buzz();
           if (player && state === "playing") {
-            spawnFloatingText(player.x, player.y - 38, "HELLEVATOR ONLY", "#facc15", 14);
+            spawnFloatingText(player.x, player.y - 38, "SHOP ONLY AT HELLEVATOR TERMINAL!", "#facc15", 14);
           }
           return;
         }
@@ -5827,15 +5790,11 @@
         updateHUD();
       }
 
-      function materializeEnemy(type, x, y, opts = null) {
+      function materializeEnemy(type, x, y) {
         const def = ENEMY_DEFS[type];
-        const isTied = Boolean(opts && opts.tiedUp);
-        const hpScale = isTied ? 1.0 : 1 + (wave - 1) * 0.032;
-        const hpVal = isTied ? Math.round(def.hp * 0.85) : Math.round(def.hp * hpScale);
+        const hpScale = 1 + (wave - 1) * 0.032;
         enemies.push({
           isBoss: false,
-          tiedUp: isTied,
-          tutorialFire: Boolean(opts && opts.tutorialFire),
           type,
           x,
           y,
@@ -5845,15 +5804,15 @@
           vy: 0,
           w: def.w,
           h: def.h,
-          hp: hpVal,
-          maxHp: hpVal,
+          hp: Math.round(def.hp * hpScale),
+          maxHp: Math.round(def.hp * hpScale),
           speed: def.speed,
           color: def.color,
           accent: def.accent,
           flying: def.flying,
           score: def.score,
           onGround: !def.flying,
-          attackCd: isTied ? 1.15 : 0.9 + Math.random() * 1.0,
+          attackCd: 0.9 + Math.random() * 1.0,
           windupTimer: 0,
           lungeTimer: 0,
           lungeParriable: false,
@@ -5861,7 +5820,7 @@
           airTime: 0,
           dead: false,
         });
-        spawnShockwave(x, y, 42, isTied ? "#facc15" : "#ef4444", 3);
+        spawnShockwave(x, y, 42, "#ef4444", 3);
       }
 
       // =========================================================================
@@ -5882,7 +5841,7 @@
         const finalDmg = cheats.oneHitKill ? 99999 : dmg;
         e.hp -= finalDmg;
         e.hitFlash = 0.1;
-        const kbMult = (e.tiedUp || e.bossId === "maurice" || e.bossId === "earthmover" || e.type === "mini_maurice") ? 0 : (e.isBoss || e.type === "mini_cerberus") ? 0.22 : 1;
+        const kbMult = (e.bossId === "maurice" || e.bossId === "earthmover" || e.type === "mini_maurice") ? 0 : (e.isBoss || e.type === "mini_cerberus") ? 0.22 : 1;
         e.vx += knockX * kbMult;
         e.vy += knockY * kbMult;
         if (knockY * kbMult < -50 && !e.flying) e.onGround = false;
@@ -6957,11 +6916,7 @@
                 p.onGround = false;
                 addStyle("+WHIPLASH", 55, "#4ade80");
               } else {
-                // Light enemy: YOINK enemy straight toward PLAYER! (Snaps training chains!)
-                if (e.tiedUp) {
-                  e.tiedUp = false;
-                  spawnParticles(e.x, e.y, "#94a3b8", 12, 220, 420, 3.2);
-                }
+                // Light enemy: YOINK enemy straight toward PLAYER!
                 e.windupTimer = 0;
                 e.lungeTimer = 0;
                 e.lungeParriable = false;
@@ -7241,10 +7196,6 @@
           if (d < 190) {
             slammedCount++;
             const push = Math.sign(e.x - impactX || 1) * 190;
-            if (e.tiedUp) {
-              e.tiedUp = false;
-              spawnParticles(e.x, e.y, "#94a3b8", 10, 220, 420, 3);
-            }
             damageEnemy(e, 65, push, -470, "+SLAMMED");
           }
         });
@@ -8001,8 +7952,7 @@
           }
 
           // Fast coin recharge during Ricoshot Relay puzzle so player never waits long
-          const curRmCoin = getCurrentRoom();
-          const coinInterval = (puzzle && puzzle.kind === "ricoshot_relay") || (curRmCoin && curRmCoin.fastCoins) ? 0.45 : 2.5;
+          const coinInterval = puzzle && puzzle.kind === "ricoshot_relay" ? 0.55 : 2.5;
           if (p.coins < p.maxCoins) {
             p.coinRegen += dt;
             if (p.coinRegen >= coinInterval) {
@@ -8344,34 +8294,6 @@
           if (e.whiplashHooked) return;
 
           if (e.isBoxBoss) {
-            return;
-          } else if (e.tiedUp) {
-            // Tied-up Training Dummy: stays chained to its post!
-            e.vx = 0;
-            e.vy = 0;
-            if (e.baseX !== undefined) e.x = e.baseX;
-            if (e.baseY !== undefined) e.y = e.baseY;
-            e.onGround = true;
-            if (e.tutorialFire) {
-              e.attackCd -= dt;
-              if (e.attackCd <= 0) {
-                e.attackCd = 2.05;
-                const ang = Math.atan2(p.y - (e.y - 6), p.x - e.x);
-                projectiles.push({
-                  kind: "orb",
-                  fromPlayer: false,
-                  x: e.x,
-                  y: e.y - 6,
-                  vx: Math.cos(ang) * 245,
-                  vy: Math.sin(ang) * 245,
-                  r: 10.5,
-                  damage: 10,
-                  color: "#ef4444",
-                  life: 5.5,
-                  dead: false,
-                });
-              }
-            }
             return;
           } else if (e.isBoss) {
             updateBossAI(e, p, dt);
@@ -9120,13 +9042,13 @@
       // =========================================================================
       function updateHUD() {
         if (!player) return;
-        if (hpText) hpText.textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
-        if (hpBarFill) hpBarFill.style.width = `${Math.max(0, (player.hp / player.maxHp) * 100)}%`;
-        if (coinText) coinText.textContent = `COINS: ${player.coins}`;
+        hpText.textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
+        hpBarFill.style.width = `${Math.max(0, (player.hp / player.maxHp) * 100)}%`;
+        coinText.textContent = `COINS: ${player.coins}`;
 
         for (let i = 0; i < 3; i++) {
           const fill = Math.max(0, Math.min(1, player.stamina - i));
-          if (stamEls[i]) stamEls[i].style.width = `${fill * 100}%`;
+          stamEls[i].style.width = `${fill * 100}%`;
         }
 
         const lvl = getCurrentLevel();
@@ -9139,7 +9061,7 @@
         const totalRooms = getLevelRooms(lvl).length;
         if (mapPill && currentMap) {
           const layerShort = currentMap.shortName.replace(/^MAP \d+:\s*/i, "");
-          mapPill.textContent = `${layerShort} • ${currentRoomIndex + 1}/${totalRooms}`;
+          mapPill.textContent = `${layerShort} • RM ${currentRoomIndex + 1}/${totalRooms}`;
           mapPill.style.borderColor = currentMap.accent;
           mapPill.style.color = currentMap.badgeText;
         }
@@ -9161,18 +9083,18 @@
 
         wavePill.classList.toggle("wave-badge-boss", kind === "boss");
         wavePill.classList.toggle("wave-badge-puzzle", kind === "puzzle");
-        wavePill.textContent = `${lvl.code}`;
+        wavePill.textContent = `${lvl.code}: ${lvl.name}`;
 
         if (hellevator) {
-          enemiesPill.textContent = "DROP ▼";
+          enemiesPill.textContent = hellevator.phase === "start" ? "HELLEVATOR: DROP ▼" : "EXIT HELLEVATOR ▼";
           enemiesPill.style.borderColor = "#fde047";
           enemiesPill.style.color = "#fef08a";
         } else if (walkArea) {
-          enemiesPill.textContent = "HALL →";
+          enemiesPill.textContent = "WALKING AREA →";
           enemiesPill.style.borderColor = "#4ade80";
           enemiesPill.style.color = "#86efac";
         } else if (arenaExitOpen) {
-          enemiesPill.textContent = "EXIT →";
+          enemiesPill.textContent = isFinalRoomOfLevel() ? "HELLEVATOR →" : "EXIT OPEN →";
           enemiesPill.style.borderColor = isFinalRoomOfLevel() ? "#fde047" : "#4ade80";
           enemiesPill.style.color = isFinalRoomOfLevel() ? "#fef08a" : "#86efac";
         } else if (puzzle) {
@@ -9180,7 +9102,7 @@
           enemiesPill.style.borderColor = "#38bdf8";
           enemiesPill.style.color = "#bae6fd";
         } else {
-          enemiesPill.textContent = `FOES: ${enemies.length + spawners.length}`;
+          enemiesPill.textContent = `HOSTILES: ${enemies.length + spawners.length}`;
           enemiesPill.style.borderColor = "#3f3f46";
           enemiesPill.style.color = "#f4f4f5";
         }
@@ -9214,11 +9136,9 @@
         if (miniWaveEl) miniWaveEl.textContent = getCurrentLevel().code;
 
         const rank = getCurrentRank();
-        if (styleRankEl) {
-          styleRankEl.textContent = rank.label;
-          styleRankEl.style.color = rank.color;
-        }
-        if (styleScoreEl) styleScoreEl.textContent = `${Math.floor(stylePoints)} PTS`;
+        styleRankEl.textContent = rank.label;
+        styleRankEl.style.color = rank.color;
+        styleScoreEl.textContent = `${Math.floor(stylePoints)} PTS`;
       }
 
       // =========================================================================
@@ -9514,13 +9434,11 @@
         // Restore Camera Transform before drawing Screen-Space HUD Bars & Banners
         ctx.restore();
 
-        // Screen-space HUD: Boss Bar, Tutorial Bar, Bottom Ground HUD (HP/Stamina/Guns/Style), Style Feed
+        // Boss HP Bar, Puzzle Objective Strip, Hellevator HUD, OR Walking Area Prompt at top-center
         drawBossBar();
         drawPuzzleObjectiveBar();
-        drawTutorialBar();
         drawHellevatorHUD();
         drawWalkingAreaHUD();
-        drawGroundHUD();
         drawStyleFeed();
         drawCheatWatermark();
 
@@ -10040,7 +9958,7 @@
         ctx.fillStyle = info.kind === "boss" ? "#fca5a5" : "#e2e8f0";
         ctx.font = '800 11px "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText(info.kind === "boss" ? "BOSS →" : "NEXT →", gx - 19, FLOOR_Y - gateH - 28);
+        ctx.fillText(info.kind === "boss" ? "⚠ BOSS CHAMBER →" : "ENTER CHAMBER →", gx - 19, FLOOR_Y - gateH - 28);
 
         ctx.restore();
       }
@@ -10313,7 +10231,7 @@
         ctx.stroke();
         ctx.fillStyle = nearTerm ? "#fef08a" : "#bae6fd";
         ctx.font = '900 11px "Courier New", monospace';
-        ctx.fillText(nearTerm ? "SHOP [T]" : "SHOP", tx, FLOOR_Y - 136 + promptBob);
+        ctx.fillText(nearTerm ? "PRESS [T] OPEN SHOP" : "WALK HERE FOR SHOP", tx, FLOOR_Y - 136 + promptBob);
 
         // RIGHT: DEEP OPEN HELLEVATOR FLOOR DROP SHAFT!
         const shaftCol = isEnd ? "#facc15" : "#ef4444";
@@ -10374,7 +10292,7 @@
         ctx.fillStyle = isEnd ? "#fef08a" : "#fca5a5";
         ctx.font = '900 10.5px "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText(isEnd ? "▼ FINISH ▼" : "▼ DROP ▼", shaftMid, FLOOR_Y - 138);
+        ctx.fillText(isEnd ? "▼ FINISH LEVEL ▼" : "▼ DROP INTO LEVEL ▼", shaftMid, FLOOR_Y - 138);
 
         // SOLID FLOOR LEFT & RIGHT OF THE OPEN SHAFT (real physical hole in floor!)
         ctx.fillStyle = "#181a20";
@@ -10416,316 +10334,40 @@
         ctx.restore();
       }
 
-      // Ground HUD Click Regions (populated every frame for mouse click targeting)
-      let groundHudHits = [];
-
-      function drawGroundHUD() {
-        if (!player) return;
-        const p = player;
-        const hudTop = FLOOR_Y + 4;
-        const hudH = H - hudTop - 4; // ~60px inside the bottom ground band!
-        groundHudHits = [];
-
-        ctx.save();
-
-        // Dark recessed metallic ground HUD tray
-        ctx.fillStyle = "rgba(10, 11, 16, 0.92)";
-        ctx.fillRect(0, FLOOR_Y + 3, W, H - FLOOR_Y - 3);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-        ctx.fillRect(0, FLOOR_Y + 3, W, 1.5);
-
-        // ===================================================================
-        // LEFT: HEALTH BAR + 3 STAMINA PIPS + 4 COINS
-        // ===================================================================
-        const vx = 14;
-        const vw = 256;
-        const hpY = hudTop + 4;
-        const hpH = 22;
-
-        // HP Bar Track
-        ctx.fillStyle = "#1c1917";
-        ctx.beginPath();
-        ctx.roundRect(vx, hpY, vw, hpH, 5);
-        ctx.fill();
-        ctx.strokeStyle = "#52525b";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // HP Fill
-        const hpPct = Math.max(0, Math.min(1, p.hp / p.maxHp));
-        if (hpPct > 0) {
-          const hpGrad = ctx.createLinearGradient(vx, 0, vx + vw, 0);
-          hpGrad.addColorStop(0, "#b91c1c");
-          hpGrad.addColorStop(0.6, "#ef4444");
-          hpGrad.addColorStop(1, "#fb7185");
-          ctx.fillStyle = hpGrad;
-          ctx.beginPath();
-          ctx.roundRect(vx + 1.5, hpY + 1.5, Math.max(0, (vw - 3) * hpPct), hpH - 3, 4);
-          ctx.fill();
-        }
-
-        // HP Value inside bar
-        ctx.fillStyle = "#ffffff";
-        ctx.font = '900 12.5px "Segoe UI", sans-serif';
-        ctx.textAlign = "left";
-        ctx.fillText("HP", vx + 8, hpY + 15.5);
-        ctx.textAlign = "right";
-        ctx.fillText(`${Math.ceil(p.hp)}`, vx + vw - 8, hpY + 15.5);
-
-        // 3 Stamina (Dash) Pips + 4 Gold Coin Indicators below HP
-        const stamY = hpY + hpH + 7;
-        const stamH = 14;
-        const pipGap = 5;
-        const stamTotalW = 166;
-        const pipW = (stamTotalW - pipGap * 2) / 3;
-        for (let i = 0; i < 3; i++) {
-          const px = vx + i * (pipW + pipGap);
-          const fill = Math.max(0, Math.min(1, p.stamina - i));
-          ctx.fillStyle = "#18181b";
-          ctx.beginPath();
-          ctx.roundRect(px, stamY, pipW, stamH, 3);
-          ctx.fill();
-          ctx.strokeStyle = "#3f3f46";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-          if (fill > 0) {
-            ctx.fillStyle = fill >= 1 ? "#38bdf8" : "#0284c7";
-            ctx.beginPath();
-            ctx.roundRect(px + 1, stamY + 1, (pipW - 2) * fill, stamH - 2, 2);
-            ctx.fill();
-          }
-        }
-
-        // 4 Gold Coin Pips right next to Stamina
-        const coinStartX = vx + stamTotalW + 14;
-        for (let c = 0; c < p.maxCoins; c++) {
-          const cx = coinStartX + c * 18;
-          const cy = stamY + stamH / 2;
-          const ready = c < p.coins;
-          ctx.fillStyle = ready ? "#facc15" : "#27272a";
-          ctx.beginPath();
-          ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = ready ? "#fef08a" : "#52525b";
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-        }
-
-        // ===================================================================
-        // CENTER: 4 GUN SLOTS [1-4] + WHIPLASH [R]
-        // ===================================================================
-        const slots = [
-          { id: "pistol", key: "1", accent: "#38bdf8" },
-          { id: "shotgun", key: "2", accent: "#f97316" },
-          { id: "nailgun", key: "3", accent: "#a855f7" },
-          { id: "railcannon", key: "4", accent: "#facc15" },
-        ];
-        const gunStartX = 288;
-        const gunW = 112;
-        const gunH = 48;
-        const gunY = hudTop + 4;
-        const gunGap = 7;
-
-        slots.forEach((s, idx) => {
-          const gx = gunStartX + idx * (gunW + gunGap);
-          const unlocked = isSlotUnlocked(s.id);
-          const active = unlocked && p.weapon === s.id;
-          const variant = getEquippedVariant(s.id);
-          const hasBoth = Boolean(progression.owned[`${s.id}_std`] && progression.owned[`${s.id}_alt`]);
-          const def = WEAPON_CATALOG[s.id][variant];
-
-          groundHudHits.push({ x: gx, y: gunY, w: gunW, h: gunH, action: "weapon", slot: s.id });
-
-          ctx.fillStyle = active ? "rgba(30, 41, 59, 0.96)" : unlocked ? "#16171f" : "#111217";
-          ctx.beginPath();
-          ctx.roundRect(gx, gunY, gunW, gunH, 7);
-          ctx.fill();
-
-          ctx.strokeStyle = active ? s.accent : unlocked ? "#3f3f46" : "#27272a";
-          ctx.lineWidth = active ? 2.4 : 1.4;
-          ctx.stroke();
-
-          // Key pill
-          ctx.fillStyle = active ? s.accent : "rgba(255,255,255,0.1)";
-          ctx.beginPath();
-          ctx.roundRect(gx + 5, gunY + 5, 18, 17, 4);
-          ctx.fill();
-          ctx.fillStyle = active ? "#09090d" : "#a1a1aa";
-          ctx.font = '900 11px "Segoe UI", sans-serif';
-          ctx.textAlign = "center";
-          ctx.fillText(s.key, gx + 14, gunY + 17.5);
-
-          // ALT / STD mini badge if both variants owned
-          if (hasBoth) {
-            ctx.fillStyle = variant === "alt" ? "#facc15" : "rgba(250, 204, 21, 0.2)";
-            ctx.beginPath();
-            ctx.roundRect(gx + gunW - 31, gunY + 5, 26, 15, 3);
-            ctx.fill();
-            ctx.fillStyle = variant === "alt" ? "#09090d" : "#fde047";
-            ctx.font = '900 8.5px "Segoe UI", sans-serif';
-            ctx.fillText(variant === "alt" ? "ALT" : "STD", gx + gunW - 18, gunY + 15.5);
-          }
-
-          // Weapon Name
-          ctx.textAlign = "left";
-          ctx.fillStyle = unlocked ? (active ? "#ffffff" : "#cbd5e1") : "#52525b";
-          ctx.font = '900 11px "Segoe UI", sans-serif';
-          ctx.fillText(unlocked ? def.name : WEAPON_CATALOG[s.id].std.name, gx + 7, gunY + 36);
-
-          // Locked Price OR Rail Charge Bar
-          if (!unlocked) {
-            ctx.fillStyle = "#71717a";
-            ctx.font = '800 9.5px "Segoe UI", sans-serif';
-            ctx.fillText(`🔒 ${WEAPON_CATALOG[s.id].std.cost} P`, gx + 28, gunY + 17);
-          } else if (s.id === "railcannon") {
-            const barX = gx + 6;
-            const barY = gunY + gunH - 6;
-            const barW = gunW - 12;
-            ctx.fillStyle = "#27272a";
-            ctx.fillRect(barX, barY, barW, 3);
-            ctx.fillStyle = p.railCharge >= 1 ? "#fde047" : "#38bdf8";
-            ctx.fillRect(barX, barY, barW * Math.max(0, Math.min(1, p.railCharge)), 3);
-          }
-        });
-
-        // Whiplash [R] Slot right after the 4 guns
-        const wx = gunStartX + 4 * (gunW + gunGap);
-        const ww = 66;
-        const whipActive = whiplash && whiplash.mode !== "idle";
-        const whipCd = whiplash && !whipActive && whiplash.cd > 0;
-        groundHudHits.push({ x: wx, y: gunY, w: ww, h: gunH, action: "whiplash" });
-
-        ctx.fillStyle = whipActive ? "rgba(22, 163, 74, 0.35)" : "#131c17";
-        ctx.beginPath();
-        ctx.roundRect(wx, gunY, ww, gunH, 7);
-        ctx.fill();
-        ctx.strokeStyle = whipActive ? "#4ade80" : whipCd ? "#3f3f46" : "rgba(74, 222, 128, 0.55)";
-        ctx.lineWidth = whipActive ? 2.2 : 1.4;
-        ctx.stroke();
-
-        ctx.fillStyle = whipActive ? "#4ade80" : "rgba(74, 222, 128, 0.2)";
-        ctx.beginPath();
-        ctx.roundRect(wx + 5, gunY + 5, 18, 17, 4);
-        ctx.fill();
-        ctx.fillStyle = whipActive ? "#052e16" : "#86efac";
-        ctx.font = '900 11px "Segoe UI", sans-serif';
-        ctx.textAlign = "center";
-        ctx.fillText("R", wx + 14, gunY + 17.5);
-        ctx.fillStyle = whipCd ? "#71717a" : "#86efac";
-        ctx.font = '900 10.5px "Segoe UI", sans-serif';
-        ctx.textAlign = "left";
-        ctx.fillText("WHIP", wx + 7, gunY + 37);
-
-        // ===================================================================
-        // RIGHT: STYLE RANK + P BANK + TERMINAL SHOP [T]
-        // ===================================================================
-        const rx = wx + ww + 12;
-        const rw = W - rx - 14;
-        const rank = getCurrentRank();
-        const atTerm = isPlayerAtHellevatorTerminal();
-
-        // Style Rank Badge
-        ctx.fillStyle = "#16171f";
-        ctx.beginPath();
-        ctx.roundRect(rx, gunY, 44, gunH, 7);
-        ctx.fill();
-        ctx.strokeStyle = rank.color;
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-        ctx.fillStyle = rank.color;
-        ctx.font = 'italic 900 22px "Segoe UI", sans-serif';
-        ctx.textAlign = "center";
-        ctx.fillText(rank.label, rx + 22, gunY + 32);
-
-        // Bank P + Shop Button stacked cleanly
-        const bx = rx + 50;
-        const bw = rw - 50;
-        ctx.fillStyle = "#1b1812";
-        ctx.beginPath();
-        ctx.roundRect(bx, gunY, bw, 22, 5);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        ctx.fillStyle = "#fde047";
-        ctx.font = '900 11.5px "Segoe UI", sans-serif';
-        ctx.textAlign = "center";
-        ctx.fillText(`${progression.bankP.toLocaleString()} P`, bx + bw / 2, gunY + 15);
-
-        const shopY = gunY + 26;
-        const shopH = 22;
-        groundHudHits.push({ x: bx, y: shopY, w: bw, h: shopH, action: "shop" });
-        ctx.fillStyle = atTerm ? "#0284c7" : "#1f1f26";
-        ctx.beginPath();
-        ctx.roundRect(bx, shopY, bw, shopH, 5);
-        ctx.fill();
-        ctx.strokeStyle = atTerm ? "#fde047" : "#3f3f46";
-        ctx.lineWidth = atTerm ? 2 : 1.2;
-        ctx.stroke();
-        ctx.fillStyle = atTerm ? "#ffffff" : "#71717a";
-        ctx.font = '900 10.5px "Segoe UI", sans-serif';
-        ctx.fillText(atTerm ? "SHOP [T]" : "🔒 SHOP", bx + bw / 2, shopY + 14.5);
-
-        ctx.restore();
-      }
-
-      function drawTutorialBar() {
-        const rm = getCurrentRoom();
-        if (!rm || !rm.tutorialHint || hellevator || walkArea) return;
-        const barW = 540;
-        const bx = (W - barW) / 2;
-        const by = 14;
-        ctx.save();
-        ctx.fillStyle = "rgba(9, 11, 16, 0.84)";
-        ctx.beginPath();
-        ctx.roundRect(bx, by, barW, 42, 10);
-        ctx.fill();
-        ctx.strokeStyle = "#facc15";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.font = '900 12px "Segoe UI", sans-serif';
-        ctx.fillStyle = "#fde047";
-        ctx.fillText(`0-0 // ${rm.title}`, W / 2, by + 16);
-        ctx.font = '700 11.5px "Segoe UI", sans-serif';
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillText(rm.tutorialHint, W / 2, by + 34);
-        ctx.restore();
-      }
-
       function drawHellevatorHUD() {
         if (!hellevator) return;
         const lvl = getCurrentLevel();
         const isEnd = hellevator.phase === "end";
         const nearTerm = isPlayerAtHellevatorTerminal();
-        const showTip = !seenHints["hellevator_hud_done"];
-        if (nearTerm) {
-          seenHints["hellevator_hud_done"] = true;
-          try { localStorage.setItem(SEEN_HINTS_KEY, JSON.stringify(seenHints)); } catch {}
-        }
-        const barW = showTip ? 380 : 260;
-        const barH = showTip ? 38 : 26;
+        const barW = 540;
         const bx = (W - barW) / 2;
-        const by = 12;
+        const by = 14;
         ctx.save();
-        ctx.fillStyle = "rgba(9, 11, 16, 0.8)";
+        ctx.fillStyle = "rgba(9, 11, 16, 0.86)";
         ctx.beginPath();
-        ctx.roundRect(bx, by, barW, barH, 8);
+        ctx.roundRect(bx, by, barW, 44, 10);
         ctx.fill();
         ctx.strokeStyle = nearTerm ? "#fde047" : isEnd ? "#4ade80" : "#ef4444";
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 2;
         ctx.stroke();
 
         ctx.textAlign = "center";
-        ctx.font = '900 12px "Segoe UI", sans-serif';
+        ctx.font = '900 12.5px "Segoe UI", sans-serif';
         ctx.fillStyle = isEnd ? "#fde047" : "#fca5a5";
-        ctx.fillText(isEnd ? `${lvl.code} // EXIT` : `${lvl.code} // ${lvl.name}`, W / 2, by + 17);
-        if (showTip) {
-          ctx.font = '700 10.5px "Segoe UI", sans-serif';
-          ctx.fillStyle = "#e2e8f0";
-          ctx.fillText("[T] Shop at Terminal • Drop right shaft ▼", W / 2, by + 31);
-        }
+        ctx.fillText(
+          isEnd ? `${lvl.code} // ENDING HELLEVATOR` : `${lvl.code}: ${lvl.name} // OPENING HELLEVATOR`,
+          W / 2,
+          by + 17
+        );
+        ctx.font = '700 11.5px "Segoe UI", sans-serif';
+        ctx.fillStyle = nearTerm ? "#fef08a" : "#e2e8f0";
+        ctx.fillText(
+          nearTerm
+            ? "AT TERMINAL: Press [T] to open Weapon Shop • Or drop down the right shaft ▼"
+            : "Stand at the Terminal to open Shop [T] • Step into the right floor shaft to drop ▼",
+          W / 2,
+          by + 35
+        );
         ctx.restore();
       }
 
@@ -10802,22 +10444,25 @@
       function drawWalkingAreaHUD() {
         if (!walkArea) return;
         const info = getUpcomingRoomInfo(walkArea.nextRoomIdx);
-        const barW = 280;
+        const barW = 470;
         const bx = (W - barW) / 2;
-        const by = 12;
+        const by = 14;
         ctx.save();
-        ctx.fillStyle = "rgba(9, 11, 16, 0.78)";
+        ctx.fillStyle = "rgba(9, 11, 16, 0.8)";
         ctx.beginPath();
-        ctx.roundRect(bx, by, barW, 26, 8);
+        ctx.roundRect(bx, by, barW, 42, 10);
         ctx.fill();
         ctx.strokeStyle = info.color;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2;
         ctx.stroke();
 
         ctx.textAlign = "center";
-        ctx.font = '900 11.5px "Segoe UI", sans-serif';
+        ctx.font = '900 12.5px "Segoe UI", sans-serif';
         ctx.fillStyle = info.color;
-        ctx.fillText(`NEXT: ${info.label} →`, W / 2, by + 17);
+        ctx.fillText(`WALKING AREA // NEXT: ${info.label}`, W / 2, by + 17);
+        ctx.font = '700 11.5px "Segoe UI", sans-serif';
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText("Move right → through the blast gate to enter the combat chamber", W / 2, by + 34);
         ctx.restore();
       }
 
@@ -10872,7 +10517,7 @@
           ctx.fillStyle = "rgba(254, 240, 138, 0.72)";
           ctx.font = '900 10.5px "Courier New", monospace';
           ctx.textAlign = "center";
-          // Ground HUD occupies FLOOR_Y+4..H; crackling arcs indicate hazard
+          ctx.fillText("⚠ HIGH-VOLTAGE SCORCHED FLOOR — STAY ON PLATFORMS ⚠", z.x1 + zw / 2, FLOOR_Y + 24);
         });
         ctx.restore();
       }
@@ -11789,8 +11434,7 @@
 
       function drawEnemy(e) {
         ctx.save();
-        const tiedWiggle = e.tiedUp ? Math.sin(globalClock * 8 + (e.baseX || 0)) * 1.4 : 0;
-        ctx.translate(e.x + tiedWiggle, e.y);
+        ctx.translate(e.x, e.y);
 
         if (e.hitFlash > 0) {
           ctx.filter = "brightness(2.2)";
@@ -13105,47 +12749,6 @@
 
         ctx.filter = "none";
 
-        // Tied-Up Enemy Chains & Anchor Stake (for 0-0 Training!)
-        if (e.tiedUp) {
-          ctx.save();
-          const halfH = e.h / 2;
-          const halfW = e.w / 2;
-          // Heavy steel anchor post behind/below enemy
-          ctx.fillStyle = "#3f3f46";
-          ctx.strokeStyle = "#18181b";
-          ctx.lineWidth = 2;
-          ctx.fillRect(-halfW - 10, halfH - 8, e.w + 20, 8);
-          ctx.strokeRect(-halfW - 10, halfH - 8, e.w + 20, 8);
-
-          // Crossed iron shackle chains tightly binding the enemy!
-          ctx.strokeStyle = "#94a3b8";
-          ctx.lineWidth = 3.2;
-          ctx.setLineDash([5, 3]);
-          ctx.beginPath();
-          // Floor-to-torso chains on both sides
-          ctx.moveTo(-halfW - 7, halfH - 4);
-          ctx.lineTo(-halfW + 1, -4);
-          ctx.moveTo(halfW + 7, halfH - 4);
-          ctx.lineTo(halfW - 1, -4);
-          // Criss-cross chest bindings
-          ctx.moveTo(-halfW - 2, -9);
-          ctx.lineTo(halfW + 2, 7);
-          ctx.moveTo(halfW + 2, -9);
-          ctx.lineTo(-halfW - 2, 7);
-          ctx.moveTo(-halfW - 3, 0);
-          ctx.lineTo(halfW + 3, 0);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          // Padlock clasp at chest center
-          ctx.fillStyle = "#facc15";
-          ctx.strokeStyle = "#18181b";
-          ctx.lineWidth = 1.5;
-          ctx.fillRect(-4, -3, 8, 7);
-          ctx.strokeRect(-4, -3, 8, 7);
-          ctx.restore();
-        }
-
         // Regular enemy mini HP bar (boss uses the big top HP bar)
         if (!e.isBoss) {
           const bw = e.w + 8;
@@ -13226,7 +12829,7 @@
           overlayCard.classList.add("paused");
           overlayTitle.textContent = "PAUSED";
           overlayTitle.style.color = "#38bdf8";
-          overlaySub.textContent = `${lvl.code} • ${progression.bankP.toLocaleString()} P`;
+          overlaySub.textContent = `${lvl.code}: ${lvl.name} — Room ${currentRoomIndex + 1} / ${getLevelRooms(lvl).length} • Wallet: ${progression.bankP.toLocaleString()} P`;
           overlayControls.style.display = "grid";
 
           const resumeBtn = document.createElement("button");
@@ -13247,7 +12850,8 @@
         } else if (mode === "gameover") {
           overlayTitle.textContent = "YOU ARE DEAD";
           overlayTitle.style.color = "#ef4444";
-          overlaySub.textContent = consumeFirstHint("first_death") ? "Parry [F] heals +30 HP." : "";
+          overlaySub.textContent =
+            "Tip: Parry red orbs with [F] for +30 HP, and spend Style Points (P) at the Hellevator Terminal [T] before dropping in!";
           overlayStats.style.display = "grid";
           waveSelectRow.style.display = "flex";
           document.getElementById("stat-kills-lbl").textContent = "Kills";
@@ -13292,8 +12896,8 @@
             : `${lvl.code} // ${lvl.name} CLEARED!`;
           overlayTitle.style.color = data && data.overall === "P" ? "#fde047" : "#4ade80";
           overlaySub.textContent = isFinalCampaignLevel
-            ? `ALL LAYERS CLEARED • ${progression.bankP.toLocaleString()} P`
-            : `Wallet: ${progression.bankP.toLocaleString()} P`;
+            ? "You conquered every layer from Prelude to Violence! Visit the Terminal Shop or replay any level for P-Ranks!"
+            : `Hellevator descending... Bank Balance: ${progression.bankP.toLocaleString()} P`;
 
           if (rankBox && data) {
             const rankColors = { P: "#fde047", S: "#ef4444", A: "#fb923c", B: "#facc15", C: "#4ade80", D: "#60a5fa" };
@@ -13383,23 +12987,6 @@
         if (state !== "playing") return;
         ensureAudio();
         updateMousePos(evt);
-        // Check Bottom Ground HUD clicks first (Gun slots, Whiplash, Shop)
-        if (evt.button === 0 && mouse.canvasY >= FLOOR_Y) {
-          for (const hit of groundHudHits) {
-            if (
-              mouse.canvasX >= hit.x &&
-              mouse.canvasX <= hit.x + hit.w &&
-              mouse.canvasY >= hit.y &&
-              mouse.canvasY <= hit.y + hit.h
-            ) {
-              if (hit.action === "weapon") setWeapon(hit.slot, true);
-              else if (hit.action === "whiplash") triggerWhiplash();
-              else if (hit.action === "shop") openTerminalShop();
-              return;
-            }
-          }
-          return;
-        }
         if (
           evt.button === 0 &&
           hellevator &&
@@ -13536,16 +13123,14 @@
         muteBtn.classList.toggle("active", !sfxEnabled);
       });
 
-      if (wepPistolBtn) wepPistolBtn.addEventListener("click", () => setWeapon("pistol", true));
-      if (wepShotgunBtn) wepShotgunBtn.addEventListener("click", () => setWeapon("shotgun", true));
-      if (wepNailgunBtn) wepNailgunBtn.addEventListener("click", () => setWeapon("nailgun", true));
-      if (wepRailcannonBtn) wepRailcannonBtn.addEventListener("click", () => setWeapon("railcannon", true));
-      if (armWhiplashBtn) {
-        armWhiplashBtn.addEventListener("click", () => {
-          ensureAudio();
-          triggerWhiplash();
-        });
-      }
+      wepPistolBtn.addEventListener("click", () => setWeapon("pistol", true));
+      wepShotgunBtn.addEventListener("click", () => setWeapon("shotgun", true));
+      wepNailgunBtn.addEventListener("click", () => setWeapon("nailgun", true));
+      wepRailcannonBtn.addEventListener("click", () => setWeapon("railcannon", true));
+      armWhiplashBtn.addEventListener("click", () => {
+        ensureAudio();
+        triggerWhiplash();
+      });
 
 
       // =========================================================================
