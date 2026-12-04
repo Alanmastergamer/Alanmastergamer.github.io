@@ -6,7 +6,7 @@
     <title>MEGAKILL — Campaign &amp; Terminal Arsenal</title>
     <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
     <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xEYPpsGD1wxX55Jh-Ne7yAHdwHjuWdT5uAtwLf4wSbHgnQ1R3N35RJ-YGORCaPL-zAlqXry-EXxH0mQ3aomhb4swm-QhepZU-5II-3CukF992v6IT5Lu2ck0VGnCXrJtoRr-31KK-gi2ElQxtx5pCY6Af6udKWkR2xiBc5A6GjuyZgn3-BHmLWET3EXcyNGZiQNyF9GfwbSjVn226E7tzhVJgIilHBt-4C5eHtcq_Zx4V_nAOjKan-e-EMsoIAYNO9A3h_ur_53rq7OVMHIbOJXq7-YHTKvhzWi2QVfBoLs6g_ho-eTTmGlTzw5GpaPnt-oPAHkmQqiuRdmWgo5HMsfxmbHHMeyWADwfflW-2Eg" charset="UTF-8"></script><style>
       * {
         box-sizing: border-box;
         user-select: none;
@@ -10218,6 +10218,7 @@
         const hv = hellevator;
         const lvl = getCurrentLevel();
         const isEnd = hv.phase === "end";
+        const isStart = !isEnd;
         const pulse = 0.65 + Math.sin(globalClock * 5) * 0.35;
         const nearTerm = isPlayerAtHellevatorTerminal();
         const shaftMid = (hv.shaftLeft + hv.shaftRight) / 2;
