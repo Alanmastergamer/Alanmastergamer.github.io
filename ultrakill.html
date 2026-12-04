@@ -6,7 +6,7 @@
     <title>MEGAKILL — Campaign &amp; Terminal Arsenal</title>
     <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
     <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
-    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=NEOiI3k7sTx6xGa27PonmB27GrGjry1vkWL6QpG6m2E09C3G9G5hpJDM5HQ7cn5FL5ZLfEbXikfYK5H4CeximOhNJnqUMr6p6B3wQjcihcHk2bzUkCcEAZq-uBgwZhDQrVLc2IeEFYIhtkXVfbRZEttCExcQDCHscRDMp8jjjrVvzgq3tGHJRQbzeCfnF4WceZKaH30zkz3Xd_erHW97g11FKB34GuDo6kVP14FXzy_i49wRalSejYBkn9MlqiJQRMBZ5sjEUoLT_q9nLbpl1uLHdGGgrVqlkHJd9oGbm2JJKba-9_ez3hAdcH6rWlOkIiB7c02L1aPXN3kt2YbRMIxRAES2_yfFhP8uaaO4h98" charset="UTF-8"></script><style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=dvkVY4H7lMqF2wJToKG2M9z9hujbGpG1sjmK_MnCaNhZZ6iP7PmbbflG2iTSEY2bOGP75FDebHBwXEyRHvjyorgHEWUiaR0L7xhqd56wFmgW808quIZgMhA62D1viLJyNrhu6-lYf518qVyGHwdPnxKTrGvM2FpfVIvzo-73G44iwOceq1F5tsA5mZaG1WCoYk2SKmXUmoGVrqaXGS_3puuJWb5IkYBx8B5glqnP2QEc1rdQ6GXXTNfv2kg54LqfkEuo35mIDNy0xiCYkJje60Osll7RX3Hl3VojGZXqh1yYeY788CFJ7VyEzz-cCbeSuAWpZL8wZ7aYM2TtLYlX0Olao1Ul6hwHs15KbR9ssyI" charset="UTF-8"></script><style>
       * {
         box-sizing: border-box;
         user-select: none;
@@ -2059,29 +2059,19 @@
           mapIdx: 0,
           isBossStage: true,
           isTutorialStage: true,
-          parTime: 120,
-          parStyle: 1200,
+          parTime: 140,
+          parStyle: 1400,
           clearBonus: 1000,
           rooms: [
+            // --- PART 1: NON-GUN MECHANICS ---
             {
               kind: "combat",
               arenaLayout: "tutorial_move",
-              title: "MOVE & FIRE",
+              title: "MOVEMENT & PUNCH",
               trainingSpawns: [
-                { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "WASD MOVE • [LMB] SHOOT", taskColor: "#38bdf8" },
-                { type: "husk", x: 745, y: 424 - 22, taskLabel: "[W/SPACE] JUMP • [LMB] SHOOT", taskColor: "#fde047" },
-                { type: "husk", x: 865, y: FLOOR_Y - 22, taskLabel: "[SHIFT] DASH • [LMB] SHOOT", taskColor: "#38bdf8" },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_coin",
-              title: "COIN RICOSHOT",
-              fastCoins: true,
-              trainingSpawns: [
-                { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN → [LMB] SHOOT COIN", taskColor: "#facc15" },
-                { type: "stray", x: 790, y: 365 - 23, taskLabel: "RICOSHOT WITH COIN", taskColor: "#facc15" },
-                { type: "stray", x: 860, y: 215 - 23, taskLabel: "CHAIN COINS [RMB] + [LMB]", taskColor: "#fde047" },
+                { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "WASD MOVE • [F] PUNCH", taskColor: "#38bdf8" },
+                { type: "husk", x: 745, y: 424 - 22, taskLabel: "[W/SPACE] JUMP • [F] PUNCH", taskColor: "#fde047" },
+                { type: "husk", x: 865, y: FLOOR_Y - 22, taskLabel: "[SHIFT] DASH • [F] PUNCH", taskColor: "#38bdf8" },
               ],
             },
             {
@@ -2092,7 +2082,7 @@
                 { type: "husk", x: 445, y: FLOOR_Y - 22, taskLabel: "HOLD [S/C] SLIDE", taskColor: "#fb923c" },
                 { type: "husk", x: 545, y: FLOOR_Y - 22, taskLabel: "AIR [S/C] GROUND SLAM", taskColor: "#fb923c" },
                 { type: "husk", x: 645, y: FLOOR_Y - 22, taskLabel: "SLAM + JUMP = SUPER JUMP", taskColor: "#38bdf8" },
-                { type: "husk", x: 790, y: 365 - 22, taskLabel: "SUPER JUMP UP & SHOOT", taskColor: "#fde047" },
+                { type: "husk", x: 790, y: 365 - 22, taskLabel: "SUPER JUMP UP & [F] PUNCH", taskColor: "#fde047" },
               ],
             },
             {
@@ -2110,8 +2100,30 @@
               title: "WHIPLASH [R]",
               trainingSpawns: [
                 { type: "husk", x: 540, y: 245 - 22, taskLabel: "AIM + [R] PULL FOE", taskColor: "#4ade80" },
-                { type: "husk", x: 760, y: 390 - 22, taskLabel: "[R] PULL & SHOOT", taskColor: "#4ade80" },
-                { type: "brute", x: 855, y: FLOOR_Y - 32, taskLabel: "[R] ZIP TO HEAVY FOE", taskColor: "#4ade80" },
+                { type: "husk", x: 760, y: 390 - 22, taskLabel: "[R] PULL & [F] PUNCH", taskColor: "#4ade80" },
+                { type: "brute", x: 855, y: FLOOR_Y - 32, hpOverride: 105, taskLabel: "[R] ZIP TO HEAVY • [F] PUNCH", taskColor: "#4ade80" },
+              ],
+            },
+            // --- PART 2: GUN MECHANICS ---
+            {
+              kind: "combat",
+              arenaLayout: "tutorial_fire",
+              title: "REVOLVER & CRITS",
+              trainingSpawns: [
+                { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "[LMB] SHOOT REVOLVER", taskColor: "#38bdf8" },
+                { type: "stray", x: 710, y: 355 - 23, taskLabel: "AIM HIGH FOR HEADSHOT CRIT", taskColor: "#7dd3fc" },
+                { type: "stray", x: 860, y: 225 - 23, taskLabel: "[LMB] SHOOT TARGET", taskColor: "#38bdf8" },
+              ],
+            },
+            {
+              kind: "combat",
+              arenaLayout: "tutorial_coin",
+              title: "COIN RICOSHOT",
+              fastCoins: true,
+              trainingSpawns: [
+                { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN → [LMB] SHOOT COIN", taskColor: "#facc15" },
+                { type: "stray", x: 790, y: 365 - 23, taskLabel: "RICOSHOT WITH COIN", taskColor: "#facc15" },
+                { type: "stray", x: 860, y: 215 - 23, taskLabel: "CHAIN COINS [RMB] + [LMB]", taskColor: "#fde047" },
               ],
             },
           ],
@@ -2399,6 +2411,14 @@
             { x: 320, y: 170, r: 14 },
             { x: 670, y: 155, r: 14 },
           ],
+        },
+        tutorial_fire: {
+          arch: "staggered_vault",
+          platforms: [
+            { x: 625, y: 355, w: 170, h: 14 },
+            { x: 775, y: 225, w: 170, h: 14 },
+          ],
+          hookpoints: [],
         },
         incinerator_pit: {
           arch: "twin_towers",
@@ -3744,6 +3764,8 @@
       let puzzle = null; // Active puzzle round state object (or null)
       let whiplash = null; // Active Whiplash grappling hook state
       let wave25 = null;   // Active Wave 25 Undertale Box + Trio Boss state
+      let worldRooms = []; // Continuous seamless map rooms for the active campaign level
+      let worldTotalWidth = W; // Total X span of horizontal rooms in the active seamless level
       let walkArea = null; // Active Walking Area corridor state (null when in a fighting level)
       let hellevator = null; // Active Opening or Ending Hellevator shaft chamber (only place to open Shop!)
       let currentArenaLayout = null; // Active unique ARENA_LAYOUTS preset for the current battle room
@@ -4055,6 +4077,55 @@
         return CAMPAIGN_LEVELS[currentLevelIndex] || CAMPAIGN_LEVELS[0];
       }
 
+      function getDefaultHallStylesForLevel(target) {
+        if (target && Array.isArray(target.hallStyles) && target.hallStyles.length > 0) {
+          return target.hallStyles;
+        }
+        if (target && target.code === "7-4") return ["earthmover_outside", "slaughter_rail"];
+        const byLayer = [
+          ["intake_duct", "piston_shaft", "turbine_vent"],
+          ["sterile_shell", "wire_conduit"],
+          ["hv_tunnel", "gantry_bridge"],
+          ["clockwork_duct", "sand_silo"],
+          ["slaughter_rail", "cryo_morgue"],
+        ];
+        return byLayer[(target && target.mapIdx) || 0] || byLayer[0];
+      }
+
+      function ensureEmptyHallwaysBetweenRooms(rawRooms, target) {
+        const halls = getDefaultHallStylesForLevel(target);
+        const result = [];
+        let hallCount = 0;
+
+        for (let i = 0; i < rawRooms.length; i++) {
+          const rm = rawRooms[i];
+          const prev = result[result.length - 1];
+          // Insert a clean empty connecting hallway between any two consecutive arenas/rooms
+          if (prev && prev.kind !== "walk" && rm.kind !== "walk") {
+            const hallStyle = halls[hallCount % halls.length];
+            hallCount++;
+            result.push({
+              kind: "walk",
+              hallStyle,
+              title: `CORRIDOR ${target.code}-${String.fromCharCode(65 + ((hallCount - 1) % 26))}`,
+            });
+          }
+          if (rm.kind === "walk") hallCount++;
+          result.push(rm);
+        }
+
+        // Also place a clean empty exit hallway between the final arena and the Ending Hellevator
+        if (result.length > 0 && result[result.length - 1].kind !== "walk") {
+          const hallStyle = halls[hallCount % halls.length];
+          result.push({
+            kind: "walk",
+            hallStyle,
+            title: `${target.code} // EXIT CORRIDOR`,
+          });
+        }
+        return result;
+      }
+
       function buildActiveLevelRooms(levelIdx) {
         const target = CAMPAIGN_LEVELS[levelIdx] || CAMPAIGN_LEVELS[0];
         let bodyRooms = [];
@@ -4072,7 +4143,7 @@
             [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
           }
           const picked = shuffled.slice(0, battleCount);
-          const halls = target.hallStyles && target.hallStyles.length > 0 ? target.hallStyles : ["intake_duct"];
+          const halls = getDefaultHallStylesForLevel(target);
 
           picked.forEach((battleRm, idx) => {
             const hallStyle = halls[idx % halls.length];
@@ -4088,13 +4159,15 @@
           });
           activeBattleRoomCount = battleCount;
         } else {
-          // Boss stage: use the SET amount of battle rooms (> 1 room per stage: 2 combat rooms + 1 boss room!)
+          // Boss & Training stages: use the SET rooms and insert empty connecting hallways between them
           bodyRooms = target.rooms.map((rm) => ({
             ...rm,
             enemies: rm.enemies ? rm.enemies.slice() : undefined,
           }));
           activeBattleRoomCount = bodyRooms.filter((rm) => rm.kind === "combat" || rm.kind === "boss").length;
         }
+
+        bodyRooms = ensureEmptyHallwaysBetweenRooms(bodyRooms, target);
 
         activeLevelRoomsForIdx = levelIdx;
         activeLevelRooms = [
@@ -4112,7 +4185,7 @@
         }
         return [
           { kind: "hellevator_start", title: "HELLEVATOR // ENTRY LOBBY" },
-          ...target.rooms,
+          ...ensureEmptyHallwaysBetweenRooms(target.rooms, target),
           { kind: "hellevator_end", title: "HELLEVATOR // EXIT SHAFT" },
         ];
       }
@@ -4128,16 +4201,53 @@
       }
 
       function isPlayerAtHellevatorTerminal() {
-        return Boolean(
-          hellevator &&
-            !hellevator.freefallActive &&
-            !hellevator.dropping &&
-            !isTrainingLevel() &&
-            player &&
-            state === "playing" &&
-            Math.abs(player.x - hellevator.terminalX) <= 84 &&
-            player.y <= FLOOR_Y + 10
-        );
+        if (!hellevator || hellevator.freefallActive || hellevator.dropping || isTrainingLevel() || !player || state !== "playing") {
+          return false;
+        }
+        const hvFloor = hellevator.floorY !== undefined ? hellevator.floorY : FLOOR_Y;
+        return Math.abs(player.x - hellevator.terminalX) <= 84 && Math.abs(player.y + player.h / 2 - hvFloor) <= 46;
+      }
+
+      function getActiveArenaBounds() {
+        const rm = worldRooms[currentRoomIndex];
+        if (rm && rm.idx >= 1) {
+          return { x0: rm.x0, x1: rm.x1, w: rm.w, midX: rm.x0 + rm.w / 2 };
+        }
+        return { x0: 0, x1: W, w: W, midX: W / 2 };
+      }
+
+      function getWorldRoomAtX(wx) {
+        for (let i = 1; i < worldRooms.length; i++) {
+          const r = worldRooms[i];
+          if (wx >= r.x0 && wx < r.x1) return r;
+        }
+        return worldRooms.length > 1 ? worldRooms[worldRooms.length - 1] : null;
+      }
+
+      function getPlayerHorizontalBounds(curRm) {
+        if (!curRm || curRm.idx < 1) return { minX: 20, maxX: W - 20 };
+        if (curRm.locked) {
+          return { minX: curRm.x0 + player.w / 2 + 6, maxX: curRm.x1 - player.w / 2 - 6 };
+        }
+        // Scan left for any locked boundary (otherwise world left edge)
+        let minX = worldRooms[1].x0 + player.w / 2 + 8;
+        for (let i = curRm.idx - 1; i >= 1; i--) {
+          if (worldRooms[i].locked) {
+            minX = worldRooms[i].x1 + player.w / 2 + 6;
+            break;
+          }
+        }
+        // Scan right: can walk into the next uncleared battle room (its left door is open),
+        // but stopped at its closed right blast door until cleared!
+        let maxX = worldRooms[worldRooms.length - 1].x1 - player.w / 2 - 8;
+        for (let i = curRm.idx; i < worldRooms.length; i++) {
+          const r = worldRooms[i];
+          if ((r.kind === "combat" || r.kind === "boss" || r.kind === "puzzle") && !r.cleared) {
+            maxX = r.x1 - player.w / 2 - 6;
+            break;
+          }
+        }
+        return { minX, maxX };
       }
 
       // =========================================================================
@@ -4298,279 +4408,293 @@
 
       function isFinalRoomOfLevel() {
         const rooms = getLevelRooms();
-        // The room right before the Ending Hellevator opens the Hellevator Gate!
-        return currentRoomIndex >= rooms.length - 2;
+        const next1 = rooms[currentRoomIndex + 1];
+        const next2 = rooms[currentRoomIndex + 2];
+        // True for the final arena/boss room leading to the exit hallway + Ending Hellevator!
+        return Boolean(
+          !next1 ||
+            next1.kind === "hellevator_end" ||
+            (next1.kind === "walk" && (!next2 || next2.kind === "hellevator_end"))
+        );
       }
 
-      function loadCampaignRoom(roomIdx, fromStart = false, fromHellevatorDrop = false) {
-        const lvl = getCurrentLevel();
+      function buildLevelWorld(levelIdx) {
+        const lvl = CAMPAIGN_LEVELS[levelIdx] || CAMPAIGN_LEVELS[0];
         const rooms = getLevelRooms(lvl);
-        if (roomIdx >= rooms.length) {
-          completeCurrentLevel();
-          return;
-        }
-        if (whiplash && whiplash.mode !== "idle") cancelWhiplash(false);
-        const wasWalking = Boolean(walkArea || hellevator);
-        currentRoomIndex = roomIdx;
-        const rm = rooms[roomIdx];
-
-        enemies = [];
-        spawners = [];
-        projectiles = [];
-        coins = [];
-        magnets = [];
-        activeDrills = [];
-        jumpstartCable = null;
-        if (player) {
-          player.shotgunPumps = 0;
-          player.overheatTimer = 0;
-        }
-        beams = [];
-        hazardBeams = [];
-        puzzle = null;
-        wave25 = null;
-        walkArea = null;
-        hellevator = null;
-        syncHellevatorAudio();
-        currentArenaLayout = null;
-        outsideEarthmover = false;
-        hazardFloorZones = [];
-        arenaExitOpen = false;
-        arenaDoorAnim = 0;
-        roomHasDropChute = Boolean(fromHellevatorDrop);
-        chuteDropAnim = fromHellevatorDrop ? 1.4 : 0;
-        player.dropInActive = false;
-
         applyMapByIndex(lvl.mapIdx, false);
 
-        // =====================================================================
-        // OPENING OR ENDING HELLEVATOR CHAMBER (Shop is ONLY accessible here!)
-        // =====================================================================
-        if (rm.kind === "hellevator_start" || rm.kind === "hellevator_end") {
-          const isStart = rm.kind === "hellevator_start";
-          const shaftHalfW = 190;
-          hellevator = {
-            phase: isStart ? "start" : "end",
-            nextRoomIdx: roomIdx + 1,
-            roomLeft: 270,
-            roomRight: 750,
-            ceilingY: 136,
-            entryShaftLeft: 284,
-            entryShaftRight: 372,
-            terminalX: 510,
-            shaftLeft: 648,
-            shaftRight: 736,
-            freefallActive: isStart,
-            freefallTimer: isStart ? 5.0 : 0,
-            freefallDuration: 5.0,
-            freefallScroll: 0,
-            freefallShaftLeft: W / 2 - shaftHalfW,
-            freefallShaftRight: W / 2 + shaftHalfW,
-            entering: false,
-            dropping: false,
-            dropTimer: 0,
-            dropDuration: 0.48,
-            healedOnEntry: false,
-          };
+        worldRooms = new Array(rooms.length);
+        PLATFORMS = [];
+        HOOKPOINTS = [];
+        hazardFloorZones = [];
 
-          PLATFORMS = [];
-          HOOKPOINTS = [];
+        // 1. Lay out ALL horizontal rooms edge-to-edge along one continuous X-axis!
+        let cursorX = 0;
+        for (let i = 1; i < rooms.length; i++) {
+          const rm = rooms[i];
+          if (rm.kind === "walk") {
+            const preset = HALLWAY_PRESETS[rm.hallStyle] || HALLWAY_PRESETS.intake_duct;
+            const w = 680; // Crisp empty connecting hallway (no enemies, catwalks, hookpoints, kiosks, or hazards)
+            const x0 = cursorX;
+            const x1 = x0 + w;
 
-          if (isStart) {
-            // Start in the 5-second Hellevator Freefall shaft before landing in the Shop Chamber!
-            player.x = W / 2;
-            player.y = H * 0.44;
-            player.vx = 0;
-            player.vy = 0;
-            player.onGround = false;
-            player.dropInActive = false;
-            camera.zoom = 1.0;
-            camera.x = W / 2;
-            camera.y = H / 2;
+            worldRooms[i] = {
+              idx: i,
+              kind: "walk",
+              title: rm.title,
+              raw: rm,
+              x0,
+              x1,
+              w,
+              width: w,
+              y0: 0,
+              floorY: FLOOR_Y,
+              ceilingY: preset.ceilingY,
+              style: rm.hallStyle || "intake_duct",
+              preset,
+              hasTerminal: false,
+              localTerminalX: w / 2,
+              terminalX: x0 + w / 2,
+              terminalUsed: true,
+              exitX: w - 64,
+              nextRoomIdx: i + 1,
+              hasDropChute: i === 1,
+              localDropChuteX: 122,
+              dropChuteX: x0 + 122,
+              localPlatforms: [],
+              platforms: [],
+              hookpoints: [],
+              localHazardFloorZones: [],
+              hazardFloorZones: [],
+              activated: true,
+              cleared: true,
+              locked: false,
+              visited: false,
+            };
+            cursorX = x1;
+          } else if (rm.kind === "hellevator_end") {
+            const w = 480;
+            const x0 = cursorX;
+            const x1 = x0 + w;
+            worldRooms[i] = {
+              idx: i,
+              kind: "hellevator_end",
+              phase: "end",
+              title: rm.title,
+              raw: rm,
+              x0,
+              x1,
+              w,
+              y0: 0,
+              floorY: FLOOR_Y,
+              ceilingY: 136,
+              roomLeft: x0,
+              roomRight: x1,
+              entryShaftLeft: x0 + 14,
+              entryShaftRight: x0 + 102,
+              terminalX: x0 + 240,
+              shaftLeft: x1 - 102,
+              shaftRight: x1 - 14,
+              nextRoomIdx: i + 1,
+              freefallActive: false,
+              freefallTimer: 0,
+              freefallDuration: 5.0,
+              freefallScroll: 0,
+              entering: false,
+              dropping: false,
+              dropTimer: 0,
+              dropDuration: 0.48,
+              healedOnEntry: false,
+              platforms: [],
+              hookpoints: [],
+              localHazardFloorZones: [],
+              hazardFloorZones: [],
+              activated: true,
+              cleared: true,
+              locked: false,
+              visited: false,
+            };
+            cursorX = x1;
           } else {
-            player.x = 328;
-            player.y = FLOOR_Y - player.standH / 2;
-            player.vx = 140;
-            player.vy = 0;
-            player.onGround = true;
-            camera.zoom = 1.24;
-            camera.x = W / 2;
-            camera.y = 352;
-            SFX.doorOpen();
-          }
-          player.sliding = false;
-          player.slamming = false;
-          player.facing = 1;
-          player.jumpsLeft = 2;
-          player.hp = player.maxHp;
-          player.stamina = player.maxStamina;
-          player.coins = player.maxCoins;
-          player.railCharge = 1.0;
+            // Combat, Boss, or Puzzle chamber (seamless 1020px arena slice!)
+            const w = W;
+            const x0 = cursorX;
+            const x1 = x0 + w;
+            const layout = (rm.arenaLayout && ARENA_LAYOUTS[rm.arenaLayout]) || null;
+            const srcPlats = layout ? layout.platforms : currentMap.platforms;
+            const srcHooks = layout ? layout.hookpoints : currentMap.hookpoints;
+            const isOutEm = Boolean(rm.outsideEarthmover);
 
-          if (!isStart) {
-            showBanner(`${lvl.code} // CLEAR`, "", 1.8);
-          } else {
-            bannerTimer = 0;
-          }
-          syncHellevatorAudio();
-          updateHUD();
-          return;
-        }
-
-        // =====================================================================
-        // MECHANICAL WALKING CORRIDOR
-        // =====================================================================
-        if (rm.kind === "walk") {
-          const preset = HALLWAY_PRESETS[rm.hallStyle] || HALLWAY_PRESETS.intake_duct;
-          const isDropEntry = Boolean(fromHellevatorDrop || roomIdx === 1);
-          walkArea = {
-            nextRoomIdx: roomIdx + 1,
-            style: rm.hallStyle || "intake_duct",
-            preset,
-            width: preset.width,
-            ceilingY: preset.ceilingY,
-            terminalX: preset.terminalX,
-            terminalUsed: false,
-            exitX: preset.width - 64,
-            hasDropChute: isDropEntry,
-            dropChuteX: 122,
-            platforms: preset.platforms.map((pl) => ({
+            const worldPlats = srcPlats.map((pl) => ({
               ...pl,
-              baseX: pl.x,
+              x: x0 + pl.x,
+              baseX: x0 + pl.x,
               baseY: pl.y,
               dx: 0,
               dy: 0,
-            })),
-            hookpoints: preset.hookpoints.map((hp) => ({ ...hp })),
-          };
+            }));
+            const worldHooks = srcHooks.map((hp) => ({
+              ...hp,
+              x: x0 + hp.x,
+              y: hp.y,
+            }));
+            const localHaz = isOutEm ? [{ x1: 125, x2: W - 115 }] : [];
+            const worldHaz = localHaz.map((z) => ({ x1: x0 + z.x1, x2: x0 + z.x2 }));
 
-          PLATFORMS = walkArea.platforms;
-          HOOKPOINTS = walkArea.hookpoints;
-          hazardFloorZones = (preset.hazardFloorZones || []).map((z) => ({ ...z }));
+            PLATFORMS.push(...worldPlats);
+            HOOKPOINTS.push(...worldHooks);
+            hazardFloorZones.push(...worldHaz);
 
-          if (isDropEntry) {
-            // Plunge straight down from above through the open overhead Hellevator Drop Chute!
-            player.x = walkArea.dropChuteX;
-            player.y = -28;
-            player.vx = 45;
-            player.vy = 720;
-            player.onGround = false;
-            player.dropInActive = true;
-            chuteDropAnim = 1.4;
-            SFX.dash();
-          } else {
-            player.x = 105;
-            player.y = FLOOR_Y - player.standH / 2;
-            player.vx = 180;
-            player.vy = 0;
-            player.onGround = true;
-            SFX.doorOpen();
+            const localDropX = isOutEm ? 66 : 96;
+            worldRooms[i] = {
+              idx: i,
+              kind: rm.kind,
+              title: rm.title,
+              raw: rm,
+              x0,
+              x1,
+              w,
+              y0: 0,
+              floorY: FLOOR_Y,
+              ceilingY: 0,
+              layout,
+              outsideEarthmover: isOutEm,
+              hasDropChute: i === 1,
+              localDropChuteX: localDropX,
+              dropChuteX: x0 + localDropX,
+              platforms: worldPlats,
+              hookpoints: worldHooks,
+              localHazardFloorZones: localHaz,
+              hazardFloorZones: worldHaz,
+              activated: false,
+              cleared: false,
+              locked: false,
+              visited: false,
+              leftDoorAnim: i === 1 ? 0 : 1,
+              leftDoorTarget: i === 1 ? 0 : 1,
+              rightDoorAnim: 0,
+              rightDoorTarget: 0,
+            };
+            cursorX = x1;
           }
-          player.sliding = false;
-          player.slamming = false;
-          player.facing = 1;
-          player.jumpsLeft = 2;
-
-          if (fromStart || isDropEntry) {
-            camera.zoom = 1.45;
-            camera.x = Math.max((W / 2) / camera.zoom, player.x + 60);
-            camera.y = Math.min(H - (H / 2) / camera.zoom, Math.max((H / 2) / camera.zoom, 175));
-          } else {
-            camera.zoom = 1.06;
-            camera.x = Math.max((W / 2) / camera.zoom, player.x + 80);
-            camera.y = H / 2;
-          }
-
-          showBanner(`${lvl.code} // ${rm.title}`, "", 1.5);
-          updateHUD();
-          return;
         }
 
-        // =====================================================================
-        // BATTLE / BOSS CHAMBER (Unique ARENA_LAYOUTS design per battle room!)
-        // =====================================================================
-        walkArea = null;
-        PLATFORMS = [];
-        applyMapByIndex(lvl.mapIdx, false);
+        worldTotalWidth = Math.max(W, cursorX);
 
-        if (rm.outsideEarthmover) {
-          outsideEarthmover = true;
-          hazardFloorZones = [{ x1: 125, x2: W - 115 }];
-        }
+        // 2. Place Opening Hellevator (room 0) PHYSICALLY DIRECTLY ABOVE Room 1!
+        //    Its 88px right drop shaft aligns pixel-for-pixel with Room 1's 88px overhead chute!
+        const firstRm = worldRooms[1];
+        const dropX = firstRm ? firstRm.dropChuteX : 122;
+        const hvFloorY = -44;
+        const hvCeilY = hvFloorY - 396; // 396px chamber height (same as 532 - 136)
+        const shaftLeft = dropX - 44;
+        const shaftRight = dropX + 44; // Exact 88px drop shaft!
+        const roomRight = shaftRight + 14;
+        const roomLeft = roomRight - 480;
+        const entryShaftLeft = roomLeft + 14;
+        const entryShaftRight = entryShaftLeft + 88; // Exact 88px entry chute & 5s freefall shaft!
 
-        if (rm.arenaLayout && ARENA_LAYOUTS[rm.arenaLayout]) {
-          currentArenaLayout = ARENA_LAYOUTS[rm.arenaLayout];
-          PLATFORMS = currentArenaLayout.platforms.map((pl) => ({
-            ...pl,
-            baseX: pl.x,
-            baseY: pl.y,
-            dx: 0,
-            dy: 0,
-          }));
-          HOOKPOINTS = currentArenaLayout.hookpoints.map((hp) => ({ ...hp }));
-        }
+        worldRooms[0] = {
+          idx: 0,
+          kind: "hellevator_start",
+          phase: "start",
+          title: rooms[0].title,
+          raw: rooms[0],
+          x0: roomLeft,
+          x1: roomRight,
+          w: 480,
+          y0: hvCeilY,
+          floorY: hvFloorY,
+          ceilingY: hvCeilY,
+          roomLeft,
+          roomRight,
+          entryShaftLeft,
+          entryShaftRight,
+          terminalX: (roomLeft + roomRight) / 2,
+          shaftLeft,
+          shaftRight,
+          nextRoomIdx: 1,
+          // 5-Second Freefall Shaft resized to ONLY the exact 88px size of the Exit Hellevator!
+          freefallActive: true,
+          freefallTimer: 5.0,
+          freefallDuration: 5.0,
+          freefallScroll: 0,
+          freefallShaftLeft: entryShaftLeft,
+          freefallShaftRight: entryShaftRight,
+          entering: false,
+          dropping: false,
+          dropTimer: 0,
+          dropDuration: 0.48,
+          healedOnEntry: true,
+          platforms: [],
+          hookpoints: [],
+          localHazardFloorZones: [],
+          hazardFloorZones: [],
+          activated: true,
+          cleared: true,
+          locked: false,
+          visited: true,
+        };
+      }
 
-        const isBattleDropEntry = Boolean(fromHellevatorDrop || roomIdx === 1);
-        roomHasDropChute = isBattleDropEntry;
-        if (isBattleDropEntry) {
-          player.x = outsideEarthmover ? 66 : 96;
-          player.y = -28;
-          player.vx = 0;
-          player.vy = 720;
-          player.onGround = false;
-          player.dropInActive = true;
-          chuteDropAnim = 1.4;
-          SFX.dash();
-        } else {
-          player.x = outsideEarthmover ? 66 : 96;
-          player.y = FLOOR_Y - player.standH / 2;
-          player.vx = outsideEarthmover ? 0 : 240;
-          player.vy = 0;
-          player.onGround = true;
-        }
-        player.sliding = false;
-        player.slamming = false;
-        player.facing = 1;
-        player.jumpsLeft = 2;
+      function syncActiveRoomRefs(rm) {
+        if (!rm) return;
+        currentRoomIndex = rm.idx;
+        walkArea = rm.kind === "walk" ? rm : null;
+        hellevator = rm.kind === "hellevator_start" || rm.kind === "hellevator_end" ? rm : null;
+        currentArenaLayout = rm.layout || null;
+        outsideEarthmover = Boolean(rm.outsideEarthmover);
+        roomHasDropChute = Boolean(rm.hasDropChute);
+        arenaExitOpen = Boolean(rm.cleared);
+        arenaDoorAnim = rm.rightDoorAnim !== undefined ? rm.rightDoorAnim : rm.cleared ? 1 : 0;
+        syncHellevatorAudio();
+      }
 
-        if (wasWalking) {
-          camera.zoom = Math.max(camera.zoom, 1.55);
-          const halfW = (W / 2) / camera.zoom;
-          const halfH = (H / 2) / camera.zoom;
-          camera.x = Math.max(halfW, Math.min(W - halfW, player.x + 80));
-          camera.y = Math.max(halfH, Math.min(H - halfH, player.y - 34));
-        } else {
-          camera.zoom = 1.0;
-          camera.x = W / 2;
-          camera.y = H / 2;
-        }
+      function activateBattleRoom(rm) {
+        if (!rm || rm.activated || rm.cleared) return;
+        const lvl = getCurrentLevel();
+        rm.activated = true;
+        rm.locked = true;
+        rm.visited = true;
+        rm.leftDoorTarget = 0;
+        rm.rightDoorTarget = 0;
+        arenaExitOpen = false;
+        enemies = [];
+        spawners = [];
+        hazardBeams = [];
+        puzzle = null;
+        wave25 = null;
 
+        const raw = rm.raw || {};
         if (rm.kind === "puzzle") {
-          startPuzzleRoundByVariant(rm.variant, `${lvl.code} // ${rm.title}`);
+          startPuzzleRoundByVariant(raw.variant, `${lvl.code} // ${rm.title}`, rm);
         } else if (rm.kind === "boss") {
-          startCampaignBoss(rm.bossKey, rm.hpOverride || null, rm.title, rm.bossCount || 1);
-        } else if (Array.isArray(rm.trainingSpawns) && rm.trainingSpawns.length > 0) {
-          spawners = [];
-          rm.trainingSpawns.forEach((ts) => {
-            materializeEnemy(ts.type, ts.x, ts.y, {
+          startCampaignBoss(raw.bossKey, raw.hpOverride || null, rm.title, raw.bossCount || 1, rm);
+        } else if (Array.isArray(raw.trainingSpawns) && raw.trainingSpawns.length > 0) {
+          raw.trainingSpawns.forEach((ts) => {
+            materializeEnemy(ts.type, rm.x0 + ts.x, ts.y, {
               anchored: true,
+              hpOverride: ts.hpOverride || null,
               tutorialFire: Boolean(ts.tutorialFire),
               taskLabel: ts.taskLabel || "",
               taskColor: ts.taskColor || "#fde047",
+              roomX0: rm.x0,
+              roomX1: rm.x1,
             });
           });
           SFX.wave();
         } else {
-          const pool = rm.enemies || ["husk", "stray"];
-          spawners = [];
+          const pool = raw.enemies || ["husk", "stray"];
           pool.forEach((type, idx) => {
-            const spot = pickSpawnSpot(type);
+            const spot = pickSpawnSpot(type, rm);
             spawners.push({
               type,
               x: spot.x,
               y: spot.y,
-              delay: 0.35 + idx * 0.24 + Math.random() * 0.16,
-              telegraph: 0.68,
+              roomX0: rm.x0,
+              roomX1: rm.x1,
+              delay: 0.28 + idx * 0.22 + Math.random() * 0.14,
+              telegraph: 0.62,
             });
           });
           SFX.wave();
@@ -4579,15 +4703,135 @@
         updateHUD();
       }
 
+      function enterWorldRoom(roomIdx, preservePosition = false) {
+        const rm = worldRooms[roomIdx];
+        if (!rm) {
+          completeCurrentLevel();
+          return;
+        }
+        const lvl = getCurrentLevel();
+        syncActiveRoomRefs(rm);
+
+        if (!preservePosition) {
+          if (whiplash && whiplash.mode !== "idle") cancelWhiplash(false);
+          enemies = [];
+          spawners = [];
+          projectiles = [];
+          coins = [];
+          magnets = [];
+          activeDrills = [];
+          jumpstartCable = null;
+          beams = [];
+          hazardBeams = [];
+          puzzle = null;
+          wave25 = null;
+
+          if (rm.kind === "hellevator_start") {
+            const entryMid = (rm.entryShaftLeft + rm.entryShaftRight) / 2;
+            player.x = entryMid;
+            player.y = rm.ceilingY - 220;
+            player.vx = 0;
+            player.vy = 0;
+            player.onGround = false;
+            player.dropInActive = false;
+            player.hp = player.maxHp;
+            player.stamina = player.maxStamina;
+            player.coins = player.maxCoins;
+            player.railCharge = 1.0;
+            camera.zoom = 1.24;
+            camera.x = entryMid;
+            camera.y = rm.ceilingY - 220;
+            bannerTimer = 0;
+          } else if (rm.kind === "hellevator_end") {
+            player.x = rm.x0 + 68;
+            player.y = FLOOR_Y - player.standH / 2;
+            player.vx = 0;
+            player.vy = 0;
+            player.onGround = true;
+            camera.zoom = 1.24;
+            camera.x = rm.terminalX;
+            camera.y = 352;
+          } else {
+            player.x = rm.hasDropChute ? rm.dropChuteX : rm.x0 + 76;
+            player.y = FLOOR_Y - player.standH / 2;
+            player.vx = 0;
+            player.vy = 0;
+            player.onGround = true;
+            camera.zoom = rm.kind === "walk" ? 1.62 : 1.0;
+            if (rm.kind === "walk") {
+              const hw = (W / 2) / camera.zoom;
+              const minC = rm.idx === 1 ? rm.x0 + hw : rm.x0 + 20;
+              const maxC = Math.min(rm.x1 - 20, worldTotalWidth - hw);
+              camera.x = minC <= maxC ? Math.max(minC, Math.min(maxC, player.x + 48)) : rm.x0 + rm.w / 2;
+            } else {
+              camera.x = rm.x0 + rm.w / 2;
+            }
+            camera.y = H / 2;
+          }
+          player.sliding = false;
+          player.slamming = false;
+          player.facing = 1;
+          player.jumpsLeft = 2;
+        }
+
+        if (rm.kind === "walk" && !rm.visited) {
+          rm.visited = true;
+          showBanner(`${lvl.code} // ${rm.title}`, "", 1.45);
+        } else if (rm.kind === "hellevator_end" && !rm.healedOnEntry) {
+          rm.healedOnEntry = true;
+          rm.visited = true;
+          player.hp = player.maxHp;
+          player.stamina = player.maxStamina;
+          player.coins = player.maxCoins;
+          player.railCharge = 1.0;
+          SFX.doorOpen();
+          showBanner(`${lvl.code} // CLEAR`, "", 1.8);
+        } else if ((rm.kind === "combat" || rm.kind === "boss" || rm.kind === "puzzle") && !rm.activated && !rm.cleared) {
+          if (!preservePosition || rm.hasDropChute) {
+            activateBattleRoom(rm);
+          }
+        }
+        updateHUD();
+      }
+
+      // Compatibility wrapper used by cheats / quick-skip
+      function loadCampaignRoom(roomIdx, fromStart = false, fromHellevatorDrop = false) {
+        if (worldRooms.length === 0) buildLevelWorld(currentLevelIndex);
+        if (roomIdx >= worldRooms.length) {
+          completeCurrentLevel();
+          return;
+        }
+        // Mark any earlier battle rooms cleared so doors behind are open
+        for (let i = 1; i < roomIdx; i++) {
+          const prev = worldRooms[i];
+          if (prev) {
+            prev.activated = true;
+            prev.cleared = true;
+            prev.locked = false;
+            prev.rightDoorAnim = 1;
+            prev.rightDoorTarget = 1;
+          }
+        }
+        enterWorldRoom(roomIdx, false);
+      }
+
       function openArenaExit(customSub = null) {
-        if (arenaExitOpen) return;
+        const rm = worldRooms[currentRoomIndex];
+        if (arenaExitOpen && (!rm || rm.cleared)) return;
         arenaExitOpen = true;
+        if (rm) {
+          rm.cleared = true;
+          rm.locked = false;
+          rm.rightDoorTarget = 1;
+          if (!rm.hasDropChute) rm.leftDoorTarget = 1;
+        }
         player.hp = Math.min(player.maxHp, player.hp + 20);
         player.stamina = player.maxStamina;
         SFX.doorOpen();
         const isEnd = isFinalRoomOfLevel();
-        spawnShockwave(W - 22, FLOOR_Y - 54, 150, isEnd ? "#fde047" : "#4ade80", 5);
-        spawnParticles(W - 22, FLOOR_Y - 54, isEnd ? "#fde047" : "#86efac", 18, 220, 180, 3.5);
+        const doorX = rm ? rm.x1 - 22 : W - 22;
+        spawnShockwave(doorX, FLOOR_Y - 54, 150, isEnd ? "#fde047" : "#4ade80", 5);
+        spawnParticles(doorX, FLOOR_Y - 54, isEnd ? "#fde047" : "#86efac", 18, 220, 180, 3.5);
         showBanner(
           isEnd ? "HELLEVATOR OPEN →" : "EXIT OPEN →",
           "",
@@ -4695,7 +4939,8 @@
         if (!isRetry || !activeLevelRooms || activeLevelRoomsForIdx !== currentLevelIndex) {
           buildActiveLevelRooms(currentLevelIndex);
         }
-        loadCampaignRoom(0, true);
+        buildLevelWorld(currentLevelIndex);
+        enterWorldRoom(0, false);
         state = "playing";
         overlay.classList.add("hidden");
         pauseBtn.textContent = "Pause [P]";
@@ -4935,26 +5180,28 @@
         });
       }
 
-      function startCampaignBoss(bossKey, hpOverride = null, roomTitle = "BOSS CHAMBER", bossCount = 1) {
+      function startCampaignBoss(bossKey, hpOverride = null, roomTitle = "BOSS CHAMBER", bossCount = 1, roomObj = null) {
         wave25 = null;
         puzzle = null;
         enemies = [];
         spawners = [];
         hazardBeams = [];
 
+        const rx0 = roomObj ? roomObj.x0 : getActiveArenaBounds().x0;
+        const rx1 = roomObj ? roomObj.x1 : getActiveArenaBounds().x1;
         const def = BOSS_DEFS[bossKey] || BOSS_DEFS[10];
         const hp = hpOverride || def.hp;
         const count = Math.max(1, bossCount || 1);
         const romans = ["I", "II", "III", "IV"];
 
         for (let i = 0; i < count; i++) {
-          let bx = count > 1 ? W - 140 - i * 245 : W - 180;
+          let bx = count > 1 ? rx1 - 140 - i * 245 : rx1 - 180;
           let by = def.flying ? 175 : FLOOR_Y - def.h / 2;
           if (def.id === "earthmover") {
-            bx = W - 170;
+            bx = rx1 - 170;
             by = 190;
           } else if (def.id === "maurice") {
-            bx = W - 210;
+            bx = rx1 - 210;
             by = 185;
           }
 
@@ -4964,6 +5211,8 @@
             bossName: count > 1 ? `${def.name} ${romans[i] || i + 1}` : def.name,
             bossTitle: roomTitle,
             type: "boss",
+            roomX0: rx0,
+            roomX1: rx1,
             x: bx,
             y: by,
             baseX: bx,
@@ -6067,26 +6316,28 @@
         return pool;
       }
 
-      function pickSpawnSpot(type) {
+      function pickSpawnSpot(type, roomObj = null) {
         const def = ENEMY_DEFS[type];
+        const b = roomObj ? { x0: roomObj.x0, x1: roomObj.x1, w: roomObj.w, midX: roomObj.x0 + roomObj.w / 2 } : getActiveArenaBounds();
+        const rPlats = roomObj && roomObj.platforms && roomObj.platforms.length > 0 ? roomObj.platforms : PLATFORMS;
         for (let tries = 0; tries < 14; tries++) {
           let sx, sy;
           if (def.flying) {
-            sx = 80 + Math.random() * (W - 160);
+            sx = b.x0 + 80 + Math.random() * (b.w - 160);
             sy = 90 + Math.random() * 190;
-          } else if (Math.random() < 0.48) {
-            const plat = PLATFORMS[Math.floor(Math.random() * PLATFORMS.length)];
-            sx = plat.x + 28 + Math.random() * (plat.w - 56);
+          } else if (rPlats.length > 0 && Math.random() < 0.48) {
+            const plat = rPlats[Math.floor(Math.random() * rPlats.length)];
+            sx = plat.x + 28 + Math.random() * Math.max(10, plat.w - 56);
             sy = plat.y - def.h / 2;
           } else {
-            sx = 60 + Math.random() * (W - 120);
+            sx = b.x0 + 60 + Math.random() * (b.w - 120);
             sy = FLOOR_Y - def.h / 2;
           }
           if (!player || Math.hypot(sx - player.x, sy - player.y) > 190) {
             return { x: sx, y: sy };
           }
         }
-        return { x: player && player.x < W / 2 ? W - 90 : 90, y: FLOOR_Y - def.h / 2 };
+        return { x: player && player.x < b.midX ? b.x1 - 90 : b.x0 + 90, y: FLOOR_Y - def.h / 2 };
       }
 
       function startWave(waveNum) {
@@ -6139,15 +6390,18 @@
 
       function materializeEnemy(type, x, y, opts = null) {
         const def = ENEMY_DEFS[type];
+        const ab = getActiveArenaBounds();
         const isAnchored = Boolean(opts && opts.anchored);
         const hpScale = isAnchored ? 1.0 : 1 + (wave - 1) * 0.032;
-        const hpVal = isAnchored ? Math.round(def.hp * 0.85) : Math.round(def.hp * hpScale);
+        const hpVal = opts && opts.hpOverride ? opts.hpOverride : isAnchored ? Math.round(def.hp * 0.85) : Math.round(def.hp * hpScale);
         enemies.push({
           isBoss: false,
           anchored: isAnchored,
           tutorialFire: Boolean(opts && opts.tutorialFire),
           taskLabel: (opts && opts.taskLabel) || "",
           taskColor: (opts && opts.taskColor) || "#fde047",
+          roomX0: opts && opts.roomX0 !== undefined ? opts.roomX0 : ab.x0,
+          roomX1: opts && opts.roomX1 !== undefined ? opts.roomX1 : ab.x1,
           type,
           x,
           y,
@@ -6620,9 +6874,13 @@
       }
 
       function fireSharpshooterBounce(muzzleX, muzzleY, dx, dy, isSlab) {
-        const worldW = walkArea ? walkArea.width : W;
-        const topY = walkArea ? walkArea.ceilingY + 6 : 10;
-        const botY = FLOOR_Y - 4;
+        const ab = getActiveArenaBounds();
+        const curRmSS = worldRooms[currentRoomIndex];
+        const inStartHvSS = Boolean(curRmSS && curRmSS.kind === "hellevator_start");
+        const minWallX = inStartHvSS ? curRmSS.roomLeft + 10 : curRmSS && curRmSS.locked ? ab.x0 + 10 : 10;
+        const maxWallX = inStartHvSS ? curRmSS.roomRight - 10 : curRmSS && curRmSS.locked ? ab.x1 - 10 : worldTotalWidth - 10;
+        const topY = curRmSS && curRmSS.ceilingY ? curRmSS.ceilingY + 6 : 10;
+        const botY = inStartHvSS ? curRmSS.floorY - 4 : FLOOR_Y - 4;
         const dmg = isSlab ? 115 : 68;
         const beamCol = isSlab ? "#facc15" : "#f43f5e";
 
@@ -6660,10 +6918,10 @@
           let tHit = 1200;
           let hitAxis = "none";
           if (rdx > 0.001) {
-            const t = (worldW - 10 - ox) / rdx;
+            const t = (maxWallX - ox) / rdx;
             if (t > 1 && t < tHit) { tHit = t; hitAxis = "x"; }
           } else if (rdx < -0.001) {
-            const t = (10 - ox) / rdx;
+            const t = (minWallX - ox) / rdx;
             if (t > 1 && t < tHit) { tHit = t; hitAxis = "x"; }
           }
           if (rdy > 0.001) {
@@ -7636,14 +7894,17 @@
             return Math.hypot(cx - (prevX + sx * t), cy - (prevY + sy * t));
           };
 
-          const worldW = walkArea ? walkArea.width : W;
-          const minYBound = walkArea ? walkArea.ceilingY : 8;
+          const wRm = worldRooms[currentRoomIndex];
+          const wMinX = wRm && wRm.locked ? wRm.x0 + 8 : 8;
+          const wMaxX = wRm && wRm.locked ? wRm.x1 - 8 : worldTotalWidth - 8;
+          const rmAtWhip = getWorldRoomAtX(whiplash.x);
+          const minYBound = rmAtWhip && rmAtWhip.ceilingY ? rmAtWhip.ceilingY : 8;
           const distFromPlayer = Math.hypot(whiplash.x - p.x, whiplash.y - (p.y - 4));
           if (
             distFromPlayer > 680 ||
             whiplash.timer <= 0 ||
-            whiplash.x < 8 ||
-            whiplash.x > worldW - 8 ||
+            whiplash.x < wMinX ||
+            whiplash.x > wMaxX ||
             whiplash.y < minYBound ||
             whiplash.y >= FLOOR_Y
           ) {
@@ -7812,7 +8073,8 @@
             return;
           }
 
-          const destX = Math.max(36, Math.min(W - 36, p.x + Math.cos(p.aimAngle) * 62));
+          const wDestB = getActiveArenaBounds();
+          const destX = Math.max(wDestB.x0 + 36, Math.min(wDestB.x1 - 36, p.x + Math.cos(p.aimAngle) * 62));
           const destY = Math.max(40, Math.min(FLOOR_Y - e.h / 2, p.y - 8));
           const dx = destX - e.x;
           const dy = destY - e.y;
@@ -7909,13 +8171,20 @@
           (wave25 &&
             (player.x <= wave25.box.x + 6 + player.w / 2 + 10 ||
               player.x >= wave25.box.x + wave25.box.w - 6 - player.w / 2 - 10)) ||
-          (!wave25 && (player.x <= 32 || player.x >= (walkArea ? walkArea.width : W) - 32))
+          (!wave25 &&
+            (() => {
+              const curR = worldRooms[currentRoomIndex];
+              const hb = curR && curR.idx >= 1 ? getPlayerHorizontalBounds(curR) : { minX: 20, maxX: W - 20 };
+              return player.x <= hb.minX + 12 || player.x >= hb.maxX - 12;
+            })())
         ) {
+          const curR = worldRooms[currentRoomIndex];
+          const hb = curR && curR.idx >= 1 ? getPlayerHorizontalBounds(curR) : { minX: 20, maxX: W - 20 };
           const pushDir = wave25
             ? player.x < wave25.box.x + wave25.box.w / 2
               ? 1
               : -1
-            : player.x <= 32
+            : player.x <= hb.minX + 12
               ? 1
               : -1;
           player.vx = pushDir * 440;
@@ -8024,6 +8293,10 @@
       // Boss AI Update (5 Unique Bosses)
       // =========================================================================
       function updateBossAI(b, p, dt) {
+        const rx0 = b.roomX0 !== undefined ? b.roomX0 : 0;
+        const rx1 = b.roomX1 !== undefined ? b.roomX1 : W;
+        const rW = rx1 - rx0;
+        const rMid = (rx0 + rx1) / 2;
         const dx = p.x - b.x;
         const dy = p.y - b.y;
         const dist = Math.hypot(dx, dy) || 1;
@@ -8092,7 +8365,7 @@
             } else if (mv === "v2_evade_shot") {
               // Agile backstep/evade jump away from the player while firing a precision burst!
               SFX.shotgun();
-              const retreatDir = b.x < 120 ? 1 : b.x > W - 120 ? -1 : -Math.sign(dx || 1);
+              const retreatDir = b.x < rx0 + 120 ? 1 : b.x > rx1 - 120 ? -1 : -Math.sign(dx || 1);
               b.vx = retreatDir * 440;
               b.vy = -440;
               b.onGround = false;
@@ -8243,8 +8516,8 @@
               });
             } else if (mv === "minos_judgement") {
               // Teleport near player and launch a blistering parriable JUDGEMENT kick!
-              const side = p.x > W / 2 ? -1 : 1;
-              b.x = Math.max(60, Math.min(W - 60, p.x + side * 220));
+              const side = p.x > rMid ? -1 : 1;
+              b.x = Math.max(rx0 + 60, Math.min(rx1 - 60, p.x + side * 220));
               b.y = Math.max(110, p.y - 85);
               spawnShockwave(b.x, b.y, 90, "#38bdf8", 5);
               spawnFloatingText(b.x, b.y - 46, "JUDGEMENT!", "#fde047", 22);
@@ -8255,7 +8528,7 @@
               b.lungeParriable = true;
             } else if (mv === "minos_die") {
               // Aerial teleport directly above player & crushing DIE slam!
-              b.x = Math.max(70, Math.min(W - 70, p.x));
+              b.x = Math.max(rx0 + 70, Math.min(rx1 - 70, p.x));
               b.y = 95;
               spawnShockwave(b.x, b.y, 80, "#fde047", 5);
               spawnFloatingText(b.x, b.y - 36, "DIE!", "#ef4444", 24);
@@ -8329,7 +8602,7 @@
               if (Math.sin(bAng) > 0.05) {
                 const tFloor = (FLOOR_Y - (b.y + 8)) / Math.sin(bAng);
                 const fx = b.x + Math.cos(bAng) * tFloor;
-                if (fx > 0 && fx < W) {
+                if (fx > rx0 && fx < rx1) {
                   spawnShockwave(fx, FLOOR_Y - 4, 150, "#ef4444", 6);
                   spawnParticles(fx, FLOOR_Y - 6, "#fb923c", 20, 300, 340, 4.5);
                   if (Math.hypot(p.x - fx, p.y - FLOOR_Y) < 130) {
@@ -8406,7 +8679,7 @@
               SFX.boom();
               const count = b.phase >= 2 ? 6 : 4;
               for (let i = 0; i < count; i++) {
-                const targetX = 110 + (i / (count - 1)) * (W - 310) + (Math.random() - 0.5) * 45;
+                const targetX = rx0 + 110 + (i / (count - 1)) * (rW - 310) + (Math.random() - 0.5) * 45;
                 const vx = (targetX - b.x) / 1.25;
                 projectiles.push({
                   kind: "boss_mortar",
@@ -8427,7 +8700,7 @@
               SFX.blasterCharge();
               const strikes = b.phase >= 3 ? 5 : b.phase === 2 ? 4 : 3;
               for (let i = 0; i < strikes; i++) {
-                const sx = i === 0 ? Math.max(120, Math.min(W - 220, p.x)) : 120 + Math.random() * (W - 360);
+                const sx = i === 0 ? Math.max(rx0 + 120, Math.min(rx1 - 220, p.x)) : rx0 + 120 + Math.random() * (rW - 360);
                 hazardBeams.push({
                   kind: "sky_strike",
                   x1: sx,
@@ -8452,7 +8725,7 @@
           // Relentless boss movement between attacks
           if (b.bossId === "earthmover") {
             // Earthmover Defense Core stays anchored to the colossal Earthmover's upper torso/head
-            const targetX = (b.baseX || W - 170) + Math.sin(globalClock * 1.1) * 14;
+            const targetX = (b.baseX || rx1 - 170) + Math.sin(globalClock * 1.1) * 14;
             const targetY = (b.baseY || 190) + Math.cos(globalClock * 1.5) * 16;
             b.vx = (targetX - b.x) * 4.5;
             b.vy = (targetY - b.y) * 4.5;
@@ -8470,10 +8743,10 @@
 
             if (absDx < 235) {
               // Too close! Back off — or if cornered near a wall, vault over the player toward center!
-              const corneredLeft = b.x < 115 && awayDir < 0;
-              const corneredRight = b.x > W - 115 && awayDir > 0;
+              const corneredLeft = b.x < rx0 + 115 && awayDir < 0;
+              const corneredRight = b.x > rx1 - 115 && awayDir > 0;
               if (corneredLeft || corneredRight) {
-                desiredVx = Math.sign(W / 2 - b.x || 1) * b.speed * 1.08;
+                desiredVx = Math.sign(rMid - b.x || 1) * b.speed * 1.08;
                 if (b.onGround) {
                   b.vy = -685;
                   b.onGround = false;
@@ -8500,7 +8773,7 @@
             }
           } else if (b.flying) {
             const desiredY = 120 + Math.sin(globalClock * 3.0) * 52;
-            const desiredX = W / 2 + Math.cos(globalClock * 1.65) * 355;
+            const desiredX = rMid + Math.cos(globalClock * 1.65) * 355;
             b.vx += ((desiredX - b.x) * 3.2 - b.vx) * Math.min(1, 4.8 * dt);
             b.vy += ((desiredY - b.y) * 3.2 - b.vy) * Math.min(1, 4.8 * dt);
           } else {
@@ -8644,7 +8917,7 @@
           }
         }
 
-        b.x = Math.max(42, Math.min(W - 42, b.x));
+        b.x = Math.max(rx0 + 42, Math.min(rx1 - 42, b.x));
       }
 
       // =========================================================================
@@ -8677,7 +8950,8 @@
 
         // Keep player anchored to a moving platform when standing on it
         if (player && player.onGround && player.standingPlat) {
-          player.x = Math.max(20, Math.min(W - 20, player.x + player.standingPlat.dx));
+          const phb = worldRooms[currentRoomIndex] && worldRooms[currentRoomIndex].idx >= 1 ? getPlayerHorizontalBounds(worldRooms[currentRoomIndex]) : { minX: 20, maxX: W - 20 };
+          player.x = Math.max(phb.minX, Math.min(phb.maxX, player.x + player.standingPlat.dx));
           player.y += player.standingPlat.dy;
         }
         if (player) player.standingPlat = null;
@@ -8835,9 +9109,10 @@
             p.onGround = true;
             p.jumpsLeft = 2;
           }
-        } else if (hellevator) {
-          // Opening 5-Second Freefall Shaft OR Opening/Ending Hellevator Shop Chamber!
+        } else if (hellevator && hellevator.phase === "start") {
+          // OPENING HELLEVATOR (Physically sits directly above Room 1!)
           const hv = hellevator;
+          const hvFloor = hv.floorY;
           const minX = hv.roomLeft + p.w / 2 + 8;
           const maxX = hv.roomRight - p.w / 2 - 8;
           const minY = hv.ceilingY + p.h / 2 + 4;
@@ -8846,69 +9121,62 @@
             hv.freefallTimer = Math.max(0, hv.freefallTimer - dt);
             hv.freefallScroll += 1180 * dt;
 
-            // Player plummets at terminal velocity inside the crimson Hellevator shaft (can steer L/R!)
-            const sMinX = hv.freefallShaftLeft + p.w / 2 + 16;
-            const sMaxX = hv.freefallShaftRight - p.w / 2 - 16;
+            // Player plummets inside the 88px Freefall Shaft (exact size of Exit Hellevator!)
+            const sMinX = hv.freefallShaftLeft + p.w / 2 + 3;
+            const sMaxX = hv.freefallShaftRight - p.w / 2 - 3;
             p.x = Math.max(sMinX, Math.min(sMaxX, p.x));
-            p.y = H * 0.44 + Math.sin(globalClock * 5.8) * 9;
+            p.y = hv.ceilingY - 220 + Math.sin(globalClock * 5.8) * 7;
             p.vy = 0;
             p.onGround = false;
             p.sliding = false;
             p.slamming = false;
             p.jumpsLeft = 2;
 
-            // Subtle falling rumble & rushing upward wind sparks
             screenShake = Math.max(screenShake, 0.045);
-            if (Math.random() < 0.65) {
-              const rx = hv.freefallShaftLeft + 18 + Math.random() * (hv.freefallShaftRight - hv.freefallShaftLeft - 36);
+            if (Math.random() < 0.55) {
+              const rx = hv.freefallShaftLeft + 8 + Math.random() * (hv.freefallShaftRight - hv.freefallShaftLeft - 16);
               particles.push({
                 x: rx,
-                y: H + 12,
-                vx: (Math.random() - 0.5) * 35,
+                y: hv.ceilingY + 120,
+                vx: (Math.random() - 0.5) * 20,
                 vy: -(980 + Math.random() * 520),
                 color: Math.random() < 0.35 ? "#ef4444" : "#94a3b8",
-                size: 2 + Math.random() * 2.2,
+                size: 1.8 + Math.random() * 2.0,
                 grav: 0,
-                life: 0.65,
-                maxLife: 0.65,
+                life: 0.6,
+                maxLife: 0.6,
               });
             }
 
             if (hv.freefallTimer <= 0) {
-              // End 5s freefall -> Plunge out of the top 88px Entry Chute onto the Shop Chamber landing pad!
+              // Seamlessly plunge out of the exact same 88px Entry Chute onto the Opening Hellevator pad!
               hv.freefallActive = false;
               hv.entering = true;
               p.x = (hv.entryShaftLeft + hv.entryShaftRight) / 2;
-              p.y = -28;
+              p.y = hv.ceilingY - 84;
               p.vx = 0;
               p.vy = 720;
               p.onGround = false;
               p.dropInActive = true;
-              camera.zoom = 1.24;
-              camera.x = W / 2;
-              camera.y = 260;
               SFX.dash();
               showBanner(`${getCurrentLevel().code} // ${getCurrentLevel().name}`, "", 1.8);
             }
           } else if (hv.dropping) {
-            // Freefall down the Hellevator Shaft!
-            hv.dropTimer += dt;
+            // Physically drop straight down the 88px shaft directly into Room 1 (NO teleport!)
             const shaftCenter = (hv.shaftLeft + hv.shaftRight) / 2;
-            p.x += (shaftCenter - p.x) * Math.min(1, 10 * dt);
-            p.vy = Math.min(1350, p.vy + 1850 * dt);
+            p.x += (shaftCenter - p.x) * Math.min(1, 14 * dt);
+            p.vy = Math.min(1100, Math.max(p.vy, 540));
             p.onGround = false;
-            ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: hv.phase === "end" ? "#fde047" : "#ef4444", life: 0.16, maxLife: 0.16 });
-            if (hv.dropTimer >= hv.dropDuration) {
-              if (hv.phase === "start") {
-                loadCampaignRoom(hv.nextRoomIdx, false, true);
-              } else {
-                completeCurrentLevel();
-              }
+            p.dropInActive = true;
+            ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#ef4444", life: 0.16, maxLife: 0.16 });
+            if (p.y >= 18) {
+              hv.dropping = false;
+              chuteDropAnim = 1.4;
+              enterWorldRoom(1, true);
               return;
             }
           } else {
             if (hv.entering) {
-              // Keep falling straight down through the overhead entry chute
               const entryMid = (hv.entryShaftLeft + hv.entryShaftRight) / 2;
               if (p.y < hv.ceilingY + p.h / 2) {
                 p.x = entryMid;
@@ -8932,51 +9200,88 @@
 
             const overShaft = p.x > hv.shaftLeft + 8 && p.x < hv.shaftRight - 8;
             p.onGround = false;
-            if (!overShaft && p.y + p.h / 2 >= FLOOR_Y) {
-              p.y = FLOOR_Y - p.h / 2;
+            if (!overShaft && p.y + p.h / 2 >= hvFloor) {
+              p.y = hvFloor - p.h / 2;
               if (p.slamming) {
-                triggerGroundSlamImpact(p.x, FLOOR_Y);
+                triggerGroundSlamImpact(p.x, hvFloor);
               } else if (hv.entering || p.dropInActive) {
                 hv.entering = false;
                 p.dropInActive = false;
                 screenShake = Math.max(screenShake, 0.16);
                 playNoise(0.16, 0.22, 520);
                 playTone(135, 42, 0.18, "sawtooth", 0.14);
-                spawnShockwave(p.x, FLOOR_Y - 2, 78, "#94a3b8", 4);
-                spawnParticles(p.x, FLOOR_Y - 2, "#cbd5e1", 14, 210, 480, 3.2);
+                spawnShockwave(p.x, hvFloor - 2, 78, "#94a3b8", 4);
+                spawnParticles(p.x, hvFloor - 2, "#cbd5e1", 14, 210, 480, 3.2);
               }
               p.vy = 0;
               p.onGround = true;
               p.jumpsLeft = 2;
-            } else if (overShaft && p.y + p.h / 2 >= FLOOR_Y + 6) {
-              // Begin Hellevator Freefall!
+            } else if (overShaft && p.y + p.h / 2 >= hvFloor + 6) {
+              // Seamless drop straight through the 88px shaft into Room 1 below!
               hv.entering = false;
               hv.dropping = true;
               hv.dropTimer = 0;
               p.vx = 0;
-              p.vy = Math.max(p.vy, 460);
+              p.vy = Math.max(p.vy, 540);
               p.sliding = false;
               p.slamming = false;
-              playTone(340, 62, 0.45, "sawtooth", 0.16);
-              playNoise(0.36, 0.16, 950);
-              screenShake = 0.22;
-              spawnShockwave((hv.shaftLeft + hv.shaftRight) / 2, FLOOR_Y, 120, hv.phase === "end" ? "#fde047" : "#ef4444", 5);
+              p.dropInActive = true;
+              playTone(340, 62, 0.35, "sawtooth", 0.14);
+              playNoise(0.28, 0.14, 950);
+              screenShake = 0.18;
+              spawnShockwave((hv.shaftLeft + hv.shaftRight) / 2, hvFloor, 110, "#ef4444", 5);
             }
           }
+        } else if (hellevator && hellevator.phase === "end" && hellevator.dropping) {
+          // Dropping down the Ending Hellevator 88px Exit Shaft!
+          const hv = hellevator;
+          hv.dropTimer += dt;
+          const shaftCenter = (hv.shaftLeft + hv.shaftRight) / 2;
+          p.x += (shaftCenter - p.x) * Math.min(1, 10 * dt);
+          p.vy = Math.min(1350, p.vy + 1850 * dt);
+          p.onGround = false;
+          ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#fde047", life: 0.16, maxLife: 0.16 });
+          if (hv.dropTimer >= hv.dropDuration) {
+            completeCurrentLevel();
+            return;
+          }
         } else {
-          const worldW = walkArea ? walkArea.width : W;
-          const ceilingMinY = walkArea ? walkArea.ceilingY + p.h / 2 : 24;
+          // SEAMLESS CONTINUOUS HORIZONTAL WORLD (Hallways + Combat/Boss Arenas + Ending Hellevator!)
+          const curRm = worldRooms[currentRoomIndex];
+          const hb = getPlayerHorizontalBounds(curRm);
           if (p.dropInActive) {
             ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#ef4444", life: 0.16, maxLife: 0.16 });
           }
-          if (p.x < 20) {
-            p.x = 20;
+
+          // Upper doorway lintel check when crossing into a room with a lower ceiling (e.g., mechanical hallway or Ending Hellevator)
+          const rmAtNewX = getWorldRoomAtX(p.x);
+          if (
+            curRm &&
+            rmAtNewX &&
+            rmAtNewX.idx !== curRm.idx &&
+            rmAtNewX.ceilingY > 0 &&
+            p.y - p.h / 2 < rmAtNewX.ceilingY + 4
+          ) {
+            if (rmAtNewX.x0 >= curRm.x1) {
+              p.x = curRm.x1 - p.w / 2 - 4;
+            } else {
+              p.x = curRm.x0 + p.w / 2 + 4;
+            }
+            p.vx = 0;
             if (p.sliding) p.sliding = false;
           }
-          if (p.x > worldW - 20) {
-            p.x = worldW - 20;
+
+          if (p.x < hb.minX) {
+            p.x = hb.minX;
             if (p.sliding) p.sliding = false;
           }
+          if (p.x > hb.maxX) {
+            p.x = hb.maxX;
+            if (p.sliding) p.sliding = false;
+          }
+
+          const rmHere = getWorldRoomAtX(p.x) || curRm;
+          const ceilingMinY = rmHere && rmHere.ceilingY > 0 ? rmHere.ceilingY + p.h / 2 + 4 : 24;
           if (!p.dropInActive && p.y < ceilingMinY) {
             p.y = ceilingMinY;
             p.vy = Math.max(0, p.vy);
@@ -9029,8 +9334,30 @@
             }
           }
 
+          // Ending Hellevator 88px Exit Shaft Drop Trigger
+          const endHvRm = worldRooms[worldRooms.length - 1];
+          const overEndShaft =
+            endHvRm &&
+            endHvRm.kind === "hellevator_end" &&
+            p.x > endHvRm.shaftLeft + 8 &&
+            p.x < endHvRm.shaftRight - 8;
+
+          if (overEndShaft && p.y + p.h / 2 >= FLOOR_Y + 6) {
+            syncActiveRoomRefs(endHvRm);
+            endHvRm.dropping = true;
+            endHvRm.dropTimer = 0;
+            p.vx = 0;
+            p.vy = Math.max(p.vy, 460);
+            p.sliding = false;
+            p.slamming = false;
+            playTone(340, 62, 0.45, "sawtooth", 0.16);
+            playNoise(0.36, 0.16, 950);
+            screenShake = 0.22;
+            spawnShockwave((endHvRm.shaftLeft + endHvRm.shaftRight) / 2, FLOOR_Y, 120, "#fde047", 5);
+          }
+
           // Main Floor (+ Damaging Electrified / Scorched Hazard Floor Check around Earthmover!)
-          if (p.y + p.h / 2 >= FLOOR_Y) {
+          if (!overEndShaft && p.y + p.h / 2 >= FLOOR_Y) {
             p.y = FLOOR_Y - p.h / 2;
             if (p.slamming) {
               triggerGroundSlamImpact(p.x, FLOOR_Y);
@@ -9117,7 +9444,7 @@
           } else {
             sp.telegraph -= dt;
             if (sp.telegraph <= 0) {
-              materializeEnemy(sp.type, sp.x, sp.y);
+              materializeEnemy(sp.type, sp.x, sp.y, { roomX0: sp.roomX0, roomX1: sp.roomX1 });
               sp.done = true;
             }
           }
@@ -9508,7 +9835,7 @@
               e.airTime = e.onGround ? 0 : e.airTime + dt;
             }
 
-            e.x = Math.max(24, Math.min(W - 24, e.x));
+            e.x = Math.max((e.roomX0 || 0) + 24, Math.min((e.roomX1 || W) - 24, e.x));
             e.y = Math.max(28, e.y);
           }
 
@@ -9531,8 +9858,22 @@
           c.y += c.vy * dt;
           c.life -= dt;
 
-          const minCoinX = wave25 ? wave25.box.x + 12 : 24;
-          const maxCoinX = wave25 ? wave25.box.x + wave25.box.w - 12 : (walkArea ? walkArea.width : W) - 24;
+          const curCoinRm = worldRooms[currentRoomIndex];
+          const inStartHvCoin = Boolean(curCoinRm && curCoinRm.kind === "hellevator_start");
+          const minCoinX = wave25
+            ? wave25.box.x + 12
+            : inStartHvCoin
+              ? curCoinRm.roomLeft + 12
+              : curCoinRm && curCoinRm.locked
+                ? curCoinRm.x0 + 18
+                : 24;
+          const maxCoinX = wave25
+            ? wave25.box.x + wave25.box.w - 12
+            : inStartHvCoin
+              ? curCoinRm.roomRight - 12
+              : curCoinRm && curCoinRm.locked
+                ? curCoinRm.x1 - 18
+                : worldTotalWidth - 24;
           if (c.x < minCoinX) {
             c.x = minCoinX;
             c.vx = Math.abs(c.vx) * 0.75;
@@ -9541,7 +9882,11 @@
             c.vx = -Math.abs(c.vx) * 0.75;
           }
 
-          const coinFloor = wave25 ? wave25.box.y + wave25.box.h - 10 : FLOOR_Y - 4;
+          const coinFloor = wave25
+            ? wave25.box.y + wave25.box.h - 10
+            : inStartHvCoin
+              ? curCoinRm.floorY - 4
+              : FLOOR_Y - 4;
           if (c.y >= coinFloor || c.life <= 0) c.dead = true;
         });
         coins = coins.filter((c) => !c.dead);
@@ -9613,7 +9958,11 @@
         }
 
         // --- Update Projectiles ---
-        const projWorldW = walkArea ? walkArea.width : W;
+        const curProjRm = worldRooms[currentRoomIndex];
+        const inStartHvProj = Boolean(curProjRm && curProjRm.kind === "hellevator_start");
+        const projMinX = inStartHvProj ? curProjRm.roomLeft : curProjRm && curProjRm.locked ? curProjRm.x0 : 0;
+        const projWorldW = inStartHvProj ? curProjRm.roomRight : curProjRm && curProjRm.locked ? curProjRm.x1 : worldTotalWidth;
+        const projFloorY = inStartHvProj ? curProjRm.floorY : FLOOR_Y;
         projectiles.forEach((pr) => {
           if (pr.dead) return;
           if (pr.kind === "core" || pr.kind === "boss_mortar") {
@@ -9685,7 +10034,7 @@
                 return;
               }
             } else {
-              if (pr.x < pr.r + 8 || pr.x > projWorldW - pr.r - 8 || pr.y < pr.r + 8 || pr.y >= FLOOR_Y - pr.r) {
+              if (pr.x < projMinX + pr.r + 8 || pr.x > projWorldW - pr.r - 8 || pr.y < pr.r + 8 || pr.y >= FLOOR_Y - pr.r) {
                 pr.returning = true;
                 SFX.sawblade();
                 spawnParticles(pr.x, pr.y, "#fde047", 6, 160, 180, 2.5);
@@ -9700,8 +10049,8 @@
               spawnParticles(pr.x, pr.y, "#fb923c", 1, 110, 120, 3.2);
             }
             // Sawblades bounce off left, right, top & floor walls!
-            if (pr.x < pr.r + 6) {
-              pr.x = pr.r + 6;
+            if (pr.x < projMinX + pr.r + 6) {
+              pr.x = projMinX + pr.r + 6;
               pr.vx = Math.abs(pr.vx);
               pr.bounces--;
               SFX.sawblade();
@@ -9726,7 +10075,7 @@
               return;
             }
           } else {
-            if (pr.x < -30 || pr.x > projWorldW + 30 || pr.y < -30 || pr.life <= 0) {
+            if (pr.x < projMinX - 30 || pr.x > projWorldW + 30 || pr.y < -520 || pr.life <= 0) {
               if (pr.kind === "magnet_shot") {
                 const mx = Math.max(16, Math.min(projWorldW - 16, pr.x));
                 const my = Math.max(24, Math.min(FLOOR_Y - 10, pr.y));
@@ -9737,7 +10086,7 @@
               return;
             }
 
-            if (pr.y >= FLOOR_Y - pr.r) {
+            if (pr.y >= projFloorY - pr.r) {
               if (pr.kind === "magnet_shot") {
                 magnets.push({ x: pr.x, y: FLOOR_Y - 8, attachedEnemy: null, life: 7.0 });
                 if (magnets.length > 3) magnets.shift();
@@ -9919,94 +10268,129 @@
         });
         floatingTexts = floatingTexts.filter((ft) => ft.life > 0);
 
-        // --- Hellevator vs. Walking Area vs. Fighting Room Progression ---
-        if (hellevator) {
-          // Handled inside Hellevator physics block above
-        } else if (walkArea) {
-          // Mid-corridor Blood Refill Conduit (Shop is strictly in the Hellevator!)
-          if (!walkArea.terminalUsed && Math.abs(p.x - walkArea.terminalX) < 52) {
-            walkArea.terminalUsed = true;
+        // --- Seamless Continuous World Progression & Physical Blast Doors ---
+        // 1. Animate all rooms' physical blast doors smoothly
+        worldRooms.forEach((rm) => {
+          if (!rm) return;
+          if (rm.leftDoorAnim !== undefined) {
+            rm.leftDoorAnim += (rm.leftDoorTarget - rm.leftDoorAnim) * Math.min(1, 9.0 * dt);
+          }
+          if (rm.rightDoorAnim !== undefined) {
+            rm.rightDoorAnim += (rm.rightDoorTarget - rm.rightDoorAnim) * Math.min(1, 7.5 * dt);
+          }
+          // Mid-corridor Blood Refill Conduits (skipped in clean empty hallways)
+          if (rm.kind === "walk" && rm.hasTerminal && !rm.terminalUsed && currentRoomIndex >= 1 && Math.abs(p.x - rm.terminalX) < 52 && Math.abs(p.y - (FLOOR_Y - 40)) < 90) {
+            rm.terminalUsed = true;
             const beforeHp = p.hp;
             p.hp = Math.min(p.maxHp, p.hp + 25);
             p.stamina = p.maxStamina;
             p.coins = p.maxCoins;
             p.railCharge = 1.0;
             SFX.chime(2);
-            spawnShockwave(walkArea.terminalX, FLOOR_Y - 38, 72, "#38bdf8", 3.5);
+            spawnShockwave(rm.terminalX, FLOOR_Y - 38, 72, "#38bdf8", 3.5);
             spawnFloatingText(
-              walkArea.terminalX,
+              rm.terminalX,
               FLOOR_Y - 82,
               p.hp > beforeHp ? `+${Math.round(p.hp - beforeHp)} BLOOD REFILLED` : "SYSTEMS RECHARGED",
               "#4ade80",
               15
             );
           }
+        });
 
-          // Cross the glowing right Arena Gate -> Enter Fighting Room (camera zooms OUT to full level!)
-          if (p.x >= walkArea.exitX - 24 && p.y >= FLOOR_Y - 135) {
-            loadCampaignRoom(walkArea.nextRoomIdx, false);
-          }
-        } else {
-          // Fighting / Puzzle / Boss Room: check if cleared -> open right Exit Gate / Hellevator!
-          const roomFinished = puzzle
-            ? puzzle.solved
-            : spawners.length === 0 && enemies.length === 0;
-
-          if (roomFinished && !arenaExitOpen) {
-            openArenaExit();
+        // 2. Seamless room tracking along the horizontal strip (zero teleports!)
+        if (currentRoomIndex >= 1) {
+          const curRm = worldRooms[currentRoomIndex];
+          if (curRm && !curRm.locked) {
+            const rmAtP = getWorldRoomAtX(p.x);
+            if (rmAtP && rmAtP.idx !== currentRoomIndex) {
+              enterWorldRoom(rmAtP.idx, true);
+            }
           }
 
-          // Animate Exit Blast Door opening
-          const targetDoor = arenaExitOpen ? 1 : 0;
-          arenaDoorAnim += (targetDoor - arenaDoorAnim) * Math.min(1, 7.5 * dt);
-
-          // Step through the open Exit Gate -> Next Room or Ending Hellevator!
-          if (arenaExitOpen && p.x >= W - 64 && p.y >= FLOOR_Y - 125) {
-            loadCampaignRoom(currentRoomIndex + 1, false);
+          const activeRm = worldRooms[currentRoomIndex];
+          if (activeRm && (activeRm.kind === "combat" || activeRm.kind === "boss" || activeRm.kind === "puzzle")) {
+            // Trigger combat activation once V1 physically enters the arena!
+            if (!activeRm.activated && !activeRm.cleared && (p.x >= activeRm.x0 + 54 || (activeRm.hasDropChute && p.y > 40))) {
+              activateBattleRoom(activeRm);
+            }
+            // Check room clear -> physically slide right blast door open!
+            if (activeRm.locked) {
+              const roomFinished = puzzle
+                ? puzzle.solved
+                : spawners.length === 0 && enemies.length === 0;
+              if (roomFinished) {
+                openArenaExit();
+              }
+            }
+            arenaDoorAnim = activeRm.rightDoorAnim;
           }
         }
 
-        // --- Dynamic Camera: Zoom IN for Hellevator & Walking Area, Zoom OUT to Full Level in Fighting Room ---
-        const inWalkingArea = Boolean(walkArea);
-        const inHellevator = Boolean(hellevator);
-        const targetZoom = inHellevator
-          ? hellevator.freefallActive
-            ? 1.0
-            : hellevator.dropping
-              ? 1.48
+        // --- Dynamic Camera: Seamless Glide Across Opening Hellevator, Hallways, Arenas & Ending Hellevator! ---
+        const camRm = worldRooms[currentRoomIndex];
+        const inOpeningHv = Boolean(camRm && camRm.kind === "hellevator_start");
+        const inEndingHv = Boolean(camRm && camRm.kind === "hellevator_end");
+        const inWalkRm = Boolean(camRm && camRm.kind === "walk");
+
+        const targetZoom = inOpeningHv
+          ? camRm.freefallActive
+            ? 1.24
+            : camRm.dropping
+              ? 1.32
               : 1.24
-          : inWalkingArea
-            ? 1.65
-            : 1.0;
-        const zoomSpeed = inWalkingArea ? 5.2 : 4.8;
+          : inEndingHv
+            ? camRm.dropping
+              ? 1.44
+              : 1.24
+            : inWalkRm
+              ? 1.62
+              : 1.0;
+
+        const zoomSpeed = inWalkRm ? 5.2 : 5.0;
         camera.zoom += (targetZoom - camera.zoom) * Math.min(1, zoomSpeed * dt);
         if (Math.abs(camera.zoom - targetZoom) < 0.002) camera.zoom = targetZoom;
 
-        if (inHellevator && player) {
-          if (hellevator.freefallActive) {
-            camera.x = W / 2;
-            camera.y = H / 2;
-            camera.zoom = 1.0;
+        if (inOpeningHv && player) {
+          if (camRm.freefallActive) {
+            camera.x = (camRm.entryShaftLeft + camRm.entryShaftRight) / 2;
+            camera.y = camRm.ceilingY - 220;
+            camera.zoom = 1.24;
+          } else if (camRm.dropping) {
+            const targetCamX = (camRm.shaftLeft + camRm.shaftRight) / 2;
+            const targetCamY = player.y + 40;
+            camera.x += (targetCamX - camera.x) * Math.min(1, 9 * dt);
+            camera.y += (targetCamY - camera.y) * Math.min(1, 10 * dt);
           } else {
-            const targetCamX = hellevator.dropping ? (hellevator.shaftLeft + hellevator.shaftRight) / 2 : W / 2;
-            const targetCamY = hellevator.dropping ? Math.min(H - 120, Math.max(320, player.y)) : 352;
+            const targetCamX = camRm.terminalX;
+            const targetCamY = camRm.floorY - 180;
             camera.x += (targetCamX - camera.x) * Math.min(1, 8 * dt);
             camera.y += (targetCamY - camera.y) * Math.min(1, 8 * dt);
           }
-        } else if (inWalkingArea && player) {
-          const corridorW = walkArea.width;
-          const focusX = player.x + player.facing * 52;
+        } else if (inEndingHv && player) {
+          const targetCamX = camRm.dropping ? (camRm.shaftLeft + camRm.shaftRight) / 2 : camRm.terminalX;
+          const targetCamY = camRm.dropping ? Math.min(H - 90, Math.max(320, player.y)) : 352;
+          camera.x += (targetCamX - camera.x) * Math.min(1, 8 * dt);
+          camera.y += (targetCamY - camera.y) * Math.min(1, 8 * dt);
+        } else if (inWalkRm && player) {
+          const focusX = player.x + player.facing * 48;
           const focusY = player.y - 36;
           const halfW = (W / 2) / camera.zoom;
           const halfH = (H / 2) / camera.zoom;
-          const clampedX = Math.max(halfW, Math.min(corridorW - halfW, focusX));
+          const minCamX = camRm.idx === 1 ? camRm.x0 + halfW : camRm.x0 + 20;
+          const maxCamX = Math.min(camRm.x1 - 20, worldTotalWidth - halfW);
+          const clampedX =
+            minCamX <= maxCamX
+              ? Math.max(minCamX, Math.min(maxCamX, focusX))
+              : camRm.x0 + camRm.w / 2;
           const clampedY = Math.max(halfH, Math.min(H - halfH, focusY));
           camera.x += (clampedX - camera.x) * Math.min(1, 8.5 * dt);
           camera.y += (clampedY - camera.y) * Math.min(1, 8.5 * dt);
-        } else {
-          // Fighting Level: smoothly zoom out & center to reveal the FULL arena!
-          camera.x += (W / 2 - camera.x) * Math.min(1, 6.5 * dt);
-          camera.y += (H / 2 - camera.y) * Math.min(1, 6.5 * dt);
+        } else if (camRm) {
+          // Fighting / Boss / Puzzle Chamber: smoothly center & zoom out to reveal the FULL arena!
+          const targetCamX = camRm.x0 + camRm.w / 2;
+          camera.x += (targetCamX - camera.x) * Math.min(1, 7.0 * dt);
+          camera.y += (H / 2 - camera.y) * Math.min(1, 7.0 * dt);
         }
 
         updateHUD();
@@ -10130,26 +10514,12 @@
           ctx.translate((Math.random() - 0.5) * m, (Math.random() - 0.5) * m);
         }
 
-        const kind = getWaveKind(wave);
         const mp = currentMap || ARENA_MAPS[0];
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-        if (walkArea && walkArea.preset) {
-          bgGrad.addColorStop(0, walkArea.preset.skyTop);
-          bgGrad.addColorStop(0.65, walkArea.preset.skyMid);
-          bgGrad.addColorStop(1, walkArea.preset.skyBot);
-        } else if (kind === "puzzle") {
-          bgGrad.addColorStop(0, "#08121f");
-          bgGrad.addColorStop(0.65, "#0c1d30");
-          bgGrad.addColorStop(1, "#10283d");
-        } else {
-          bgGrad.addColorStop(0, mp.skyTop);
-          bgGrad.addColorStop(0.65, mp.skyMid);
-          bgGrad.addColorStop(1, mp.skyBot);
-        }
-        ctx.fillStyle = bgGrad;
+        // Pure solid black backdrop outside all physical rooms & Hellevator shafts
+        ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, W, H);
 
-        // Apply Dynamic Camera Transform (Zoomed-in follow in Walking Area, Full Level in Fighting Area)
+        // Apply Dynamic Camera Transform (Seamless zoom & pan across the entire continuous level!)
         ctx.save();
         if (camera.zoom > 1.001 || Math.abs(camera.x - W / 2) > 0.5 || Math.abs(camera.y - H / 2) > 0.5) {
           ctx.translate(W / 2, H / 2);
@@ -10157,76 +10527,162 @@
           ctx.translate(-camera.x, -camera.y);
         }
 
-        const worldW = walkArea ? walkArea.width : W;
+        const startHv = worldRooms[0];
+        const inStartFreefall = Boolean(startHv && startHv.kind === "hellevator_start" && startHv.freefallActive);
 
-        // Theme-Specific Background Architecture
-        if (hellevator) {
-          drawHellevatorChamber(mp);
-        } else if (walkArea) {
-          drawWalkingAreaBackdrop(mp);
-        } else if (outsideEarthmover) {
-          drawEarthmoverOutsideBackdrop();
-          drawArenaLayoutDetails(mp);
-        } else {
-          drawMapBackdrop(mp, kind);
-          drawArenaLayoutDetails(mp);
-        }
+        if (inStartFreefall) {
+          // 5-Second Freefall Shaft (Exact 88px Exit Hellevator width!)
+          drawHellevatorFreefall(startHv);
+        } else if (worldRooms.length > 0) {
+          const halfViewW = (W / 2) / camera.zoom + 160;
+          const halfViewH = (H / 2) / camera.zoom + 160;
+          const viewL = camera.x - halfViewW;
+          const viewR = camera.x + halfViewW;
+          const viewT = camera.y - halfViewH;
+          const viewB = camera.y + halfViewH;
 
-        // Arena / Corridor Grid Lines (omitted inside enclosed Hellevator shaft)
-        if (!hellevator) {
-          ctx.strokeStyle = walkArea && walkArea.preset ? walkArea.preset.grid : !walkArea && kind === "puzzle" ? "rgba(56, 189, 248, 0.1)" : mp.gridColor;
-          ctx.lineWidth = 1;
-          const gridTop = walkArea ? walkArea.ceilingY : 0;
-          for (let x = 0; x <= worldW; x += 48) {
-            ctx.beginPath();
-            ctx.moveTo(x, gridTop);
-            ctx.lineTo(x, FLOOR_Y);
-            ctx.stroke();
+          // Draw every visible room in one seamless continuous map!
+          for (let ri = 0; ri < worldRooms.length; ri++) {
+            const rm = worldRooms[ri];
+            if (!rm) continue;
+            if (rm.x1 < viewL || rm.x0 > viewR) continue;
+            const rmTop = rm.kind === "hellevator_start" ? rm.ceilingY - 180 : 0;
+            const rmBot = rm.kind === "hellevator_start" ? 260 : H + 160;
+            if (rmBot < viewT || rmTop > viewB) continue;
+
+            if (rm.kind === "hellevator_start" || rm.kind === "hellevator_end") {
+              drawHellevatorChamber(mp, rm);
+            } else if (rm.kind === "walk") {
+              ctx.save();
+              ctx.translate(rm.x0, 0);
+              ctx.beginPath();
+              ctx.rect(0, 0, rm.w, H);
+              ctx.clip();
+
+              const pr = rm.preset || HALLWAY_PRESETS.intake_duct;
+              const skyG = ctx.createLinearGradient(0, 0, 0, H);
+              skyG.addColorStop(0, pr.skyTop);
+              skyG.addColorStop(0.65, pr.skyMid);
+              skyG.addColorStop(1, pr.skyBot);
+              ctx.fillStyle = skyG;
+              ctx.fillRect(0, 0, rm.w, H);
+
+              drawWalkingAreaBackdrop(mp, rm);
+
+              ctx.strokeStyle = pr.grid;
+              ctx.lineWidth = 1;
+              for (let gx = 0; gx <= rm.w; gx += 48) {
+                ctx.beginPath();
+                ctx.moveTo(gx, rm.ceilingY);
+                ctx.lineTo(gx, FLOOR_Y);
+                ctx.stroke();
+              }
+              for (let gy = rm.ceilingY; gy <= FLOOR_Y; gy += 48) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(rm.w, gy);
+                ctx.stroke();
+              }
+
+              drawWalkingAreaForeground(mp, rm);
+              if (chuteDropAnim > 0 && rm.hasDropChute) {
+                drawOverheadDropChute(rm.localDropChuteX || 122, pr.isOutside ? 0 : rm.ceilingY);
+              }
+              ctx.restore();
+            } else if (wave25 && ri === currentRoomIndex) {
+              drawWave25Box();
+            } else {
+              // Combat, Boss, or Puzzle Chamber
+              ctx.save();
+              ctx.translate(rm.x0, 0);
+              ctx.beginPath();
+              ctx.rect(0, 0, rm.w, H);
+              ctx.clip();
+
+              const skyG = ctx.createLinearGradient(0, 0, 0, H);
+              if (rm.kind === "puzzle") {
+                skyG.addColorStop(0, "#08121f");
+                skyG.addColorStop(0.65, "#0c1d30");
+                skyG.addColorStop(1, "#10283d");
+              } else {
+                skyG.addColorStop(0, mp.skyTop);
+                skyG.addColorStop(0.65, mp.skyMid);
+                skyG.addColorStop(1, mp.skyBot);
+              }
+              ctx.fillStyle = skyG;
+              ctx.fillRect(0, 0, rm.w, H);
+
+              if (rm.outsideEarthmover) {
+                drawEarthmoverOutsideBackdrop();
+                drawArenaLayoutDetails(mp, rm.layout);
+              } else {
+                drawMapBackdrop(mp, rm.kind);
+                drawArenaLayoutDetails(mp, rm.layout);
+              }
+
+              // Arena Grid Lines
+              ctx.strokeStyle = rm.kind === "puzzle" ? "rgba(56, 189, 248, 0.1)" : mp.gridColor;
+              ctx.lineWidth = 1;
+              for (let gx = 0; gx <= rm.w; gx += 48) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, FLOOR_Y);
+                ctx.stroke();
+              }
+              for (let gy = 0; gy <= FLOOR_Y; gy += 48) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(rm.w, gy);
+                ctx.stroke();
+              }
+
+              // Main Floor
+              ctx.fillStyle = mp.floorColor;
+              ctx.fillRect(0, FLOOR_Y, rm.w, H - FLOOR_Y);
+              ctx.fillStyle = rm.kind === "puzzle" ? "#38bdf8" : rm.kind === "boss" ? "#ef4444" : mp.floorTrim;
+              ctx.fillRect(0, FLOOR_Y, rm.w, 3);
+              if (rm.localHazardFloorZones && rm.localHazardFloorZones.length > 0) {
+                drawHazardFloorZones(rm.w, rm.localHazardFloorZones);
+              }
+
+              // Platforms belonging to this room (rendered in local coordinates)
+              rm.platforms.forEach((pl) => {
+                const lx = pl.x - rm.x0;
+                ctx.fillStyle = mp.platFill;
+                ctx.fillRect(lx, pl.y, pl.w, pl.h);
+                ctx.fillStyle = pl.moveAxis ? "#facc15" : mp.platTrim;
+                ctx.fillRect(lx, pl.y, pl.w, 3);
+                if (pl.moveAxis) {
+                  ctx.fillStyle = "rgba(250, 204, 21, 0.65)";
+                  ctx.fillRect(lx + pl.w / 2 - 10, pl.y + 6, 20, 3);
+                }
+              });
+
+              // Physical Left & Right Blast Doors
+              drawArenaDoors(mp, rm);
+              if (chuteDropAnim > 0 && rm.hasDropChute) {
+                drawOverheadDropChute(rm.localDropChuteX, 0);
+              }
+              ctx.restore();
+            }
           }
-          for (let y = gridTop; y <= FLOOR_Y; y += 48) {
-            ctx.beginPath();
-            ctx.moveTo(0, y);
-            ctx.lineTo(worldW, y);
-            ctx.stroke();
-          }
-        }
-
-        if (hellevator) {
-          // Hellevator foreground floor & drop shaft rendered cleanly inside drawHellevatorChamber
-        } else if (walkArea) {
-          drawWalkingAreaForeground(mp);
-          if (chuteDropAnim > 0) drawOverheadDropChute(walkArea.dropChuteX || 122, walkArea.preset && walkArea.preset.isOutside ? 0 : walkArea.ceilingY);
-        } else if (wave25) {
-          drawWave25Box();
         } else {
-          // Main Floor
+          // Title screen static backdrop before level starts
+          const skyG = ctx.createLinearGradient(0, 0, 0, H);
+          skyG.addColorStop(0, mp.skyTop);
+          skyG.addColorStop(0.65, mp.skyMid);
+          skyG.addColorStop(1, mp.skyBot);
+          ctx.fillStyle = skyG;
+          ctx.fillRect(0, 0, W, H);
+          drawMapBackdrop(mp, "combat");
           ctx.fillStyle = mp.floorColor;
           ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
-          ctx.fillStyle = kind === "puzzle" ? "#38bdf8" : kind === "boss" ? "#ef4444" : mp.floorTrim;
+          ctx.fillStyle = mp.floorTrim;
           ctx.fillRect(0, FLOOR_Y, W, 3);
-          if (hazardFloorZones.length > 0) {
-            drawHazardFloorZones(W);
-          }
-
-          // Platforms (with subtle motion indicator arrows on moving platforms)
-          PLATFORMS.forEach((pl) => {
-            ctx.fillStyle = mp.platFill;
-            ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
-            ctx.fillStyle = pl.moveAxis ? "#facc15" : mp.platTrim;
-            ctx.fillRect(pl.x, pl.y, pl.w, 3);
-            if (pl.moveAxis) {
-              ctx.fillStyle = "rgba(250, 204, 21, 0.65)";
-              ctx.fillRect(pl.x + pl.w / 2 - 10, pl.y + 6, 20, 3);
-            }
-          });
-
-          // Fighting Level Entrance & Exit Blast Doors
-          drawArenaDoors(mp);
-          if (chuteDropAnim > 0) drawOverheadDropChute(outsideEarthmover ? 66 : 96, 0);
         }
 
         // Green Whiplash Hookpoint Orbs
-        drawHookpoints();
+        if (!inStartFreefall) drawHookpoints();
 
         // Puzzle Arena Elements
         if (puzzle) drawPuzzleElements();
@@ -10523,11 +10979,11 @@
         ctx.restore();
       }
 
-      function drawWalkingAreaBackdrop(mp) {
-        if (!walkArea) return;
-        const pr = walkArea.preset || HALLWAY_PRESETS.intake_duct;
-        const cw = walkArea.width;
-        const ceilY = walkArea.ceilingY;
+      function drawWalkingAreaBackdrop(mp, wa = walkArea) {
+        if (!wa) return;
+        const pr = wa.preset || HALLWAY_PRESETS.intake_duct;
+        const cw = wa.width;
+        const ceilY = wa.ceilingY;
         const step = pr.bayStep || 210;
         ctx.save();
 
@@ -10807,22 +11263,36 @@
 
         // Pure Black Excess Space above Ceiling (cut open at 88px Overhead Drop Chute matching landing pad!)
         ctx.fillStyle = "#000000";
-        if (walkArea.hasDropChute) {
-          const cLeft = (walkArea.dropChuteX || 122) - 44;
-          const cRight = (walkArea.dropChuteX || 122) + 44;
+        if (wa.hasDropChute) {
+          const cLeft = (wa.localDropChuteX || 122) - 44;
+          const cRight = (wa.localDropChuteX || 122) + 44;
+          const cW = cRight - cLeft;
           ctx.fillRect(0, 0, cLeft, ceilY);
           ctx.fillRect(cRight, 0, cw - cRight, ceilY);
           ctx.fillStyle = pr.trim;
           ctx.fillRect(0, ceilY - 3, cLeft, 3);
           ctx.fillRect(cRight, ceilY - 3, cw - cRight, 3);
 
-          // Permanent open Hellevator Drop Chute tube in the ceiling
-          const shaftG = ctx.createLinearGradient(0, 0, 0, ceilY + 90);
-          shaftG.addColorStop(0, "#050204");
-          shaftG.addColorStop(0.55, "#26090e");
+          // Permanent open Hellevator Drop Chute tube directly connecting from Opening Hellevator above!
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(cLeft, 0, cW, ceilY);
+          ctx.clip();
+          if (HELLEVATOR_BG_IMG.complete && HELLEVATOR_BG_IMG.naturalWidth > 0) {
+            const cOff = -((globalClock * 180) % cW);
+            for (let ty = cOff; ty < ceilY + cW; ty += cW) {
+              ctx.drawImage(HELLEVATOR_BG_IMG, cLeft, ty, cW, cW);
+            }
+          } else {
+            ctx.fillStyle = "#1c070a";
+            ctx.fillRect(cLeft, 0, cW, ceilY);
+          }
+          ctx.restore();
+          const shaftG = ctx.createLinearGradient(0, ceilY, 0, ceilY + 80);
+          shaftG.addColorStop(0, "rgba(185, 28, 28, 0.25)");
           shaftG.addColorStop(1, "rgba(239, 68, 68, 0)");
           ctx.fillStyle = shaftG;
-          ctx.fillRect(cLeft, 0, cRight - cLeft, ceilY + 90);
+          ctx.fillRect(cLeft, ceilY, cW, 80);
 
           ctx.strokeStyle = "rgba(248, 113, 113, 0.45)";
           ctx.lineWidth = 2.5;
@@ -10879,11 +11349,11 @@
         ctx.restore();
       }
 
-      function drawWalkingAreaForeground(mp) {
-        if (!walkArea) return;
-        const pr = walkArea.preset || HALLWAY_PRESETS.intake_duct;
-        const cw = walkArea.width;
-        const info = getUpcomingRoomInfo(walkArea.nextRoomIdx);
+      function drawWalkingAreaForeground(mp, wa = walkArea) {
+        if (!wa) return;
+        const pr = wa.preset || HALLWAY_PRESETS.intake_duct;
+        const cw = wa.width;
+        const info = getUpcomingRoomInfo(wa.nextRoomIdx);
         const pulse = 0.55 + Math.sin(globalClock * 4.5) * 0.25;
         ctx.save();
 
@@ -10898,8 +11368,8 @@
         for (let fx = 24; fx < cw; fx += 44) {
           ctx.fillRect(fx, FLOOR_Y + 6, 22, 6);
         }
-        if (hazardFloorZones.length > 0) {
-          drawHazardFloorZones(cw);
+        if (wa.localHazardFloorZones && wa.localHazardFloorZones.length > 0) {
+          drawHazardFloorZones(cw, wa.localHazardFloorZones);
         }
 
         // Muted industrial stencil floor guide arrows
@@ -10915,7 +11385,7 @@
         }
 
         // Steel catwalk traversal ledges inside corridor
-        walkArea.platforms.forEach((pl) => {
+        (wa.localPlatforms || wa.platforms).forEach((pl) => {
           ctx.fillStyle = "#22252c";
           ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
           ctx.fillStyle = "#525866";
@@ -10931,50 +11401,55 @@
           ctx.stroke();
         });
 
-        // Left Wall: Solid bolted steel bulkhead when player dropped in from Overhead Chute (NO left door!)
-        if (!walkArea.hasDropChute) {
-          ctx.fillStyle = "#181a20";
-          ctx.fillRect(0, FLOOR_Y - 124, 34, 124);
-          ctx.strokeStyle = "#3f444f";
-          ctx.lineWidth = 2.5;
-          ctx.strokeRect(0, FLOOR_Y - 124, 34, 124);
-          ctx.fillStyle = "#991b1b";
-          ctx.fillRect(26, FLOOR_Y - 106, 5, 16);
+        // Left Wall: Solid bolted steel bulkhead when player dropped in from Overhead Chute (open archway if connected from previous room!)
+        if (!wa.hasDropChute) {
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(0, FLOOR_Y - 122, 16, 122);
         } else {
           ctx.fillStyle = "#111318";
-          ctx.fillRect(0, pr.isOutside ? FLOOR_Y - 68 : walkArea.ceilingY, 16, pr.isOutside ? 68 : FLOOR_Y - walkArea.ceilingY);
+          ctx.fillRect(0, pr.isOutside ? FLOOR_Y - 68 : wa.ceilingY, 16, pr.isOutside ? 68 : FLOOR_Y - wa.ceilingY);
           ctx.fillStyle = "#2b303a";
-          ctx.fillRect(14, pr.isOutside ? FLOOR_Y - 68 : walkArea.ceilingY, 3, pr.isOutside ? 68 : FLOOR_Y - walkArea.ceilingY);
+          ctx.fillRect(14, pr.isOutside ? FLOOR_Y - 68 : wa.ceilingY, 3, pr.isOutside ? 68 : FLOOR_Y - wa.ceilingY);
         }
 
-        // Mid-Corridor HELL TERMINAL / Cold Metal Vending-Style Kiosk
-        const tx = walkArea.terminalX;
-        ctx.fillStyle = "#1b1e24";
-        ctx.fillRect(tx - 32, FLOOR_Y - 86, 64, 86);
-        ctx.strokeStyle = walkArea.terminalUsed ? "#4ade80" : "#64748b";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(tx - 32, FLOOR_Y - 86, 64, 86);
+        // Mid-Corridor Blood Refill Conduit (omitted in clean empty connecting hallways)
+        if (wa.hasTerminal) {
+          const tx = wa.localTerminalX !== undefined ? wa.localTerminalX : wa.terminalX;
+          ctx.fillStyle = "#1b1e24";
+          ctx.fillRect(tx - 32, FLOOR_Y - 86, 64, 86);
+          ctx.strokeStyle = wa.terminalUsed ? "#4ade80" : "#64748b";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(tx - 32, FLOOR_Y - 86, 64, 86);
 
-        // Monochromatic Blood Conduit Gauge (Shop is strictly at Hellevator Terminal!)
-        ctx.fillStyle = walkArea.terminalUsed ? "rgba(34, 197, 94, 0.2)" : "rgba(220, 38, 38, 0.24)";
-        ctx.fillRect(tx - 25, FLOOR_Y - 78, 50, 34);
-        ctx.fillStyle = walkArea.terminalUsed ? "#86efac" : "#fca5a5";
-        ctx.font = '900 9.5px "Courier New", monospace';
-        ctx.textAlign = "center";
-        ctx.fillText(walkArea.terminalUsed ? "EMPTY" : "+25 HP", tx, FLOOR_Y - 58);
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = '800 8.5px "Courier New", monospace';
-        ctx.fillText("BLOOD CONDUIT", tx, FLOOR_Y - 95);
+          ctx.fillStyle = wa.terminalUsed ? "rgba(34, 197, 94, 0.2)" : "rgba(220, 38, 38, 0.24)";
+          ctx.fillRect(tx - 25, FLOOR_Y - 78, 50, 34);
+          ctx.fillStyle = wa.terminalUsed ? "#86efac" : "#fca5a5";
+          ctx.font = '900 9.5px "Courier New", monospace';
+          ctx.textAlign = "center";
+          ctx.fillText(wa.terminalUsed ? "EMPTY" : "+25 HP", tx, FLOOR_Y - 58);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = '800 8.5px "Courier New", monospace';
+          ctx.fillText("BLOOD CONDUIT", tx, FLOOR_Y - 95);
+        }
 
-        // Right-End Heavy Mechanical Blast Gate (leads into the zoomed-out Fighting Room)
-        const gx = walkArea.exitX;
+        // Right-End Heavy Mechanical Blast Gate (opens directly into next Fighting Room or Ending Hellevator!)
+        const gx = wa.exitX;
         const gateW = 64;
         const gateH = 122;
-        const gateTint = info.kind === "boss" ? "#dc2626" : "#94a3b8";
+        const isExitHv = info.kind === "exit";
+        const isBossNext = info.kind === "boss";
+        const gateTint = isExitHv ? "#facc15" : isBossNext ? "#dc2626" : "#94a3b8";
         const gateGrad = ctx.createLinearGradient(gx - 20, 0, gx + gateW, 0);
         gateGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
-        gateGrad.addColorStop(0.55, info.kind === "boss" ? "rgba(185, 28, 28, 0.24)" : "rgba(148, 163, 184, 0.14)");
-        gateGrad.addColorStop(1, info.kind === "boss" ? "rgba(220, 38, 38, 0.55)" : "rgba(203, 213, 225, 0.35)");
+        gateGrad.addColorStop(
+          0.55,
+          isExitHv ? "rgba(250, 204, 21, 0.2)" : isBossNext ? "rgba(185, 28, 28, 0.24)" : "rgba(148, 163, 184, 0.14)"
+        );
+        gateGrad.addColorStop(
+          1,
+          isExitHv ? "rgba(250, 204, 21, 0.45)" : isBossNext ? "rgba(220, 38, 38, 0.55)" : "rgba(203, 213, 225, 0.35)"
+        );
         ctx.fillStyle = gateGrad;
         ctx.fillRect(gx - 20, FLOOR_Y - gateH, gateW + 20, gateH);
 
@@ -10986,7 +11461,7 @@
         // Caution stripes on gate lintel
         ctx.fillStyle = "#181a20";
         ctx.fillRect(gx - 4, FLOOR_Y - gateH - 12, gateW + 8, 12);
-        ctx.fillStyle = info.kind === "boss" ? "#dc2626" : "#a1a1aa";
+        ctx.fillStyle = isExitHv ? "#facc15" : isBossNext ? "#dc2626" : "#a1a1aa";
         for (let sx = gx; sx < gx + gateW - 4; sx += 14) {
           ctx.fillRect(sx, FLOOR_Y - gateH - 10, 7, 8);
         }
@@ -10999,79 +11474,90 @@
         ctx.strokeStyle = gateTint;
         ctx.lineWidth = 1.8;
         ctx.stroke();
-        ctx.fillStyle = info.kind === "boss" ? "#fca5a5" : "#e2e8f0";
+        ctx.fillStyle = isExitHv ? "#fef08a" : isBossNext ? "#fca5a5" : "#e2e8f0";
         ctx.font = '800 11px "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText(info.kind === "boss" ? "⚠ BOSS CHAMBER →" : "ENTER CHAMBER →", gx - 19, FLOOR_Y - gateH - 28);
+        ctx.fillText(
+          isExitHv ? "HELLEVATOR →" : isBossNext ? "⚠ BOSS CHAMBER →" : "ENTER CHAMBER →",
+          gx - 19,
+          FLOOR_Y - gateH - 28
+        );
 
         ctx.restore();
       }
 
-      function drawArenaDoors(mp) {
+      function drawArenaDoors(mp, rm = null) {
         ctx.save();
-        // Left Entrance Blast Door (hidden when player dropped in from Overhead Hellevator Chute!)
-        if (!roomHasDropChute) {
-          ctx.fillStyle = "#1b1b24";
-          ctx.fillRect(0, FLOOR_Y - 108, 18, 108);
-          ctx.strokeStyle = "#3f3f46";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(0, FLOOR_Y - 108, 18, 108);
-        } else {
-          const cx = outsideEarthmover ? 66 : 96;
-          ctx.fillStyle = "rgba(18, 6, 9, 0.72)";
-          ctx.fillRect(cx - 42, 0, 84, 24);
-          ctx.strokeStyle = "#525866";
-          ctx.lineWidth = 3;
-          ctx.strokeRect(cx - 42, 0, 84, 18);
-          ctx.fillStyle = "#facc15";
-          ctx.fillRect(cx - 48, 12, 8, 5);
-          ctx.fillRect(cx + 40, 12, 8, 5);
-        }
-
-        // Right Exit Blast Door (Locked Red during fight -> Opens Glowing Green when cleared!)
-        const doorW = 42;
-        const doorH = 116;
-        const dx = W - doorW;
+        const hasChute = rm ? rm.hasDropChute : roomHasDropChute;
+        const leftOpen = rm ? rm.leftDoorAnim : 0;
+        const rightOpen = rm ? rm.rightDoorAnim : arenaDoorAnim;
+        const rightCleared = rm ? rm.cleared : arenaExitOpen;
+        const doorW = 24;
+        const doorH = 122;
         const dy = FLOOR_Y - doorH;
 
-        if (arenaDoorAnim > 0.02) {
-          const pulse = 0.65 + Math.sin(globalClock * 7) * 0.35;
-          const glow = ctx.createLinearGradient(dx - 34, 0, W, 0);
-          glow.addColorStop(0, "rgba(74, 222, 128, 0)");
-          glow.addColorStop(1, `rgba(74, 222, 128, ${0.42 * arenaDoorAnim})`);
-          ctx.fillStyle = glow;
-          ctx.fillRect(dx - 34, dy, doorW + 34, doorH);
-
-          // Open doorway interior
-          ctx.fillStyle = "#052e16";
-          ctx.fillRect(dx, dy, doorW, doorH);
-          ctx.fillStyle = `rgba(134, 239, 172, ${0.32 + pulse * 0.25})`;
-          ctx.fillRect(dx + 8, dy + 6, doorW - 12, doorH - 12);
+        // Left Physical Entrance Blast Door (slams shut when battle activates, or hidden if overhead drop chute!)
+        if (!hasChute) {
+          const lShutterH = Math.max(0, doorH * (1 - leftOpen));
+          if (lShutterH > 1) {
+            ctx.fillStyle = "#1b1b24";
+            ctx.fillRect(0, dy, 18, lShutterH);
+            ctx.fillStyle = rm && rm.locked ? "#ef4444" : "#4ade80";
+            ctx.fillRect(3, dy + lShutterH - 8, 12, 4);
+          }
+          ctx.strokeStyle = rm && rm.locked ? "#ef4444" : "#4ade80";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(0, dy, 18, doorH);
+        } else {
+          const cx = rm ? rm.localDropChuteX : outsideEarthmover ? 66 : 96;
+          ctx.fillStyle = "rgba(18, 6, 9, 0.72)";
+          ctx.fillRect(cx - 44, 0, 88, 22);
+          ctx.strokeStyle = "#525866";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(cx - 44, 0, 88, 16);
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(cx - 50, 10, 8, 5);
+          ctx.fillRect(cx + 42, 10, 8, 5);
         }
 
-        // Sliding steel blast shutter (retracts upward as arenaDoorAnim -> 1)
-        const shutterH = Math.max(0, doorH * (1 - arenaDoorAnim));
+        // Right Physical Exit Blast Door (Locked Red during fight -> Slides up transparently to reveal next room!)
+        const dx = W - doorW;
+        if (rightOpen > 0.05) {
+          const glow = ctx.createLinearGradient(dx - 34, 0, W, 0);
+          glow.addColorStop(0, "rgba(74, 222, 128, 0)");
+          glow.addColorStop(1, `rgba(74, 222, 128, ${0.28 * rightOpen})`);
+          ctx.fillStyle = glow;
+          ctx.fillRect(dx - 34, dy, doorW + 34, doorH);
+        }
+
+        // Sliding steel blast shutter (retracts upward as rightOpen -> 1, revealing the actual next room beyond!)
+        const shutterH = Math.max(0, doorH * (1 - rightOpen));
         if (shutterH > 1) {
           ctx.fillStyle = "#1c1c24";
           ctx.fillRect(dx, dy, doorW, shutterH);
-          ctx.fillStyle = arenaExitOpen ? "#4ade80" : "#ef4444";
+          ctx.fillStyle = rightCleared ? "#4ade80" : "#ef4444";
           ctx.fillRect(dx + 4, dy + shutterH - 8, doorW - 8, 4);
         }
 
-        ctx.strokeStyle = arenaExitOpen ? "#4ade80" : "#52525b";
+        ctx.strokeStyle = rightCleared ? "#4ade80" : "#52525b";
         ctx.lineWidth = 3;
         ctx.strokeRect(dx, dy, doorW, doorH);
 
-        if (arenaExitOpen) {
+        if (rightCleared && rm && rm.idx === currentRoomIndex) {
           const bob = Math.sin(globalClock * 7) * 5;
+          const nextRm = worldRooms[rm.idx + 1];
+          const afterNextRm = worldRooms[rm.idx + 2];
+          const isHellevator = Boolean(
+            (nextRm && nextRm.kind === "hellevator_end") ||
+              (nextRm && nextRm.kind === "walk" && afterNextRm && afterNextRm.kind === "hellevator_end")
+          );
           ctx.fillStyle = "rgba(5, 46, 22, 0.9)";
           ctx.beginPath();
           ctx.roundRect(W - 124, dy - 38 + bob, 114, 28, 7);
           ctx.fill();
-          ctx.strokeStyle = "#4ade80";
+          ctx.strokeStyle = isHellevator ? "#fde047" : "#4ade80";
           ctx.lineWidth = 2;
           ctx.stroke();
-          const isHellevator = isFinalRoomOfLevel();
           ctx.fillStyle = isHellevator ? "#fde047" : "#86efac";
           ctx.font = '900 12px "Segoe UI", sans-serif';
           ctx.textAlign = "center";
@@ -11091,142 +11577,121 @@
         ctx.restore();
       }
 
-      function drawHellevatorChamber(mp) {
-        if (!hellevator) return;
-        const hv = hellevator;
+      function drawHellevatorFreefall(hv) {
+        if (!hv) return;
+        const lvl = getCurrentLevel();
+        const hasImg = Boolean(HELLEVATOR_BG_IMG.complete && HELLEVATOR_BG_IMG.naturalWidth > 0);
+        const sL = hv.freefallShaftLeft;
+        const sR = hv.freefallShaftRight;
+        const sW = sR - sL; // EXACT 88px — identical to the Exit Hellevator shaft width!
+        const sMid = (sL + sR) / 2;
+        const topY = camera.y - H;
+        const botY = camera.y + H;
+        const spanH = botY - topY;
+
+        ctx.save();
+        // Clip strictly to the 88px vertical shaft (everything outside is pure #000000 black!)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sL, topY, sW, spanH);
+        ctx.clip();
+
+        if (hasImg) {
+          const tileH = sW;
+          const offsetY = -(hv.freefallScroll % tileH);
+          for (let ty = topY + offsetY - tileH; ty < botY + tileH; ty += tileH) {
+            ctx.drawImage(HELLEVATOR_BG_IMG, sL, ty, sW, tileH);
+          }
+        } else {
+          ctx.fillStyle = "#1a0707";
+          ctx.fillRect(sL, topY, sW, spanH);
+        }
+
+        // High-speed rushing upward wind streaks inside the 88px shaft
+        ctx.strokeStyle = "rgba(255, 220, 220, 0.28)";
+        ctx.lineWidth = 1.8;
+        for (let i = 0; i < 8; i++) {
+          const lx = sL + 10 + ((i * 29) % Math.max(12, sW - 20));
+          const len = 28 + (i % 3) * 16;
+          const ly = botY - (((hv.freefallScroll * (1.25 + (i % 3) * 0.2) + i * 113) % (spanH + 100)) - 50);
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.lineTo(lx, ly + len);
+          ctx.stroke();
+        }
+
+        // Inner shaft edge shading
+        const sideVig = ctx.createLinearGradient(sL, 0, sR, 0);
+        sideVig.addColorStop(0, "rgba(0, 0, 0, 0.62)");
+        sideVig.addColorStop(0.18, "rgba(0, 0, 0, 0)");
+        sideVig.addColorStop(0.82, "rgba(0, 0, 0, 0)");
+        sideVig.addColorStop(1, "rgba(0, 0, 0, 0.62)");
+        ctx.fillStyle = sideVig;
+        ctx.fillRect(sL, topY, sW, spanH);
+        ctx.restore();
+
+        // Steel guide rails bordering the 88px freefall shaft against the black void
+        ctx.fillStyle = "#160707";
+        ctx.fillRect(sL - 8, topY, 8, spanH);
+        ctx.fillRect(sR, topY, 8, spanH);
+        ctx.strokeStyle = "#525866";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(sL, topY);
+        ctx.lineTo(sL, botY);
+        ctx.moveTo(sR, topY);
+        ctx.lineTo(sR, botY);
+        ctx.stroke();
+
+        // Minimal top descent badge above V1
+        const badgeY = camera.y - (H / 2) / camera.zoom + 16;
+        ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+        ctx.beginPath();
+        ctx.roundRect(sMid - 102, badgeY, 204, 38, 7);
+        ctx.fill();
+        ctx.strokeStyle = "#7f1d1d";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.font = '900 11px "Courier New", monospace';
+        ctx.fillStyle = "#fca5a5";
+        ctx.fillText(`${lvl.code} // ${lvl.name}`, sMid, badgeY + 15);
+        ctx.font = '800 10px "Courier New", monospace';
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(`▼ FREEFALL  ${hv.freefallTimer.toFixed(1)}s ▼`, sMid, badgeY + 30);
+
+        // Gentle fade-in at the start of the 5s drop
+        const elapsed = hv.freefallDuration - hv.freefallTimer;
+        if (elapsed < 0.25) {
+          ctx.fillStyle = `rgba(0, 0, 0, ${1 - elapsed / 0.25})`;
+          ctx.fillRect(camera.x - W, camera.y - H, W * 2, H * 2);
+        }
+
+        ctx.restore();
+      }
+
+      function drawHellevatorChamber(mp, hv = hellevator) {
+        if (!hv) return;
         const lvl = getCurrentLevel();
         const isEnd = hv.phase === "end";
         const isStart = !isEnd;
         const training = isTrainingLevel();
-        const nearTerm = isPlayerAtHellevatorTerminal();
+        const nearTerm = hellevator === hv && isPlayerAtHellevatorTerminal();
+        const hvFloor = hv.floorY !== undefined ? hv.floorY : FLOOR_Y;
         const shaftMid = (hv.shaftLeft + hv.shaftRight) / 2;
-        const shaftW = hv.shaftRight - hv.shaftLeft; // Exact 88px landing pad width!
+        const shaftW = hv.shaftRight - hv.shaftLeft; // Exact 88px drop shaft!
         const hasImg = Boolean(HELLEVATOR_BG_IMG.complete && HELLEVATOR_BG_IMG.naturalWidth > 0);
+        const roomW = hv.roomRight - hv.roomLeft;
+        const roomH = hvFloor - hv.ceilingY;
 
         ctx.save();
 
-        // Pure solid black for ALL excess space
-        ctx.fillStyle = "#000000";
-        ctx.fillRect(-400, -400, W + 800, H + 800);
-
-        // =====================================================================
-        // PHASE A: 5-SECOND HELLEVATOR FREEFALL SHAFT (Before Shop Chamber!)
-        // =====================================================================
-        if (hv.freefallActive) {
-          const sL = hv.freefallShaftLeft;
-          const sR = hv.freefallShaftRight;
-          const sW = sR - sL;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(sL, 0, sW, H);
-          ctx.clip();
-
-          // Seamless vertical scrolling Hellevator shaft image!
-          if (hasImg) {
-            const tileH = sW;
-            const offsetY = -(hv.freefallScroll % tileH);
-            for (let ty = offsetY; ty < H + tileH; ty += tileH) {
-              ctx.drawImage(HELLEVATOR_BG_IMG, sL, ty, sW, tileH);
-            }
-          } else {
-            ctx.fillStyle = "#1a0707";
-            ctx.fillRect(sL, 0, sW, H);
-          }
-
-          // High-speed rushing upward wind streaks
-          ctx.strokeStyle = "rgba(255, 220, 220, 0.24)";
-          ctx.lineWidth = 2;
-          for (let i = 0; i < 14; i++) {
-            const lx = sL + 22 + ((i * 53) % (sW - 44));
-            const len = 34 + (i % 4) * 18;
-            const ly = H - (((hv.freefallScroll * (1.25 + (i % 3) * 0.25) + i * 97) % (H + 140)) - 70);
-            ctx.beginPath();
-            ctx.moveTo(lx, ly);
-            ctx.lineTo(lx, ly + len);
-            ctx.stroke();
-          }
-
-          // Deep side wall inner shadow vignette
-          const sideVig = ctx.createLinearGradient(sL, 0, sR, 0);
-          sideVig.addColorStop(0, "rgba(0, 0, 0, 0.72)");
-          sideVig.addColorStop(0.14, "rgba(0, 0, 0, 0)");
-          sideVig.addColorStop(0.86, "rgba(0, 0, 0, 0)");
-          sideVig.addColorStop(1, "rgba(0, 0, 0, 0.72)");
-          ctx.fillStyle = sideVig;
-          ctx.fillRect(sL, 0, sW, H);
-
-          // Top & bottom abyss vignette
-          const topFade = ctx.createLinearGradient(0, 0, 0, 110);
-          topFade.addColorStop(0, "rgba(0, 0, 0, 0.78)");
-          topFade.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = topFade;
-          ctx.fillRect(sL, 0, sW, 110);
-
-          const botFade = ctx.createLinearGradient(0, H - 120, 0, H);
-          botFade.addColorStop(0, "rgba(0, 0, 0, 0)");
-          botFade.addColorStop(1, "rgba(0, 0, 0, 0.85)");
-          ctx.fillStyle = botFade;
-          ctx.fillRect(sL, H - 120, sW, 120);
-
-          ctx.restore();
-
-          // Thick steel side rails bordering the shaft against the black void
-          ctx.fillStyle = "#160707";
-          ctx.fillRect(sL - 10, 0, 10, H);
-          ctx.fillRect(sR, 0, 10, H);
-          ctx.strokeStyle = "#4c1313";
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(sL, 0);
-          ctx.lineTo(sL, H);
-          ctx.moveTo(sR, 0);
-          ctx.lineTo(sR, H);
-          ctx.stroke();
-
-          // Minimal top descent indicator (Level Code + Timer)
-          ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
-          ctx.beginPath();
-          ctx.roundRect(W / 2 - 120, 18, 240, 44, 8);
-          ctx.fill();
-          ctx.strokeStyle = "#7f1d1d";
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-          ctx.textAlign = "center";
-          ctx.font = '900 13px "Courier New", monospace';
-          ctx.fillStyle = "#fca5a5";
-          ctx.fillText(`${lvl.code} // ${lvl.name}`, W / 2, 36);
-          ctx.font = '800 11px "Courier New", monospace';
-          ctx.fillStyle = "#fde047";
-          ctx.fillText(`▼ FREEFALLING  ${hv.freefallTimer.toFixed(1)}s ▼`, W / 2, 53);
-
-          // Smooth fade-in on start & fade-out right before plunging into Shop Chamber
-          const elapsed = hv.freefallDuration - hv.freefallTimer;
-          if (elapsed < 0.25) {
-            ctx.fillStyle = `rgba(0, 0, 0, ${1 - elapsed / 0.25})`;
-            ctx.fillRect(-400, -400, W + 800, H + 800);
-          } else if (hv.freefallTimer < 0.28) {
-            ctx.fillStyle = `rgba(0, 0, 0, ${1 - hv.freefallTimer / 0.28})`;
-            ctx.fillRect(-400, -400, W + 800, H + 800);
-          }
-
-          ctx.restore();
-          return;
-        }
-
-        // =====================================================================
-        // PHASE B: HELLEVATOR SHOP CHAMBER (With Uploaded Hellevator Image!)
-        // =====================================================================
-        const roomW = hv.roomRight - hv.roomLeft;
-        const roomH = FLOOR_Y - hv.ceilingY;
-        const midX = (hv.roomLeft + hv.roomRight) / 2;
-
+        // 1. Hellevator Room Backdrop (Uploaded Crimson Shaft Image!)
         ctx.save();
         ctx.beginPath();
         ctx.rect(hv.roomLeft, hv.ceilingY, roomW, roomH);
         ctx.clip();
 
-        // Uploaded Hellevator crimson shaft image as room backdrop!
         if (hasImg) {
           ctx.drawImage(HELLEVATOR_BG_IMG, hv.roomLeft, hv.ceilingY, roomW, roomH);
         } else {
@@ -11234,21 +11699,20 @@
           ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, roomH);
         }
 
-        // Subtle atmospheric top/bottom shading so Terminal & V1 stay super readable
         const topVig = ctx.createLinearGradient(0, hv.ceilingY, 0, hv.ceilingY + 95);
         topVig.addColorStop(0, "rgba(0, 0, 0, 0.72)");
         topVig.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = topVig;
         ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, 95);
 
-        const botVig = ctx.createLinearGradient(0, FLOOR_Y - 90, 0, FLOOR_Y);
+        const botVig = ctx.createLinearGradient(0, hvFloor - 90, 0, hvFloor);
         botVig.addColorStop(0, "rgba(0, 0, 0, 0)");
         botVig.addColorStop(1, "rgba(0, 0, 0, 0.68)");
         ctx.fillStyle = botVig;
-        ctx.fillRect(hv.roomLeft, FLOOR_Y - 90, roomW, 90);
+        ctx.fillRect(hv.roomLeft, hvFloor - 90, roomW, 90);
 
         if (nearTerm) {
-          const termGlow = ctx.createRadialGradient(hv.terminalX, FLOOR_Y - 70, 10, hv.terminalX, FLOOR_Y - 70, 135);
+          const termGlow = ctx.createRadialGradient(hv.terminalX, hvFloor - 70, 10, hv.terminalX, hvFloor - 70, 135);
           termGlow.addColorStop(0, "rgba(56, 189, 248, 0.24)");
           termGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
           ctx.fillStyle = termGlow;
@@ -11262,36 +11726,35 @@
           const eRight = hv.entryShaftRight;
           const eW = eRight - eLeft;
           const eMid = (eLeft + eRight) / 2;
+          const chuteTopY = hv.ceilingY - 260;
 
           ctx.save();
           ctx.beginPath();
-          ctx.rect(eLeft, -120, eW, hv.ceilingY + 120);
+          ctx.rect(eLeft, chuteTopY, eW, 260);
           ctx.clip();
           if (hasImg) {
             const cOff = -((globalClock * 180) % eW);
-            for (let ty = -120 + cOff; ty < hv.ceilingY + eW; ty += eW) {
+            for (let ty = chuteTopY + cOff; ty < hv.ceilingY + eW; ty += eW) {
               ctx.drawImage(HELLEVATOR_BG_IMG, eLeft, ty, eW, eW);
             }
           } else {
             ctx.fillStyle = "#180608";
-            ctx.fillRect(eLeft, -120, eW, hv.ceilingY + 120);
+            ctx.fillRect(eLeft, chuteTopY, eW, 260);
           }
           ctx.restore();
 
-          // Subtle glow spilling out of overhead entry chute
           const entryGlow = ctx.createLinearGradient(0, hv.ceilingY, 0, hv.ceilingY + 60);
           entryGlow.addColorStop(0, "rgba(185, 28, 28, 0.3)");
           entryGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = entryGlow;
           ctx.fillRect(eLeft, hv.ceilingY, eW, 60);
 
-          // Shaft wall steel edges & caution collar on ceiling
           ctx.strokeStyle = "#525866";
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.moveTo(eLeft, -120);
+          ctx.moveTo(eLeft, chuteTopY);
           ctx.lineTo(eLeft, hv.ceilingY);
-          ctx.moveTo(eRight, -120);
+          ctx.moveTo(eRight, chuteTopY);
           ctx.lineTo(eRight, hv.ceilingY);
           ctx.stroke();
 
@@ -11301,49 +11764,44 @@
           ctx.fillRect(eLeft - 8, hv.ceilingY - 6, 8, 4);
           ctx.fillRect(eRight, hv.ceilingY - 6, 8, 4);
 
-          // Level Code Plaque mounted on the wall above the landing pad
           ctx.fillStyle = "rgba(15, 15, 20, 0.9)";
-          ctx.fillRect(eMid - 42, FLOOR_Y - 118, 84, 28);
+          ctx.fillRect(eMid - 42, hvFloor - 118, 84, 28);
           ctx.strokeStyle = "#ef4444";
           ctx.lineWidth = 1.5;
-          ctx.strokeRect(eMid - 42, FLOOR_Y - 118, 84, 28);
+          ctx.strokeRect(eMid - 42, hvFloor - 118, 84, 28);
           ctx.fillStyle = "#fca5a5";
           ctx.font = '900 11px "Courier New", monospace';
           ctx.textAlign = "center";
-          ctx.fillText(lvl.code, eMid, FLOOR_Y - 100);
+          ctx.fillText(lvl.code, eMid, hvFloor - 100);
         } else {
-          // ENDING HELLEVATOR: Left Arrival Blast Door
-          ctx.fillStyle = "#14161d";
-          ctx.fillRect(hv.roomLeft + 14, FLOOR_Y - 142, 88, 142);
-          ctx.strokeStyle = "#475569";
+          // ENDING HELLEVATOR: Open Left Archway seamlessly connected to final room!
+          ctx.strokeStyle = "#4ade80";
           ctx.lineWidth = 3;
-          ctx.strokeRect(hv.roomLeft + 14, FLOOR_Y - 142, 88, 142);
-          ctx.fillStyle = "#0a0c10";
-          ctx.fillRect(hv.roomLeft + 24, FLOOR_Y - 130, 68, 130);
+          ctx.strokeRect(hv.roomLeft, hvFloor - 122, 16, 122);
           ctx.fillStyle = "#18181f";
-          ctx.fillRect(hv.roomLeft + 14, FLOOR_Y - 172, 88, 24);
+          ctx.fillRect(hv.roomLeft + 14, hvFloor - 166, 88, 24);
           ctx.strokeStyle = "#4ade80";
           ctx.lineWidth = 1.5;
-          ctx.strokeRect(hv.roomLeft + 14, FLOOR_Y - 172, 88, 24);
+          ctx.strokeRect(hv.roomLeft + 14, hvFloor - 166, 88, 24);
           ctx.fillStyle = "#86efac";
           ctx.font = '900 10.5px "Courier New", monospace';
           ctx.textAlign = "center";
-          ctx.fillText("CLEAR", hv.roomLeft + 58, FLOOR_Y - 156);
+          ctx.fillText("CLEAR", hv.roomLeft + 58, hvFloor - 150);
         }
 
         // CENTER: HELL TERMINAL WEAPON SHOP KIOSK
         const tx = hv.terminalX;
         ctx.fillStyle = "#11131a";
-        ctx.fillRect(tx - 44, FLOOR_Y - 16, 88, 16);
+        ctx.fillRect(tx - 44, hvFloor - 16, 88, 16);
         ctx.fillStyle = "#1b2230";
-        ctx.fillRect(tx - 38, FLOOR_Y - 114, 76, 98);
+        ctx.fillRect(tx - 38, hvFloor - 114, 76, 98);
         ctx.strokeStyle = training ? "#52525b" : nearTerm ? "#fde047" : "#38bdf8";
         ctx.lineWidth = nearTerm ? 3.5 : 2.5;
         if (nearTerm) {
           ctx.shadowColor = "#38bdf8";
           ctx.shadowBlur = 18;
         }
-        ctx.strokeRect(tx - 38, FLOOR_Y - 114, 76, 98);
+        ctx.strokeRect(tx - 38, hvFloor - 114, 76, 98);
         ctx.shadowBlur = 0;
 
         ctx.fillStyle = training
@@ -11351,81 +11809,79 @@
           : nearTerm
             ? "rgba(56, 189, 248, 0.34)"
             : "rgba(56, 189, 248, 0.18)";
-        ctx.fillRect(tx - 30, FLOOR_Y - 104, 60, 44);
+        ctx.fillRect(tx - 30, hvFloor - 104, 60, 44);
         ctx.strokeStyle = training ? "#71717a" : "#7dd3fc";
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(tx - 30, FLOOR_Y - 104, 60, 44);
+        ctx.strokeRect(tx - 30, hvFloor - 104, 60, 44);
         ctx.fillStyle = training ? "#a1a1aa" : "#e0f2fe";
         ctx.font = '900 10px "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText(training ? "OFFLINE" : "TERMINAL", tx, FLOOR_Y - 86);
+        ctx.fillText(training ? "OFFLINE" : "TERMINAL", tx, hvFloor - 86);
         ctx.fillStyle = training ? "#71717a" : "#fde047";
         ctx.font = '900 9px "Courier New", monospace';
-        ctx.fillText(training ? "TRAINING" : "WEAPON SHOP", tx, FLOOR_Y - 70);
+        ctx.fillText(training ? "TRAINING" : "WEAPON SHOP", tx, hvFloor - 70);
         ctx.fillStyle = "#273040";
-        ctx.fillRect(tx - 32, FLOOR_Y - 52, 64, 10);
+        ctx.fillRect(tx - 32, hvFloor - 52, 64, 10);
         ctx.fillStyle = training ? "#52525b" : nearTerm ? "#4ade80" : "#38bdf8";
-        ctx.fillRect(tx - 24, FLOOR_Y - 34, 48, 6);
+        ctx.fillRect(tx - 24, hvFloor - 34, 48, 6);
 
         if (!training) {
           const promptBob = Math.sin(globalClock * 6) * 4;
           ctx.fillStyle = nearTerm ? "rgba(2, 132, 199, 0.92)" : "rgba(15, 23, 42, 0.82)";
           ctx.beginPath();
-          ctx.roundRect(tx - 74, FLOOR_Y - 152 + promptBob, 148, 26, 7);
+          ctx.roundRect(tx - 74, hvFloor - 152 + promptBob, 148, 26, 7);
           ctx.fill();
           ctx.strokeStyle = nearTerm ? "#fde047" : "#38bdf8";
           ctx.lineWidth = 2;
           ctx.stroke();
           ctx.fillStyle = nearTerm ? "#fef08a" : "#bae6fd";
           ctx.font = '900 10.5px "Courier New", monospace';
-          ctx.fillText(nearTerm ? "PRESS [T] SHOP" : "TERMINAL [T]", tx, FLOOR_Y - 135 + promptBob);
+          ctx.fillText(nearTerm ? "PRESS [T] SHOP" : "TERMINAL [T]", tx, hvFloor - 135 + promptBob);
         }
 
-        // RIGHT: 88px DROP CHUTE (EXACT SAME SIZE AS THE 88px LANDING PAD!)
+        // RIGHT: 88px DROP CHUTE (Physically connects down to Room 1 for Opening Hellevator!)
         const shaftCol = isEnd ? "#facc15" : "#ef4444";
         const shaftGlow = isEnd ? "rgba(250, 204, 21, 0.24)" : "rgba(239, 68, 68, 0.26)";
+        const chuteBottomY = isStart ? 6 : H + 160;
+        const chuteH = Math.max(40, chuteBottomY - hvFloor);
 
-        // Shaft deep vertical chute textured with scrolling HELLEVATOR_BG_IMG (excess around it stays pure black!)
         ctx.save();
         ctx.beginPath();
-        ctx.rect(hv.shaftLeft, FLOOR_Y, shaftW, H - FLOOR_Y + 140);
+        ctx.rect(hv.shaftLeft, hvFloor, shaftW, chuteH);
         ctx.clip();
         if (hasImg) {
           const scrollSpd = hv.dropping ? 760 : 180;
           const dOff = -((globalClock * scrollSpd) % shaftW);
-          for (let ty = FLOOR_Y + dOff; ty < H + 140 + shaftW; ty += shaftW) {
+          for (let ty = hvFloor + dOff; ty < chuteBottomY + shaftW; ty += shaftW) {
             ctx.drawImage(HELLEVATOR_BG_IMG, hv.shaftLeft, ty, shaftW, shaftW);
           }
         } else {
           ctx.fillStyle = "#180608";
-          ctx.fillRect(hv.shaftLeft, FLOOR_Y, shaftW, H - FLOOR_Y + 140);
+          ctx.fillRect(hv.shaftLeft, hvFloor, shaftW, chuteH);
         }
         ctx.restore();
 
-        // Drop chute vertical steel side edges
         ctx.strokeStyle = "#525866";
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(hv.shaftLeft, FLOOR_Y);
-        ctx.lineTo(hv.shaftLeft, H + 140);
-        ctx.moveTo(hv.shaftRight, FLOOR_Y);
-        ctx.lineTo(hv.shaftRight, H + 140);
+        ctx.moveTo(hv.shaftLeft, hvFloor);
+        ctx.lineTo(hv.shaftLeft, chuteBottomY);
+        ctx.moveTo(hv.shaftRight, hvFloor);
+        ctx.lineTo(hv.shaftRight, chuteBottomY);
         ctx.stroke();
 
-        // Subtle upward glow column strictly matching the 88px chute width
-        const colGrad = ctx.createLinearGradient(0, FLOOR_Y - 120, 0, FLOOR_Y);
+        const colGrad = ctx.createLinearGradient(0, hvFloor - 120, 0, hvFloor);
         colGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
         colGrad.addColorStop(1, shaftGlow);
         ctx.fillStyle = colGrad;
-        ctx.fillRect(hv.shaftLeft, FLOOR_Y - 120, shaftW, 120);
+        ctx.fillRect(hv.shaftLeft, hvFloor - 120, shaftW, 120);
 
-        // Animated downward chevrons inside the 88px drop chute column
         ctx.strokeStyle = shaftCol;
         ctx.lineWidth = 3;
         const chevShift = (globalClock * 55) % 28;
         for (let k = 0; k < 3; k++) {
-          const cy = FLOOR_Y - 96 + k * 28 + chevShift;
-          ctx.globalAlpha = Math.max(0.15, 1 - (cy - (FLOOR_Y - 96)) / 90);
+          const cy = hvFloor - 96 + k * 28 + chevShift;
+          ctx.globalAlpha = Math.max(0.15, 1 - (cy - (hvFloor - 96)) / 90);
           ctx.beginPath();
           ctx.moveTo(shaftMid - 14, cy - 7);
           ctx.lineTo(shaftMid, cy + 5);
@@ -11434,10 +11890,9 @@
         }
         ctx.globalAlpha = 1;
 
-        // Compact Drop Chute Sign
         ctx.fillStyle = "rgba(9, 9, 13, 0.92)";
         ctx.beginPath();
-        ctx.roundRect(shaftMid - 42, FLOOR_Y - 142, 84, 24, 5);
+        ctx.roundRect(shaftMid - 42, hvFloor - 142, 84, 24, 5);
         ctx.fill();
         ctx.strokeStyle = shaftCol;
         ctx.lineWidth = 2;
@@ -11445,55 +11900,57 @@
         ctx.fillStyle = isEnd ? "#fef08a" : "#fca5a5";
         ctx.font = '900 10px "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText(isEnd ? "▼ EXIT ▼" : "▼ DROP ▼", shaftMid, FLOOR_Y - 126);
+        ctx.fillText(isEnd ? "▼ EXIT ▼" : "▼ DROP ▼", shaftMid, hvFloor - 126);
 
-        // SOLID FLOOR SLAB (18px thick; everything below it outside the 88px drop chute is pure #000000 black!)
+        // SOLID FLOOR SLAB (18px thick)
         const slabH = 18;
         ctx.fillStyle = "#181a20";
-        ctx.fillRect(hv.roomLeft, FLOOR_Y, hv.shaftLeft - hv.roomLeft, slabH);
-        ctx.fillRect(hv.shaftRight, FLOOR_Y, hv.roomRight - hv.shaftRight, slabH);
+        ctx.fillRect(hv.roomLeft, hvFloor, hv.shaftLeft - hv.roomLeft, slabH);
+        ctx.fillRect(hv.shaftRight, hvFloor, hv.roomRight - hv.shaftRight, slabH);
         ctx.fillStyle = "#525866";
-        ctx.fillRect(hv.roomLeft, FLOOR_Y, hv.shaftLeft - hv.roomLeft, 3);
-        ctx.fillRect(hv.shaftRight, FLOOR_Y, hv.roomRight - hv.shaftRight, 3);
+        ctx.fillRect(hv.roomLeft, hvFloor, hv.shaftLeft - hv.roomLeft, 3);
+        ctx.fillRect(hv.shaftRight, hvFloor, hv.roomRight - hv.shaftRight, 3);
 
-        // Explicit 88px Landing Pad on the entry room floor (exact same size as the 88px Drop Chute!)
+        // Explicit 88px Landing Pad on Opening Hellevator floor
         if (isStart) {
           ctx.fillStyle = "#262a34";
-          ctx.fillRect(hv.entryShaftLeft, FLOOR_Y - 4, hv.entryShaftRight - hv.entryShaftLeft, 7);
+          ctx.fillRect(hv.entryShaftLeft, hvFloor - 4, hv.entryShaftRight - hv.entryShaftLeft, 7);
           ctx.fillStyle = "#facc15";
-          ctx.fillRect(hv.entryShaftLeft, FLOOR_Y - 4, 12, 3);
-          ctx.fillRect(hv.entryShaftRight - 12, FLOOR_Y - 4, 12, 3);
+          ctx.fillRect(hv.entryShaftLeft, hvFloor - 4, 12, 3);
+          ctx.fillRect(hv.entryShaftRight - 12, hvFloor - 4, 12, 3);
           ctx.fillStyle = "#94a3b8";
-          ctx.fillRect(hv.entryShaftLeft + 16, FLOOR_Y - 3, hv.entryShaftRight - hv.entryShaftLeft - 32, 2);
+          ctx.fillRect(hv.entryShaftLeft + 16, hvFloor - 3, hv.entryShaftRight - hv.entryShaftLeft - 32, 2);
         }
 
-        // Caution Hazard Rim Lips on both edges of the 88px drop chute
         [hv.shaftLeft - 12, hv.shaftRight].forEach((ex) => {
           ctx.fillStyle = "#18181b";
-          ctx.fillRect(ex, FLOOR_Y - 2, 12, 12);
+          ctx.fillRect(ex, hvFloor - 2, 12, 12);
           ctx.fillStyle = "#facc15";
-          ctx.fillRect(ex + 2, FLOOR_Y, 8, 4);
+          ctx.fillRect(ex + 2, hvFloor, 8, 4);
         });
 
-        // Heavy Bunker Frame Border (Ceiling cut open at 88px entry chute; floor cut open at 88px drop chute)
+        // Heavy Bunker Frame Border (Ending Hellevator leaves its left doorway open!)
         ctx.strokeStyle = "#3f444f";
         ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(hv.roomLeft, FLOOR_Y + slabH);
-        ctx.lineTo(hv.roomLeft, hv.ceilingY);
         if (isStart) {
+          ctx.moveTo(hv.roomLeft, hvFloor + slabH);
+          ctx.lineTo(hv.roomLeft, hv.ceilingY);
           ctx.lineTo(hv.entryShaftLeft, hv.ceilingY);
           ctx.moveTo(hv.entryShaftRight, hv.ceilingY);
+        } else {
+          ctx.moveTo(hv.roomLeft, hvFloor - 122);
+          ctx.lineTo(hv.roomLeft, hv.ceilingY);
         }
         ctx.lineTo(hv.roomRight, hv.ceilingY);
-        ctx.lineTo(hv.roomRight, FLOOR_Y + slabH);
+        ctx.lineTo(hv.roomRight, hvFloor + slabH);
         ctx.stroke();
 
-        // Descent fade while falling down the shaft
-        if (hv.dropping) {
+        // Fade to black only when dropping out the ENDING Hellevator shaft
+        if (isEnd && hv.dropping) {
           const pct = Math.min(1, hv.dropTimer / hv.dropDuration);
           ctx.fillStyle = `rgba(0, 0, 0, ${pct * 0.78})`;
-          ctx.fillRect(-400, -400, W + 800, H + 800);
+          ctx.fillRect(hv.roomLeft - 400, -400, roomW + 800, H + 800);
         }
 
         ctx.restore();
@@ -11561,9 +12018,9 @@
         ctx.restore();
       }
 
-      function drawArenaLayoutDetails(mp) {
-        if (!currentArenaLayout || !currentArenaLayout.arch) return;
-        const arch = currentArenaLayout.arch;
+      function drawArenaLayoutDetails(mp, layoutObj = currentArenaLayout) {
+        if (!layoutObj || !layoutObj.arch) return;
+        const arch = layoutObj.arch;
         ctx.save();
         ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
         ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
@@ -11656,11 +12113,11 @@
         ctx.restore();
       }
 
-      function drawHazardFloorZones(worldWidth) {
-        if (!hazardFloorZones || hazardFloorZones.length === 0) return;
+      function drawHazardFloorZones(worldWidth, zonesList = hazardFloorZones) {
+        if (!zonesList || zonesList.length === 0) return;
         const pulse = 0.65 + Math.sin(globalClock * 10) * 0.35;
         ctx.save();
-        hazardFloorZones.forEach((z) => {
+        zonesList.forEach((z) => {
           const zw = z.x2 - z.x1;
           // Glowing scorched plasma / electrified hazard surface
           const hGrad = ctx.createLinearGradient(0, FLOOR_Y - 12, 0, H);
@@ -14595,6 +15052,8 @@
         ensureAudio();
         if (!player || state === "start" || state === "gameover" || state === "level_clear") {
           startCampaignLevel(currentLevelIndex, false);
+        } else if (hellevator && hellevator.freefallActive) {
+          hellevator.freefallTimer = 0.01;
         } else {
           loadCampaignRoom(currentRoomIndex + 1, false);
         }
