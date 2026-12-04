@@ -6,7 +6,7 @@
     <title>MEGAKILL — Campaign &amp; Terminal Arsenal</title>
     <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
     <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
-    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=dvkVY4H7lMqF2wJToKG2M9z9hujbGpG1sjmK_MnCaNhZZ6iP7PmbbflG2iTSEY2bOGP75FDebHBwXEyRHvjyorgHEWUiaR0L7xhqd56wFmgW808quIZgMhA62D1viLJyNrhu6-lYf518qVyGHwdPnxKTrGvM2FpfVIvzo-73G44iwOceq1F5tsA5mZaG1WCoYk2SKmXUmoGVrqaXGS_3puuJWb5IkYBx8B5glqnP2QEc1rdQ6GXXTNfv2kg54LqfkEuo35mIDNy0xiCYkJje60Osll7RX3Hl3VojGZXqh1yYeY788CFJ7VyEzz-cCbeSuAWpZL8wZ7aYM2TtLYlX0Olao1Ul6hwHs15KbR9ssyI" charset="UTF-8"></script><style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=7XzKCsyK7IbfSE7PWUNnMhY9RT2ao8gtudcoMHIfdaLI60CZeIXj-HSbNAzN3y2gkGFZjRYQ67rOLAnEAQL6v4LFLZy1ak6tn4qjAvorahP43D1TwYqBnqKjB9UKY3eqXq0YmcnQCWMSlddr5l-erYZ2GLB3b6PmloPmBIuQxfYvQ3hohLHkaFzvs0PvKz8lW_inteNuv7qDYavTCSHBVmuu0dPv9Boj5d__r1Rbi5G8r5LdKly5ptBJuBJllKoLGDpoMN-IzcNPe1rB5TlF2OTUmb8Z7Nbw0__IAUG9VvL5q8gIsMc_kmN82GJCDdxevGnQibIm7n01IIr3g8dXGibgk227BWHPM4I429cnQ9s" charset="UTF-8"></script><style>
       * {
         box-sizing: border-box;
         user-select: none;
@@ -2068,6 +2068,7 @@
               kind: "combat",
               arenaLayout: "tutorial_move",
               title: "MOVEMENT & PUNCH",
+              tutorialHint: "WASD Move • W/Space Jump • Shift Dash • Press [F] to Punch tied-up foes",
               trainingSpawns: [
                 { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "WASD MOVE • [F] PUNCH", taskColor: "#38bdf8" },
                 { type: "husk", x: 745, y: 424 - 22, taskLabel: "[W/SPACE] JUMP • [F] PUNCH", taskColor: "#fde047" },
@@ -2078,6 +2079,7 @@
               kind: "combat",
               arenaLayout: "tutorial_slam",
               title: "SLIDE & SLAM",
+              tutorialHint: "Hold [S/C] on ground to Slide • [S/C] in air to Ground Slam • Jump right after Slam = Super Jump",
               trainingSpawns: [
                 { type: "husk", x: 445, y: FLOOR_Y - 22, taskLabel: "HOLD [S/C] SLIDE", taskColor: "#fb923c" },
                 { type: "husk", x: 545, y: FLOOR_Y - 22, taskLabel: "AIR [S/C] GROUND SLAM", taskColor: "#fb923c" },
@@ -2089,6 +2091,7 @@
               kind: "combat",
               arenaLayout: "tutorial_parry",
               title: "PARRY [F]",
+              tutorialHint: "Press [F] when a red orb gets close to PARRY it back (+30 HP)",
               trainingSpawns: [
                 { type: "stray", x: 760, y: 385 - 23, tutorialFire: true, taskLabel: "PRESS [F] ON RED ORB TO PARRY", taskColor: "#fde047" },
                 { type: "stray", x: 875, y: FLOOR_Y - 23, tutorialFire: true, taskLabel: "[F] PARRY ORB BACK (+30 HP)", taskColor: "#4ade80" },
@@ -2098,6 +2101,7 @@
               kind: "combat",
               arenaLayout: "tutorial_whiplash",
               title: "WHIPLASH [R]",
+              tutorialHint: "Aim & press [R] to pull light tied-up foes, zip to heavy foes, or grapple green hooks",
               trainingSpawns: [
                 { type: "husk", x: 540, y: 245 - 22, taskLabel: "AIM + [R] PULL FOE", taskColor: "#4ade80" },
                 { type: "husk", x: 760, y: 390 - 22, taskLabel: "[R] PULL & [F] PUNCH", taskColor: "#4ade80" },
@@ -2109,6 +2113,7 @@
               kind: "combat",
               arenaLayout: "tutorial_fire",
               title: "REVOLVER & CRITS",
+              tutorialHint: "Click [LMB] to fire your Revolver • Aim high at enemy heads for Headshot Crits",
               trainingSpawns: [
                 { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "[LMB] SHOOT REVOLVER", taskColor: "#38bdf8" },
                 { type: "stray", x: 710, y: 355 - 23, taskLabel: "AIM HIGH FOR HEADSHOT CRIT", taskColor: "#7dd3fc" },
@@ -2119,6 +2124,7 @@
               kind: "combat",
               arenaLayout: "tutorial_coin",
               title: "COIN RICOSHOT",
+              tutorialHint: "Press [RMB] to toss a Coin • Shoot the Coin [LMB] to +RICOSHOT into foes (chain multiple!)",
               fastCoins: true,
               trainingSpawns: [
                 { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN → [LMB] SHOOT COIN", taskColor: "#facc15" },
@@ -4683,6 +4689,7 @@
             });
           });
           SFX.wave();
+          showBanner(`${lvl.code} // ${rm.title}`, raw.tutorialHint || "", 2.4);
         } else {
           const pool = raw.enemies || ["husk", "stray"];
           pool.forEach((type, idx) => {
@@ -10936,9 +10943,10 @@
         // Restore Camera Transform before drawing Screen-Space HUD Bars & Banners
         ctx.restore();
 
-        // Boss HP Bar & Puzzle Objective Strip
+        // Boss HP Bar, Puzzle Objective Strip & Training Tutorial Bar
         drawBossBar();
         drawPuzzleObjectiveBar();
+        drawTutorialBar();
         drawStyleFeed();
         drawCheatWatermark();
 
@@ -11959,7 +11967,7 @@
       function drawTutorialBar() {
         const rm = getCurrentRoom();
         if (!rm || !rm.tutorialHint || hellevator || walkArea) return;
-        const barW = 580;
+        const barW = 680;
         const bx = (W - barW) / 2;
         const by = 14;
         ctx.save();
@@ -14489,10 +14497,12 @@
           ctx.font = '900 10.5px "Segoe UI", sans-serif';
           const tw = ctx.measureText(e.taskLabel).width + 14;
           const py = -e.h / 2 - 42 + bob;
-          // Clamp horizontally so overhead prompt never clips off screen edges
+          // Clamp horizontally within this room's bounds so overhead prompts stay above enemies in every seamless room
+          const minPromptX = (e.roomX0 !== undefined ? e.roomX0 : 0) + 10;
+          const maxPromptX = (e.roomX1 !== undefined ? e.roomX1 : W) - 10;
           let shiftX = 0;
-          if (e.x - tw / 2 < 10) shiftX = 10 - (e.x - tw / 2);
-          else if (e.x + tw / 2 > W - 10) shiftX = W - 10 - (e.x + tw / 2);
+          if (e.x - tw / 2 < minPromptX) shiftX = minPromptX - (e.x - tw / 2);
+          else if (e.x + tw / 2 > maxPromptX) shiftX = maxPromptX - (e.x + tw / 2);
 
           ctx.fillStyle = "rgba(9, 11, 16, 0.88)";
           ctx.beginPath();
