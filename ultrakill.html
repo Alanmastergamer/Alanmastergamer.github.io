@@ -6,7 +6,7 @@
     <title>MEGAKILL — Campaign &amp; Terminal Arsenal</title>
     <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
     <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
-    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=7XzKCsyK7IbfSE7PWUNnMhY9RT2ao8gtudcoMHIfdaLI60CZeIXj-HSbNAzN3y2gkGFZjRYQ67rOLAnEAQL6v4LFLZy1ak6tn4qjAvorahP43D1TwYqBnqKjB9UKY3eqXq0YmcnQCWMSlddr5l-erYZ2GLB3b6PmloPmBIuQxfYvQ3hohLHkaFzvs0PvKz8lW_inteNuv7qDYavTCSHBVmuu0dPv9Boj5d__r1Rbi5G8r5LdKly5ptBJuBJllKoLGDpoMN-IzcNPe1rB5TlF2OTUmb8Z7Nbw0__IAUG9VvL5q8gIsMc_kmN82GJCDdxevGnQibIm7n01IIr3g8dXGibgk227BWHPM4I429cnQ9s" charset="UTF-8"></script><style>
+    <style>
       * {
         box-sizing: border-box;
         user-select: none;
@@ -874,6 +874,31 @@
         box-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
       }
 
+      .cheat-toggle-btn.dev-on {
+        background: linear-gradient(135deg, rgba(6, 182, 212, 0.34), rgba(13, 74, 88, 0.95));
+        border-color: #22d3ee;
+        color: #cffafe;
+        box-shadow: 0 0 12px rgba(34, 211, 238, 0.32);
+      }
+
+      .cheat-toggle-btn.warn-off {
+        background: linear-gradient(135deg, rgba(234, 88, 12, 0.28), rgba(67, 20, 7, 0.92));
+        border-color: #fb923c;
+        color: #fed7aa;
+        box-shadow: 0 0 10px rgba(251, 146, 60, 0.22);
+      }
+
+      .cheat-dev-box {
+        margin-top: 6px;
+        padding: 8px;
+        border-radius: 10px;
+        background: rgba(8, 30, 40, 0.55);
+        border: 1px solid rgba(34, 211, 238, 0.38);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
       .cheat-speed-row {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -1730,6 +1755,23 @@
             <button type="button" id="cheat-ohk" class="cheat-toggle-btn">One-Hit Kill: OFF</button>
             <button type="button" id="cheat-fly" class="cheat-toggle-btn" style="grid-column: span 2">
               Moon Jump &amp; Inf Air Jump: OFF
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="cheat-section-lbl">Developer Mode</div>
+          <div class="cheat-toggle-grid">
+            <button type="button" id="cheat-devmode" class="cheat-toggle-btn" style="grid-column: span 2">
+              🛠 Dev Mode: OFF
+            </button>
+          </div>
+          <div id="cheat-dev-controls" class="cheat-dev-box" style="display: none">
+            <button type="button" id="cheat-noclip" class="cheat-toggle-btn" title="Fly freely through all walls & floors (WASD + Shift Turbo • Hotkey: N)">
+              ✈ Noclip + Flight [N]: OFF
+            </button>
+            <button type="button" id="cheat-enemy-target" class="cheat-toggle-btn on" title="Toggle whether enemies & bosses target and attack the player">
+              🎯 Enemies Target Player: ON
             </button>
           </div>
         </div>
@@ -3792,8 +3834,19 @@
         noCooldowns: false,
         oneHitKill: false,
         moonJump: false,
+        devMode: false,
+        noclipFlight: false,
+        enemiesTargetPlayer: true,
         gameSpeed: 1,
       };
+
+      function isDevNoclipActive() {
+        return Boolean(cheats.devMode && cheats.noclipFlight);
+      }
+
+      function areEnemiesTargetingPlayer() {
+        return !(cheats.devMode && !cheats.enemiesTargetPlayer);
+      }
 
       let wave = 1;
       let waveBreakTimer = 0;
@@ -3868,6 +3921,10 @@
       const cheatNoCdBtn = document.getElementById("cheat-nocd");
       const cheatOhkBtn = document.getElementById("cheat-ohk");
       const cheatFlyBtn = document.getElementById("cheat-fly");
+      const cheatDevModeBtn = document.getElementById("cheat-devmode");
+      const cheatDevControls = document.getElementById("cheat-dev-controls");
+      const cheatNoclipBtn = document.getElementById("cheat-noclip");
+      const cheatEnemyTargetBtn = document.getElementById("cheat-enemy-target");
 
       // =========================================================================
       // Enemy & Boss Definitions
@@ -5773,6 +5830,10 @@
           e.x = b.x + b.w * e.slotFrac + sway;
           e.y = b.y - e.h / 2 - 4 - stompLift;
         });
+
+        if (!areEnemiesTargetingPlayer()) {
+          return;
+        }
 
         // 1) SANS AI: Bones (White & Blue), Gaster Blasters, Telekinesis Box Shove
         if (sans) {
@@ -7854,7 +7915,7 @@
       }
 
       function triggerWhiplash() {
-        if (state !== "playing" || !player || !whiplash) return;
+        if (state !== "playing" || !player || !whiplash || isDevNoclipActive()) return;
         if (hellevator && hellevator.freefallActive) return;
         if (whiplash.mode !== "idle") {
           cancelWhiplash(false);
@@ -8128,7 +8189,7 @@
       }
 
       function doDash() {
-        if (state !== "playing" || !player) return;
+        if (state !== "playing" || !player || isDevNoclipActive()) return;
         if ((!cheats.infResources && player.stamina < 1.0) || player.dashTimer > 0) return;
         if (whiplash && whiplash.mode === "reeling_player") cancelWhiplash(false);
 
@@ -8150,7 +8211,7 @@
       }
 
       function doJump() {
-        if (state !== "playing" || !player) return;
+        if (state !== "playing" || !player || isDevNoclipActive()) return;
         if (hellevator && hellevator.freefallActive) return;
         if (whiplash && whiplash.mode === "reeling_player") {
           cancelWhiplash(true);
@@ -8209,7 +8270,7 @@
       }
 
       function triggerSlideOrSlam() {
-        if (state !== "playing" || !player) return;
+        if (state !== "playing" || !player || isDevNoclipActive()) return;
         if (hellevator && hellevator.freefallActive) return;
         if (player.onGround) {
           if (!player.sliding) {
@@ -9036,6 +9097,53 @@
         if (touchFireHeld) applyTouchAutoAim(false);
         if (mouse.down) firePrimary();
 
+        const devNoclip = isDevNoclipActive();
+        if (devNoclip) {
+          // DEV MODE: Full 360° Free-Flight + Noclip (passes through all walls, doors, ceilings & floors!)
+          if (whiplash && whiplash.mode !== "idle") cancelWhiplash(false);
+          if (hellevator && hellevator.phase === "start") {
+            hellevator.freefallActive = false;
+            hellevator.entering = false;
+            hellevator.dropping = false;
+          }
+          if (hellevator && hellevator.phase === "end") {
+            hellevator.dropping = false;
+          }
+          let fx = 0;
+          let fy = 0;
+          if (keys["a"] || keys["arrowleft"]) fx -= 1;
+          if (keys["d"] || keys["arrowright"]) fx += 1;
+          if (keys["w"] || keys["arrowup"] || keys[" "]) fy -= 1;
+          if (keys["s"] || keys["arrowdown"] || keys["c"] || keys["control"]) fy += 1;
+          const turbo = Boolean(keys["shift"]);
+          const flySpeed = turbo ? 1150 : 520;
+          const flen = Math.hypot(fx, fy) || 1;
+          p.vx = fx !== 0 || fy !== 0 ? (fx / flen) * flySpeed : 0;
+          p.vy = fx !== 0 || fy !== 0 ? (fy / flen) * flySpeed : 0;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.onGround = false;
+          p.sliding = false;
+          p.slamming = false;
+          p.dashTimer = 0;
+          p.dropInActive = false;
+          p.h = p.standH;
+          p.jumpsLeft = 2;
+
+          if (wave25) {
+            updateWave25(dt);
+          } else if (worldRooms.length > 1) {
+            const startHv = worldRooms[0];
+            if (startHv && startHv.kind === "hellevator_start" && p.y < -20 && p.x >= startHv.roomLeft - 120 && p.x <= startHv.roomRight + 120) {
+              if (currentRoomIndex !== 0) syncActiveRoomRefs(startHv);
+            } else {
+              const rmAtP = getWorldRoomAtX(p.x);
+              if (rmAtP && rmAtP.idx !== currentRoomIndex) {
+                enterWorldRoom(rmAtP.idx, true);
+              }
+            }
+          }
+        } else {
         const crouchHeld = keys["s"] || keys["c"] || keys["control"];
         if (crouchHeld && p.onGround && !p.sliding && p.dashTimer <= 0) {
           triggerSlideOrSlam();
@@ -9397,6 +9505,8 @@
           }
         }
 
+        }
+
         // --- Update Active Puzzle Round ---
         if (puzzle && !puzzle.solved) {
           if (puzzle.kind === "sequence" || (puzzle.kind === "omega_trial" && puzzle.stage === 3)) {
@@ -9406,7 +9516,7 @@
               if (sw.flash > 0) sw.flash -= dt;
             });
           }
-          if (puzzle.kind === "parry_conduit" || (puzzle.kind === "omega_trial" && puzzle.stage === 2)) {
+          if (areEnemiesTargetingPlayer() && (puzzle.kind === "parry_conduit" || (puzzle.kind === "omega_trial" && puzzle.stage === 2))) {
             const tur = puzzle.turret;
             tur.fireCd -= dt;
             if (tur.fireCd <= 0) {
@@ -9474,7 +9584,7 @@
             if (e.baseX !== undefined) e.x = e.baseX;
             if (e.baseY !== undefined) e.y = e.baseY;
             e.onGround = true;
-            if (e.tutorialFire) {
+            if (e.tutorialFire && areEnemiesTargetingPlayer()) {
               e.attackCd -= dt;
               if (e.attackCd <= 0) {
                 e.attackCd = 2.05;
@@ -9495,6 +9605,47 @@
               }
             }
             return;
+          } else if (!areEnemiesTargetingPlayer()) {
+            // DEV MODE: Enemies Target Player is OFF -> foes stand down & ignore V1!
+            e.windupTimer = 0;
+            e.lungeTimer = 0;
+            e.lungeParriable = false;
+            e.pendingMove = null;
+            e.vx *= Math.max(0, 1 - 6 * dt);
+            if (e.flying || e.type === "mini_maurice" || (e.isBoss && (e.bossId === "maurice" || e.bossId === "earthmover"))) {
+              e.vy *= Math.max(0, 1 - 6 * dt);
+              e.x += e.vx * dt;
+              e.y += e.vy * dt;
+            } else {
+              const oldBIdle = e.y + e.h / 2;
+              e.vy += GRAVITY * dt;
+              e.x += e.vx * dt;
+              e.y += e.vy * dt;
+              e.onGround = false;
+              const newBIdle = e.y + e.h / 2;
+              if (e.vy >= 0) {
+                for (const plat of PLATFORMS) {
+                  if (
+                    e.x + e.w * 0.4 > plat.x &&
+                    e.x - e.w * 0.4 < plat.x + plat.w &&
+                    oldBIdle <= plat.y + 8 &&
+                    newBIdle >= plat.y
+                  ) {
+                    e.y = plat.y - e.h / 2;
+                    e.vy = 0;
+                    e.onGround = true;
+                    break;
+                  }
+                }
+              }
+              if (e.y + e.h / 2 >= FLOOR_Y) {
+                e.y = FLOOR_Y - e.h / 2;
+                e.vy = 0;
+                e.onGround = true;
+              }
+            }
+            e.x = Math.max((e.roomX0 || 0) + 24, Math.min((e.roomX1 || W) - 24, e.x));
+            e.y = Math.max(28, e.y);
           } else if (e.isBoss) {
             updateBossAI(e, p, dt);
           } else {
@@ -9846,8 +9997,10 @@
             e.y = Math.max(28, e.y);
           }
 
-          // Contact melee damage to player
+          // Contact melee damage to player (disabled when Dev Mode Enemy Targeting is OFF)
           if (
+            areEnemiesTargetingPlayer() &&
+            !isDevNoclipActive() &&
             Math.abs(e.x - p.x) < (e.w + p.w) * 0.46 &&
             Math.abs(e.y - p.y) < (e.h + p.h) * 0.46
           ) {
@@ -10340,25 +10493,30 @@
         const inEndingHv = Boolean(camRm && camRm.kind === "hellevator_end");
         const inWalkRm = Boolean(camRm && camRm.kind === "walk");
 
-        const targetZoom = inOpeningHv
-          ? camRm.freefallActive
-            ? 1.24
-            : camRm.dropping
-              ? 1.32
-              : 1.24
-          : inEndingHv
-            ? camRm.dropping
-              ? 1.44
-              : 1.24
-            : inWalkRm
-              ? 1.62
-              : 1.0;
+        const targetZoom = isDevNoclipActive()
+          ? 1.0
+          : inOpeningHv
+            ? camRm.freefallActive
+              ? 1.24
+              : camRm.dropping
+                ? 1.32
+                : 1.24
+            : inEndingHv
+              ? camRm.dropping
+                ? 1.44
+                : 1.24
+              : inWalkRm
+                ? 1.62
+                : 1.0;
 
         const zoomSpeed = inWalkRm ? 5.2 : 5.0;
         camera.zoom += (targetZoom - camera.zoom) * Math.min(1, zoomSpeed * dt);
         if (Math.abs(camera.zoom - targetZoom) < 0.002) camera.zoom = targetZoom;
 
-        if (inOpeningHv && player) {
+        if (isDevNoclipActive() && player) {
+          camera.x += (player.x - camera.x) * Math.min(1, 9.5 * dt);
+          camera.y += (player.y - camera.y) * Math.min(1, 9.5 * dt);
+        } else if (inOpeningHv && player) {
           if (camRm.freefallActive) {
             camera.x = (camRm.entryShaftLeft + camRm.entryShaftRight) / 2;
             camera.y = camRm.ceilingY - 220;
@@ -12932,7 +13090,17 @@
         const hpRatio = Math.max(0, Math.min(1, p.hp / (p.maxHp || 100)));
         const wingHue = Math.round(hpRatio * 52);
         const wingLight = hpRatio <= 0.25 ? 50 + Math.sin(globalClock * 16) * 8 : 56;
-        const wingCol = `hsl(${wingHue}, 96%, ${wingLight}%)`;
+        const isDevFly = isDevNoclipActive();
+        if (isDevFly) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(34, 211, 238, 0.78)";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 30 + Math.sin(globalClock * 8) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        const wingCol = isDevFly ? "#4ade80" : `hsl(${wingHue}, 96%, ${wingLight}%)`;
         const isGodRainbow = Boolean(cheats.godMode);
         const f = p.facing;
         const wx = -f * 9;
@@ -14528,6 +14696,9 @@
         if (cheats.noCooldowns) activeList.push("NO-CD");
         if (cheats.oneHitKill) activeList.push("OHK");
         if (cheats.moonJump) activeList.push("MOON");
+        if (cheats.devMode) activeList.push("DEV");
+        if (isDevNoclipActive()) activeList.push("NOCLIP");
+        if (!areEnemiesTargetingPlayer()) activeList.push("NO-TARGET");
         if (cheats.gameSpeed !== 1) activeList.push(`${cheats.gameSpeed}x`);
         if (activeList.length === 0) return;
 
@@ -14794,6 +14965,12 @@
           return;
         }
 
+        if (k === "n" && cheats.unlocked && cheats.devMode && state === "playing") {
+          evt.preventDefault();
+          setDevNoclip(!cheats.noclipFlight);
+          return;
+        }
+
         if (k === "t") {
           evt.preventDefault();
           if (terminalOpen) closeTerminalShop();
@@ -14919,9 +15096,51 @@
         cheatFlyBtn.textContent = `Moon Jump & Inf Air Jump: ${cheats.moonJump ? "ON" : "OFF"}`;
         cheatFlyBtn.classList.toggle("on", cheats.moonJump);
 
+        if (cheatDevModeBtn && cheatDevControls) {
+          cheatDevModeBtn.textContent = `🛠 Dev Mode: ${cheats.devMode ? "ON" : "OFF"}`;
+          cheatDevModeBtn.classList.toggle("dev-on", cheats.devMode);
+          cheatDevControls.style.display = cheats.devMode ? "flex" : "none";
+        }
+        if (cheatNoclipBtn) {
+          cheatNoclipBtn.textContent = `✈ Noclip + Flight [N]: ${cheats.noclipFlight ? "ON" : "OFF"}`;
+          cheatNoclipBtn.classList.toggle("on", cheats.noclipFlight);
+        }
+        if (cheatEnemyTargetBtn) {
+          cheatEnemyTargetBtn.textContent = `🎯 Enemies Target Player: ${cheats.enemiesTargetPlayer ? "ON" : "OFF"}`;
+          cheatEnemyTargetBtn.classList.toggle("on", cheats.enemiesTargetPlayer);
+          cheatEnemyTargetBtn.classList.toggle("warn-off", !cheats.enemiesTargetPlayer);
+        }
+
         document.querySelectorAll(".cheat-speed-btn").forEach((btn) => {
           btn.classList.toggle("on", Number(btn.dataset.speed) === cheats.gameSpeed);
         });
+      }
+
+      function setDevNoclip(enabled) {
+        cheats.noclipFlight = Boolean(enabled);
+        if (player) {
+          player.vx = 0;
+          player.vy = 0;
+          player.sliding = false;
+          player.slamming = false;
+          player.dashTimer = 0;
+          player.h = player.standH;
+          if (whiplash && whiplash.mode !== "idle") cancelWhiplash(false);
+          if (cheats.noclipFlight && hellevator && hellevator.phase === "start") {
+            hellevator.freefallActive = false;
+            hellevator.entering = false;
+            hellevator.dropping = false;
+          }
+          spawnFloatingText(
+            player.x,
+            player.y - 36,
+            cheats.noclipFlight ? "✈ NOCLIP + FLIGHT ON" : "NOCLIP + FLIGHT OFF",
+            cheats.noclipFlight ? "#22d3ee" : "#facc15",
+            15
+          );
+        }
+        syncCheatButtons();
+        SFX.chime(cheats.noclipFlight ? 4 : 1);
       }
 
       cheatPassForm.addEventListener("submit", (evt) => {
@@ -14998,6 +15217,53 @@
         cheats.moonJump = !cheats.moonJump;
         syncCheatButtons();
         SFX.chime(4);
+      });
+
+      cheatDevModeBtn.addEventListener("click", () => {
+        ensureAudio();
+        cheats.devMode = !cheats.devMode;
+        if (!cheats.devMode) {
+          cheats.noclipFlight = false;
+          cheats.enemiesTargetPlayer = true;
+          if (player) {
+            player.vx = 0;
+            player.vy = 0;
+          }
+        }
+        syncCheatButtons();
+        SFX.chime(cheats.devMode ? 3 : 0);
+        if (player) {
+          spawnFloatingText(
+            player.x,
+            player.y - 38,
+            cheats.devMode ? "🛠 DEV MODE ENABLED" : "DEV MODE DISABLED",
+            cheats.devMode ? "#22d3ee" : "#94a3b8",
+            16
+          );
+        }
+      });
+
+      cheatNoclipBtn.addEventListener("click", () => {
+        ensureAudio();
+        if (!cheats.devMode) cheats.devMode = true;
+        setDevNoclip(!cheats.noclipFlight);
+      });
+
+      cheatEnemyTargetBtn.addEventListener("click", () => {
+        ensureAudio();
+        if (!cheats.devMode) cheats.devMode = true;
+        cheats.enemiesTargetPlayer = !cheats.enemiesTargetPlayer;
+        syncCheatButtons();
+        SFX.chime(cheats.enemiesTargetPlayer ? 2 : 0);
+        if (player) {
+          spawnFloatingText(
+            player.x,
+            player.y - 36,
+            cheats.enemiesTargetPlayer ? "🎯 ENEMIES TARGET PLAYER: ON" : "🎯 ENEMIES TARGET PLAYER: OFF",
+            cheats.enemiesTargetPlayer ? "#4ade80" : "#fb923c",
+            15
+          );
+        }
       });
 
       document.querySelectorAll(".cheat-speed-btn").forEach((btn) => {
