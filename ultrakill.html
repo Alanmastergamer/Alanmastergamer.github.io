@@ -4,8 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>MEGAKILL — Campaign &amp; Terminal Arsenal</title>
-    <link rel="icon" type="image/jpeg" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
-    <link rel="apple-touch-icon" href="https://png.pngtree.com/png-vector/20201129/ourmid/pngtree-black-hole-png-image_2435257.jpg" />
+
     <style>
       * {
         box-sizing: border-box;
@@ -1456,9 +1455,7 @@
           padding: 4px 7px;
           font-size: 0.68rem;
         }
-        .back-label-text {
-          display: none;
-        }
+        .back-label-text { display: inline; }
         .sidebar-collapse-btn {
           padding: 4px 6px;
           font-size: 0.68rem;
@@ -1549,22 +1546,22 @@
       <!-- Left Side UI Rail (Poki-Style Dock) -->
       <aside id="side-rail" class="side-rail" aria-label="Game HUD & Controls">
         <div class="side-top-row">
-          <a href="index.html" id="back-hub-btn" class="back-btn" title="Back to Arcade">&larr;<span class="back-label-text"> Arcade</span></a>
-          <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" title="Hide Side UI for maximum screen">◀</button>
+          <a href="index.html" id="back-hub-btn" class="back-btn" title="Back to Arcade"><span class="back-label-text">Arcade</span></a>
+          <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" title="Hide Side UI for maximum screen">Hide</button>
         </div>
 
-        <h1 class="game-title">⚡ MEGA<span>KILL</span></h1>
+        <h1 class="game-title">MEGA<span>KILL</span></h1>
 
         <div class="side-status-stack">
           <span id="wave-pill" class="hud-btn" style="cursor: default">0-0 TRAINING</span>
           <span id="map-pill" class="hud-btn" style="cursor: default; border-color: #f97316; color: #fed7aa">PRELUDE • RM 1/4</span>
-          <span id="enemies-pill" class="hud-btn" style="cursor: default">WALKING AREA →</span>
+          <span id="enemies-pill" class="hud-btn" style="cursor: default">WALKING AREA</span>
         </div>
 
         <!-- Style Currency Bank (P) + Terminal Shop Button -->
         <div class="bank-row">
           <span id="bank-pill" class="bank-pill" title="Spend Style Points (P) in the Terminal Shop">0 P</span>
-          <button type="button" id="shop-open-btn" class="shop-open-btn" title="Open Hell Terminal Weapon Shop (Hotkey: T)">🛒 SHOP [T]</button>
+          <button type="button" id="shop-open-btn" class="shop-open-btn" title="Open Hell Terminal Weapon Shop (Hotkey: T)">SHOP [T]</button>
         </div>
 
         <div class="side-divider"></div>
@@ -1619,7 +1616,7 @@
             <span class="weapon-key">2</span>
             <div class="weapon-info">
               <span id="wep-shotgun-name" class="weapon-name">SHOTGUN</span>
-              <span id="wep-shotgun-alt" class="weapon-alt">🔒 900 P [T]</span>
+              <span id="wep-shotgun-alt" class="weapon-alt">900 P [T]</span>
             </div>
             <span id="wep-shotgun-tag" class="weapon-alt-tag" style="display: none">STD</span>
           </button>
@@ -1628,7 +1625,7 @@
             <span class="weapon-key">3</span>
             <div class="weapon-info">
               <span id="wep-nailgun-name" class="weapon-name">NAILGUN</span>
-              <span id="wep-nailgun-alt" class="weapon-alt">🔒 1,800 P [T]</span>
+              <span id="wep-nailgun-alt" class="weapon-alt">1,800 P [T]</span>
             </div>
             <span id="wep-nailgun-tag" class="weapon-alt-tag" style="display: none">STD</span>
           </button>
@@ -1637,7 +1634,7 @@
             <span class="weapon-key">4</span>
             <div class="weapon-info" style="flex: 1">
               <span id="wep-railcannon-name" class="weapon-name">RAILCANNON</span>
-              <span id="wep-railcannon-alt" class="weapon-alt">🔒 3,500 P [T]</span>
+              <span id="wep-railcannon-alt" class="weapon-alt">3,500 P [T]</span>
               <div id="rail-charge-track" class="rail-charge-track" style="display: none">
                 <div id="rail-charge-fill" class="rail-charge-fill"></div>
               </div>
@@ -1658,11 +1655,11 @@
 
         <!-- Action Buttons -->
         <div class="side-actions-grid">
-          <button type="button" id="fullscreen-btn" class="hud-btn" title="Toggle Fullscreen (PC &amp; Mobile)">⛶ Full</button>
+          <button type="button" id="fullscreen-btn" class="hud-btn" title="Toggle Fullscreen (PC &amp; Mobile)">Full</button>
           <button type="button" id="pause-btn" class="hud-btn">Pause [P]</button>
           <button type="button" id="mute-btn" class="hud-btn">SFX: ON</button>
           <button type="button" id="restart-btn" class="hud-btn">Restart</button>
-          <button type="button" id="touch-toggle-btn" class="hud-btn" style="grid-column: span 2" title="Toggle On-Screen Mobile Controls">📱 Touch</button>
+          <button type="button" id="touch-toggle-btn" class="hud-btn" style="grid-column: span 2" title="Toggle On-Screen Mobile Controls">Touch</button>
         </div>
 
         <!-- Password Slot / Cheats Button -->
@@ -1674,10 +1671,10 @@
             placeholder="Password..."
             aria-label="Cheat password"
           />
-          <button type="submit" class="cheat-unlock-btn">🔓</button>
+          <button type="submit" class="cheat-unlock-btn">OK</button>
         </form>
         <button type="button" id="cheat-open-btn" class="cheat-open-btn" title="Open / Close Cheat Menu (Hotkey: G)">
-          ⚡ CHEATS [G]
+          CHEATS [G]
         </button>
 
         <div class="side-controls-hint">
@@ -1691,12 +1688,12 @@
       <div id="stage-wrap" class="stage-wrap">
         <!-- Floating Corner Pill shown when Side UI is collapsed -->
         <div class="poki-corner-dock" aria-label="Collapsed HUD controls">
-          <button type="button" id="sidebar-expand-btn" class="poki-mini-btn" title="Show Side UI">▶ HUD</button>
-          <span id="mini-hp-pill" class="poki-mini-stat" style="color: #fca5a5">♥ 100</span>
+          <button type="button" id="sidebar-expand-btn" class="poki-mini-btn" title="Show Side UI">HUD</button>
+          <span id="mini-hp-pill" class="poki-mini-stat" style="color: #fca5a5">HP 100</span>
           <span id="mini-wave-pill" class="poki-mini-stat" style="color: #fde047">0-1</span>
-          <button type="button" id="mini-shop-btn" class="poki-mini-btn" title="Terminal Shop [T]">🛒</button>
-          <button type="button" id="mini-pause-btn" class="poki-mini-btn" title="Pause">⏸</button>
-          <button type="button" id="mini-full-btn" class="poki-mini-btn" title="Fullscreen">⛶</button>
+          <button type="button" id="mini-shop-btn" class="poki-mini-btn" title="Terminal Shop [T]">SHOP</button>
+          <button type="button" id="mini-pause-btn" class="poki-mini-btn" title="Pause">PAUSE</button>
+          <button type="button" id="mini-full-btn" class="poki-mini-btn" title="Fullscreen">FULL</button>
         </div>
 
         <canvas id="gameCanvas" width="1020" height="580"></canvas>
@@ -1706,14 +1703,14 @@
         <div class="terminal-card">
           <div class="terminal-header">
             <div>
-              <h2 class="terminal-title">🖥️ HELL TERMINAL // WEAPON SHOP</h2>
+              <h2 class="terminal-title">HELL TERMINAL // WEAPON SHOP</h2>
               <div style="font-size: 0.72rem; color: #94a3b8">
-                Spend Style Points (P) to unlock new weapons &amp; Alternate Variants. Press <strong>V</strong> (or tap the slot key again) to switch Standard ↔ Alternate!
+                Spend Style Points (P) to unlock new weapons &amp; Alternate Variants. Press <strong>V</strong> (or tap the slot key again) to switch Standard / Alternate!
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px">
               <span id="terminal-balance" class="terminal-balance">0 P</span>
-              <button type="button" id="terminal-close-btn" class="cheat-close-btn" title="Close Terminal (T / Esc)">×</button>
+              <button type="button" id="terminal-close-btn" class="cheat-close-btn" title="Close Terminal (T / Esc)">X</button>
             </div>
           </div>
           <div id="terminal-shop-grid" class="terminal-grid"></div>
@@ -1723,8 +1720,8 @@
       <!-- Password-Protected Cheat Menu Drawer -->
       <aside id="cheat-panel" class="cheat-panel" aria-label="Cheat Menu">
         <div class="cheat-header">
-          <h3 class="cheat-title">⚡ MAJOR ASSISTS / CHEATS</h3>
-          <button type="button" id="cheat-close-btn" class="cheat-close-btn" title="Close Cheat Menu">×</button>
+          <h3 class="cheat-title">MAJOR ASSISTS / CHEATS</h3>
+          <button type="button" id="cheat-close-btn" class="cheat-close-btn" title="Close Cheat Menu">X</button>
         </div>
 
         <div>
@@ -1763,15 +1760,15 @@
           <div class="cheat-section-lbl">Developer Mode</div>
           <div class="cheat-toggle-grid">
             <button type="button" id="cheat-devmode" class="cheat-toggle-btn" style="grid-column: span 2">
-              🛠 Dev Mode: OFF
+              Dev Mode: OFF
             </button>
           </div>
           <div id="cheat-dev-controls" class="cheat-dev-box" style="display: none">
             <button type="button" id="cheat-noclip" class="cheat-toggle-btn" title="Fly freely through all walls & floors (WASD + Shift Turbo • Hotkey: N)">
-              ✈ Noclip + Flight [N]: OFF
+              Noclip + Flight [N]: OFF
             </button>
             <button type="button" id="cheat-enemy-target" class="cheat-toggle-btn on" title="Toggle whether enemies & bosses target and attack the player">
-              🎯 Enemies Target Player: ON
+              Enemies Target Player: ON
             </button>
           </div>
         </div>
@@ -1796,13 +1793,13 @@
               +10,000 P
             </button>
             <button type="button" id="cheat-unlock-weps-btn" class="cheat-action-btn" style="grid-column: span 2; border-color: #a855f7; color: #e9d5ff; background: rgba(168,85,247,0.2)">
-              🔓 Unlock All Weapons &amp; Alternates
+              Unlock All Weapons &amp; Alternates
             </button>
             <button type="button" id="cheat-nuke-btn" class="cheat-action-btn">
               Kill All Foes
             </button>
             <button type="button" id="cheat-skip-btn" class="cheat-action-btn" style="border-color: #38bdf8; color: #bae6fd; background: rgba(56,189,248,0.16)">
-              Next Room &rarr;
+              Next Room
             </button>
           </div>
         </div>
@@ -1882,12 +1879,12 @@
         <!-- Left Hand: Dash, Slide/Slam, Continuous Left/Right Pad -->
         <div class="touch-cluster">
           <div class="touch-row">
-            <button type="button" id="t-dash" class="touch-btn dash">⚡ DASH</button>
-            <button type="button" id="t-slam" class="touch-btn slam">▼ SLIDE</button>
+            <button type="button" id="t-dash" class="touch-btn dash">DASH</button>
+            <button type="button" id="t-slam" class="touch-btn slam">SLIDE</button>
           </div>
           <div id="t-move-pad" class="touch-move-pad" aria-label="Move Left or Right">
-            <div id="t-left" class="touch-move-half">◀</div>
-            <div id="t-right" class="touch-move-half">▶</div>
+            <div id="t-left" class="touch-move-half">L</div>
+            <div id="t-right" class="touch-move-half">R</div>
           </div>
         </div>
 
@@ -1897,13 +1894,13 @@
         <div class="touch-cluster" style="align-items: flex-end">
           <div class="touch-row">
             <button type="button" id="t-swap" class="touch-btn">SWAP</button>
-            <button type="button" id="t-whip" class="touch-btn whip">🪝 WHIP</button>
-            <button type="button" id="t-parry" class="touch-btn parry">✋ PARRY</button>
+            <button type="button" id="t-whip" class="touch-btn whip">WHIP</button>
+            <button type="button" id="t-parry" class="touch-btn parry">PARRY</button>
           </div>
           <div class="touch-row">
-            <button type="button" id="t-alt" class="touch-btn alt">🪙 ALT</button>
-            <button type="button" id="t-jump" class="touch-btn jump">▲ JUMP</button>
-            <button type="button" id="t-fire" class="touch-btn fire">🔥 FIRE</button>
+            <button type="button" id="t-alt" class="touch-btn alt">ALT</button>
+            <button type="button" id="t-jump" class="touch-btn jump">JUMP</button>
+            <button type="button" id="t-fire" class="touch-btn fire">FIRE</button>
           </div>
         </div>
       </div>
@@ -2169,7 +2166,7 @@
               tutorialHint: "Press [RMB] to toss a Coin • Shoot the Coin [LMB] to +RICOSHOT into foes (chain multiple!)",
               fastCoins: true,
               trainingSpawns: [
-                { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN → [LMB] SHOOT COIN", taskColor: "#facc15" },
+                { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN - [LMB] SHOOT COIN", taskColor: "#facc15" },
                 { type: "stray", x: 790, y: 365 - 23, taskLabel: "RICOSHOT WITH COIN", taskColor: "#facc15" },
                 { type: "stray", x: 860, y: 215 - 23, taskLabel: "CHAIN COINS [RMB] + [LMB]", taskColor: "#fde047" },
               ],
@@ -2381,16 +2378,12 @@
           name: "LIKE ANTENNAS TO HEAVEN",
           mapIdx: 4,
           isBossStage: true,
+          isEarthmoverTitanOnly: true,
           parTime: 285,
           parStyle: 8000,
           clearBonus: 6200,
           rooms: [
-            { kind: "walk", hallStyle: "earthmover_outside", title: "OUTSIDE WARFRONT CATWALK" },
-            { kind: "combat", arenaLayout: "earthmover_deck", outsideEarthmover: true, title: "EARTHMOVER EXTERIOR DECK", enemies: ["brute", "phantom", "sniper", "mini_cerberus", "mini_maurice", "drone"] },
-            { kind: "walk", hallStyle: "slaughter_rail", title: "UPPER CHASSIS BRIDGE" },
-            { kind: "combat", arenaLayout: "warfront_gantry", outsideEarthmover: true, title: "ANTENNA DEFENSE PLATFORM", enemies: ["phantom", "sniper", "mini_swordsmachine", "mini_cerberus", "mini_maurice", "brute"] },
-            { kind: "walk", hallStyle: "earthmover_outside", title: "CEREBRAL ACCESS WALKWAY" },
-            { kind: "boss", arenaLayout: "earthmover_boss_deck", bossKey: 45, outsideEarthmover: true, hpOverride: 9000, title: "1000-THR EARTHMOVER" },
+            { kind: "earthmover_titan", title: "1000-THR EARTHMOVER" },
           ],
         },
         {
@@ -3299,7 +3292,7 @@
             name: "PUMP CHARGE",
             fullName: "Pump Charge Shotgun",
             altLabel: "RMB: Pump (1-3 / Over)",
-            desc: "RMB pumps pressure (1→3x for 10–18 pellets!). 4th pump = Overpump Mega-Explosion!",
+            desc: "RMB pumps pressure (1 to 3x for 10-18 pellets!). 4th pump = Overpump Mega-Explosion!",
             cost: 1400,
           },
           sawed_on: {
@@ -4191,6 +4184,12 @@
 
       function buildActiveLevelRooms(levelIdx) {
         const target = CAMPAIGN_LEVELS[levelIdx] || CAMPAIGN_LEVELS[0];
+        if (target.isEarthmoverTitanOnly) {
+          activeBattleRoomCount = 0;
+          activeLevelRoomsForIdx = levelIdx;
+          activeLevelRooms = [{ kind: "earthmover_titan", title: "1000-THR EARTHMOVER" }];
+          return activeLevelRooms;
+        }
         let bodyRooms = [];
 
         if (!target.isBossStage && Array.isArray(target.randomRoomRange) && Array.isArray(target.roomPool) && target.roomPool.length >= 2) {
@@ -4245,6 +4244,9 @@
         const target = lvl || getCurrentLevel();
         if (target === getCurrentLevel() && activeLevelRooms && activeLevelRoomsForIdx === currentLevelIndex) {
           return activeLevelRooms;
+        }
+        if (target.isEarthmoverTitanOnly) {
+          return [{ kind: "earthmover_titan", title: "1000-THR EARTHMOVER" }];
         }
         return [
           { kind: "hellevator_start", title: "HELLEVATOR // ENTRY LOBBY" },
@@ -4481,6 +4483,12 @@
         );
       }
 
+      function getEarthmoverTitanFullZoom() {
+        const zx = (W * 0.94) / 5650;
+        const zy = (H * 0.92) / 3480;
+        return Math.min(zx, zy);
+      }
+
       function buildLevelWorld(levelIdx) {
         const lvl = CAMPAIGN_LEVELS[levelIdx] || CAMPAIGN_LEVELS[0];
         const rooms = getLevelRooms(lvl);
@@ -4490,6 +4498,37 @@
         PLATFORMS = [];
         HOOKPOINTS = [];
         hazardFloorZones = [];
+
+        if (lvl.isEarthmoverTitanOnly) {
+          const titanW = 6200;
+          const titanFloorY = 3420;
+          worldRooms = [
+            {
+              idx: 0,
+              kind: "earthmover_titan",
+              title: "1000-THR EARTHMOVER",
+              raw: rooms[0],
+              x0: 0,
+              x1: titanW,
+              w: titanW,
+              width: titanW,
+              y0: 0,
+              floorY: titanFloorY,
+              ceilingY: 0,
+              introPanTimer: 2.0,
+              platforms: [],
+              hookpoints: [],
+              localHazardFloorZones: [],
+              hazardFloorZones: [],
+              activated: true,
+              cleared: true,
+              locked: false,
+              visited: true,
+            },
+          ];
+          worldTotalWidth = titanW;
+          return;
+        }
 
         // 1. Lay out ALL horizontal rooms edge-to-edge along one continuous X-axis!
         let cursorX = 0;
@@ -4790,7 +4829,23 @@
           puzzle = null;
           wave25 = null;
 
-          if (rm.kind === "hellevator_start") {
+          if (rm.kind === "earthmover_titan") {
+            player.x = 460;
+            player.y = rm.floorY - player.standH / 2;
+            player.vx = 0;
+            player.vy = 0;
+            player.onGround = true;
+            player.dropInActive = false;
+            player.hp = player.maxHp;
+            player.stamina = player.maxStamina;
+            player.coins = player.maxCoins;
+            player.railCharge = 1.0;
+            rm.introPanTimer = 2.0;
+            camera.zoom = getEarthmoverTitanFullZoom();
+            camera.x = 3050;
+            camera.y = 1800;
+            bannerTimer = 0;
+          } else if (rm.kind === "hellevator_start") {
             const entryMid = (rm.entryShaftLeft + rm.entryShaftRight) / 2;
             player.x = entryMid;
             player.y = rm.ceilingY - 220;
@@ -4897,7 +4952,7 @@
         spawnShockwave(doorX, FLOOR_Y - 54, 150, isEnd ? "#fde047" : "#4ade80", 5);
         spawnParticles(doorX, FLOOR_Y - 54, isEnd ? "#fde047" : "#86efac", 18, 220, 180, 3.5);
         showBanner(
-          isEnd ? "HELLEVATOR OPEN →" : "EXIT OPEN →",
+          isEnd ? "HELLEVATOR OPEN" : "EXIT OPEN",
           "",
           1.6
         );
@@ -5093,17 +5148,17 @@
           if (altEl) {
             if (!unlocked) {
               altEl.textContent = training
-                ? "🔒 TRAINING"
-                : `🔒 ${WEAPON_CATALOG[id].std.cost.toLocaleString()} P [T]`;
+                ? "LOCKED: TRAINING"
+                : `LOCKED: ${WEAPON_CATALOG[id].std.cost.toLocaleString()} P [T]`;
             } else if (id === "shotgun" && variant === "pump" && player) {
               altEl.textContent =
                 player.shotgunPumps >= 4
-                  ? "⚠ OVERPUMP READY!"
+                  ? "OVERPUMP READY!"
                   : `PUMPS: ${player.shotgunPumps}/3 [RMB]`;
             } else if (id === "nailgun" && (variant === "overheat" || variant === "alt_overheat") && player) {
               altEl.textContent =
                 player.overheatTimer > 0
-                  ? "🔥 OVERHEATING!"
+                  ? "OVERHEATING!"
                   : `HEAT: ${Math.round(player.overheatCharge * 100)}% [RMB]`;
             } else if (id === "railcannon" && player) {
               altEl.textContent = player.railCharge >= 1 ? def.altLabel : `CHARGING ${Math.round(player.railCharge * 100)}%`;
@@ -5197,7 +5252,7 @@
             const info = document.createElement("div");
             info.className = "shop-var-info";
             info.innerHTML = `
-              <span class="shop-var-name" style="color:${item.color || "#f8fafc"}">${item.isAlt ? "⚡ " : ""}${item.fullName}</span>
+              <span class="shop-var-name" style="color:${item.color || "#f8fafc"}">${item.isAlt ? "ALT: " : ""}${item.fullName}</span>
               <span class="shop-var-desc">${item.desc}</span>
             `;
 
@@ -5205,7 +5260,7 @@
             btn.type = "button";
             if (equipped) {
               btn.className = "shop-var-btn equipped";
-              btn.textContent = "EQUIPPED ✓";
+              btn.textContent = "EQUIPPED";
             } else if (owned) {
               btn.className = "shop-var-btn equip";
               btn.textContent = "EQUIP";
@@ -5312,10 +5367,10 @@
         screenShake = 0.36;
         const bannerTitle =
           count > 1
-            ? `⚠️ TWIN ${def.name} ⚠️`
+            ? `TWIN ${def.name}`
             : def.id === "earthmover"
-              ? `⚡ ${def.name} ⚡`
-              : `⚠️ ${def.name} ⚠️`;
+              ? `${def.name}`
+              : `${def.name}`;
         showBanner(bannerTitle, "", 2.4);
       }
 
@@ -5365,13 +5420,13 @@
           puzzle = {
             kind: "sequence",
             title: "PUZZLE: SEQUENCE SWITCHES",
-            hint: "Shoot or punch the 4 switches in order: 1 → 2 → 3 → 4!",
+            hint: "Shoot or punch the 4 switches in order: 1 - 2 - 3 - 4!",
             switches,
             nextStep: 1,
             previewTimer: 2.2,
             solved: false,
           };
-          showBanner(`WAVE ${wNum} // PUZZLE ROUND`, "SEQUENCE SWITCHES — HIT TARGETS 1 → 2 → 3 → 4", 2.6);
+          showBanner(`WAVE ${wNum} // PUZZLE ROUND`, "SEQUENCE SWITCHES - HIT TARGETS 1 - 2 - 3 - 4", 2.6);
         } else if (variantIdx === 1) {
           // PUZZLE 2 (Wave 15): PARRY CONDUIT (Deflection Puzzle)
           puzzle = {
@@ -5447,7 +5502,7 @@
             nextStep: 1,
             solved: false,
           };
-          showBanner(`WAVE ${wNum} // OMEGA PUZZLE`, "MASTER ALL TECH: SLAM → PARRY → SEQUENCE", 2.6);
+          showBanner(`WAVE ${wNum} // OMEGA PUZZLE`, "MASTER ALL TECH: SLAM - PARRY - SEQUENCE", 2.6);
         }
 
         SFX.wave();
@@ -5464,7 +5519,7 @@
         addStyle("+PUZZLE SOLVED", 500, "#38bdf8");
         spawnShockwave(player.x, player.y, 180, "#38bdf8", 5);
         projectiles = [];
-        openArenaExit("+45 BLOOD & +500 STYLE • WALK THROUGH THE RIGHT EXIT GATE →");
+        openArenaExit("+45 BLOOD & +500 STYLE - WALK THROUGH THE RIGHT EXIT GATE");
       }
 
       function handlePuzzleSwitchHit(sw, listRef) {
@@ -5590,7 +5645,7 @@
           screenShake = 0.32;
           spawnShockwave(b.x + b.w * 0.5, b.y - 34, 130, "#38bdf8", 5);
           showBanner(
-            "⚠️ WAVE 25 [1/3] // SANS ⚠️",
+            "WAVE 25 [1/3] // SANS",
             "SHOOT SANS ON TOP OF THE BOX • STAND STILL FOR BLUE BONES!",
             2.8
           );
@@ -5640,7 +5695,7 @@
           screenShake = 0.32;
           spawnShockwave(b.x + b.w * 0.5, b.y - 34, 140, "#facc15", 5);
           showBanner(
-            "🎹 WAVE 25 [2/3] // IMMORTAL PIANO 🎹",
+            "WAVE 25 [2/3] // IMMORTAL PIANO",
             "IT'S IMMORTAL! SURVIVE RUSH E UNTIL IT EXPLODES!",
             2.8
           );
@@ -5686,7 +5741,7 @@
           screenShake = 0.38;
           spawnShockwave(b.x + b.w * 0.5, b.y - 45, 160, "#ef4444", 6);
           showBanner(
-            "⚡ WAVE 25 [3/3] // V3 ⚡",
+            "WAVE 25 [3/3] // V3",
             "FINAL GUARDIAN ON THE BOX — SHOOT & PARRY V3 TO CLEAR WAVE 25!",
             2.8
           );
@@ -5993,7 +6048,7 @@
               spawnParticles(pianoBoss.x, pianoBoss.y, "#ffffff", 26, 420, 520, 6);
               spawnParticles(pianoBoss.x, pianoBoss.y, "#18181b", 22, 380, 520, 5);
               spawnParticles(pianoBoss.x, pianoBoss.y, "#facc15", 20, 340, 320, 4);
-              spawnFloatingText(pianoBoss.x, pianoBoss.y - 36, "🎹 RUSH E FINALE BOOM! 🎹", "#fde047", 24);
+              spawnFloatingText(pianoBoss.x, pianoBoss.y - 36, "RUSH E FINALE BOOM!", "#fde047", 24);
               addStyle("+RUSH E SURVIVED", 1000, "#fde047");
 
               // Remove the Immortal Piano so Stage 3 (V3) spawns next!
@@ -6198,7 +6253,7 @@
               ctx.fillStyle = "#fde047";
               ctx.font = '900 12px "Segoe UI", sans-serif';
               ctx.textAlign = "center";
-              ctx.fillText("♪", kx + hz.w / 2, b.y + 20);
+              ctx.fillText("NOTE", kx + hz.w / 2, b.y + 20);
             } else {
               const ky = b.y + hz.relY;
               ctx.fillStyle = hz.isBlack ? "#1e1b4b" : "#f8fafc";
@@ -6344,7 +6399,7 @@
         SFX.bossIntro();
         screenShake = 0.32;
         spawnShockwave(bx, by, 140, def.accent, 6);
-        showBanner(`⚠️ ${def.name} ⚠️`, wNum > 50 ? `ENDLESS WAVE ${wNum} BOSS` : def.title, 3.0);
+        showBanner(`${def.name}`, wNum > 50 ? `ENDLESS WAVE ${wNum} BOSS` : def.title, 3.0);
       }
 
       // =========================================================================
@@ -6570,7 +6625,7 @@
                   screenShake = 0.45;
                   spawnShockwave(other.x, other.y, 260, "#ef4444", 7);
                   spawnFloatingText(other.x, other.y - other.h / 2 - 24, "ENRAGED!", "#ef4444", 24);
-                  showBanner(`⚠️ ${other.bossName} ENRAGED! ⚠️`, "THE SURVIVING CERBERUS ABSORBS ITS TWIN'S FURY!", 2.4);
+                  showBanner(`${other.bossName} ENRAGED!`, "THE SURVIVING CERBERUS ABSORBS ITS TWIN'S FURY!", 2.4);
                 }
               });
             }
@@ -6789,7 +6844,7 @@
           spawnFloatingText(
             lastCoin.x,
             lastCoin.y - 22,
-            `⚡ QUAD RICOSHOT ALL (${roomTargets.length})!`,
+            `QUAD RICOSHOT ALL (${roomTargets.length})!`,
             "#fde047",
             22
           );
@@ -7050,7 +7105,7 @@
         spawnShockwave(anchorX, anchorY, 260, "#fde047", 6);
         spawnShockwave(anchorX, anchorY, 175, "#38bdf8", 5);
         spawnParticles(anchorX, anchorY, "#38bdf8", 22, 340, 220, 4);
-        spawnFloatingText(anchorX, anchorY - 34, "⚡ CONDUCTOR SHOCK! ⚡", "#fde047", 21);
+        spawnFloatingText(anchorX, anchorY - 34, "CONDUCTOR SHOCK!", "#fde047", 21);
 
         let shockedCount = 0;
         if (primaryTarget && !primaryTarget.dead) {
@@ -7572,7 +7627,7 @@
             SFX.chime(player.shotgunPumps);
             const pLabel =
               player.shotgunPumps >= 4
-                ? "⚠ OVERPUMP READY!"
+                ? "OVERPUMP READY!"
                 : `PUMP x${player.shotgunPumps}`;
             const pCol = player.shotgunPumps >= 4 ? "#ef4444" : "#4ade80";
             spawnFloatingText(player.x, player.y - 36, pLabel, pCol, 15);
@@ -7634,7 +7689,7 @@
             player.altCd = cheats.noCooldowns ? 0.2 : 1.2;
             SFX.boom();
             addStyle("+OVERHEAT", 120, "#fb923c");
-            spawnFloatingText(player.x, player.y - 38, "🔥 HEATSINK BURST!", "#fb923c", 16);
+            spawnFloatingText(player.x, player.y - 38, "HEATSINK BURST!", "#fb923c", 16);
           } else if (variant === "alt_overheat") {
             if (player.overheatCharge < 0.6 && !cheats.noCooldowns) {
               SFX.buzz();
@@ -9132,6 +9187,9 @@
 
           if (wave25) {
             updateWave25(dt);
+          } else if (worldRooms[0] && worldRooms[0].kind === "earthmover_titan") {
+            p.x = Math.max(60, Math.min(worldRooms[0].w - 60, p.x));
+            p.y = Math.max(60, Math.min(worldRooms[0].floorY + 120, p.y));
           } else if (worldRooms.length > 1) {
             const startHv = worldRooms[0];
             if (startHv && startHv.kind === "hellevator_start" && p.y < -20 && p.x >= startHv.roomLeft - 120 && p.x <= startHv.roomRight + 120) {
@@ -9189,7 +9247,32 @@
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
-        if (wave25) {
+        const titanRm = worldRooms[currentRoomIndex] && worldRooms[currentRoomIndex].kind === "earthmover_titan" ? worldRooms[currentRoomIndex] : null;
+        if (titanRm) {
+          // 7-4 Single Giant Earthmover: flat warfront ground only (no levels/floors/enemies yet!)
+          if (p.x < 120) {
+            p.x = 120;
+            if (p.sliding) p.sliding = false;
+          }
+          if (p.x > titanRm.w - 120) {
+            p.x = titanRm.w - 120;
+            if (p.sliding) p.sliding = false;
+          }
+          if (p.y < 80) {
+            p.y = 80;
+            p.vy = Math.max(0, p.vy);
+          }
+          p.onGround = false;
+          if (p.y + p.h / 2 >= titanRm.floorY) {
+            p.y = titanRm.floorY - p.h / 2;
+            if (p.slamming) {
+              triggerGroundSlamImpact(p.x, titanRm.floorY);
+            }
+            p.vy = 0;
+            p.onGround = true;
+            p.jumpsLeft = 2;
+          }
+        } else if (wave25) {
           updateWave25(dt);
           const b = wave25.box;
           // Carry player smoothly with the moving box
@@ -9495,7 +9578,7 @@
                   hurtPlayer(16, 0);
                   spawnParticles(p.x, FLOOR_Y - 4, "#38bdf8", 12, 220, 320, 3.2);
                   spawnParticles(p.x, FLOOR_Y - 4, "#ef4444", 10, 200, 320, 3.2);
-                  spawnFloatingText(p.x, p.y - 44, "⚡ HAZARD FLOOR!", "#fca5a5", 15);
+                  spawnFloatingText(p.x, p.y - 44, "HAZARD FLOOR!", "#fca5a5", 15);
                   // Electric jolt upward so player can immediately jump/whiplash to a safe platform
                   p.vy = -340;
                   p.onGround = false;
@@ -10044,7 +10127,7 @@
 
           const coinFloor = wave25
             ? wave25.box.y + wave25.box.h - 10
-            : inStartHvCoin
+            : curCoinRm && (inStartHvCoin || curCoinRm.kind === "earthmover_titan")
               ? curCoinRm.floorY - 4
               : FLOOR_Y - 4;
           if (c.y >= coinFloor || c.life <= 0) c.dead = true;
@@ -10122,7 +10205,7 @@
         const inStartHvProj = Boolean(curProjRm && curProjRm.kind === "hellevator_start");
         const projMinX = inStartHvProj ? curProjRm.roomLeft : curProjRm && curProjRm.locked ? curProjRm.x0 : 0;
         const projWorldW = inStartHvProj ? curProjRm.roomRight : curProjRm && curProjRm.locked ? curProjRm.x1 : worldTotalWidth;
-        const projFloorY = inStartHvProj ? curProjRm.floorY : FLOOR_Y;
+        const projFloorY = curProjRm && (inStartHvProj || curProjRm.kind === "earthmover_titan") ? curProjRm.floorY : FLOOR_Y;
         projectiles.forEach((pr) => {
           if (pr.dead) return;
           if (pr.kind === "core" || pr.kind === "boss_mortar") {
@@ -10297,7 +10380,7 @@
                         if (puzzle.cores.every((c) => c.destroyed)) completePuzzleRound();
                       } else {
                         puzzle.stage = 3;
-                        puzzle.hint = "STAGE 3/3: Shoot the 3 switches in order: 1 → 2 → 3!";
+                        puzzle.hint = "STAGE 3/3: Shoot the 3 switches in order: 1 - 2 - 3!";
                         SFX.chime(2);
                       }
                     } else {
@@ -10340,7 +10423,7 @@
                   jumpstartCable = { enemy: e, charge: 0.15, lastX: e.x, lastY: e.y };
                   SFX.whiplashLatch();
                   spawnShockwave(e.x, e.y, 50, "#fde047", 3.5);
-                  spawnFloatingText(e.x, e.y - 30, "⚡ CABLE ATTACHED!", "#fde047", 15);
+                  spawnFloatingText(e.x, e.y - 30, "CABLE ATTACHED!", "#fde047", 15);
                   damageEnemy(e, pr.damage, 0, 0, "+JUMPSTART");
                 } else if (pr.kind === "drill_shot") {
                   activeDrills.push({ enemy: e, life: 4.5, tickCd: 0.2 });
@@ -10489,31 +10572,55 @@
 
         // --- Dynamic Camera: Seamless Glide Across Opening Hellevator, Hallways, Arenas & Ending Hellevator! ---
         const camRm = worldRooms[currentRoomIndex];
+        const inTitanOnly = Boolean(camRm && camRm.kind === "earthmover_titan");
         const inOpeningHv = Boolean(camRm && camRm.kind === "hellevator_start");
         const inEndingHv = Boolean(camRm && camRm.kind === "hellevator_end");
         const inWalkRm = Boolean(camRm && camRm.kind === "walk");
 
-        const targetZoom = isDevNoclipActive()
-          ? 1.0
-          : inOpeningHv
-            ? camRm.freefallActive
-              ? 1.24
-              : camRm.dropping
-                ? 1.32
-                : 1.24
-            : inEndingHv
-              ? camRm.dropping
-                ? 1.44
-                : 1.24
-              : inWalkRm
-                ? 1.62
-                : 1.0;
+        if (inTitanOnly && camRm.introPanTimer > 0) {
+          camRm.introPanTimer = Math.max(0, camRm.introPanTimer - dt);
+        }
 
-        const zoomSpeed = inWalkRm ? 5.2 : 5.0;
+        const titanIntroActive = Boolean(inTitanOnly && camRm.introPanTimer > 0);
+        const targetZoom = titanIntroActive
+          ? getEarthmoverTitanFullZoom()
+          : inTitanOnly
+            ? isDevNoclipActive()
+              ? 0.72
+              : 0.92
+            : isDevNoclipActive()
+              ? 1.0
+              : inOpeningHv
+                ? camRm.freefallActive
+                  ? 1.24
+                  : camRm.dropping
+                    ? 1.32
+                    : 1.24
+                : inEndingHv
+                  ? camRm.dropping
+                    ? 1.44
+                    : 1.24
+                  : inWalkRm
+                    ? 1.62
+                    : 1.0;
+
+        const zoomSpeed = inTitanOnly ? (titanIntroActive ? 8.0 : 3.6) : inWalkRm ? 5.2 : 5.0;
         camera.zoom += (targetZoom - camera.zoom) * Math.min(1, zoomSpeed * dt);
-        if (Math.abs(camera.zoom - targetZoom) < 0.002) camera.zoom = targetZoom;
+        if (Math.abs(camera.zoom - targetZoom) < 0.001) camera.zoom = targetZoom;
 
-        if (isDevNoclipActive() && player) {
+        if (titanIntroActive) {
+          camera.x += (3050 - camera.x) * Math.min(1, 8.0 * dt);
+          camera.y += (1800 - camera.y) * Math.min(1, 8.0 * dt);
+        } else if (inTitanOnly && player) {
+          const halfW = (W / 2) / camera.zoom;
+          const halfH = (H / 2) / camera.zoom;
+          const focusX = player.x + (isDevNoclipActive() ? 0 : player.facing * 70);
+          const focusY = player.y - (isDevNoclipActive() ? 0 : 60);
+          const clampedX = Math.max(halfW, Math.min(camRm.w - halfW, focusX));
+          const clampedY = Math.max(halfH - 80, Math.min(camRm.floorY + 260 - halfH, focusY));
+          camera.x += (clampedX - camera.x) * Math.min(1, 6.5 * dt);
+          camera.y += (clampedY - camera.y) * Math.min(1, 6.5 * dt);
+        } else if (isDevNoclipActive() && player) {
           camera.x += (player.x - camera.x) * Math.min(1, 9.5 * dt);
           camera.y += (player.y - camera.y) * Math.min(1, 9.5 * dt);
         } else if (inOpeningHv && player) {
@@ -10594,7 +10701,7 @@
         if (shopOpenBtn) {
           shopOpenBtn.classList.toggle("locked-spot", !atTerminal);
           shopOpenBtn.classList.toggle("at-terminal", atTerminal);
-          shopOpenBtn.textContent = atTerminal ? "🛒 SHOP [T]" : "🔒 SHOP";
+          shopOpenBtn.textContent = atTerminal ? "SHOP [T]" : "SHOP (LOCKED)";
           shopOpenBtn.title = atTerminal
             ? "Open Hell Terminal Weapon Shop (Hotkey: T)"
             : "Shop is ONLY accessible at the Opening or Ending Hellevator Terminal";
@@ -10609,20 +10716,24 @@
         wavePill.classList.toggle("wave-badge-puzzle", kind === "puzzle");
         wavePill.textContent = `${lvl.code}: ${lvl.name}`;
 
-        if (hellevator) {
+        if (worldRooms[currentRoomIndex] && worldRooms[currentRoomIndex].kind === "earthmover_titan") {
+          enemiesPill.textContent = "1000-THR EARTHMOVER";
+          enemiesPill.style.borderColor = "#ef4444";
+          enemiesPill.style.color = "#fca5a5";
+        } else if (hellevator) {
           enemiesPill.textContent = hellevator.freefallActive
-            ? `FREEFALL ${hellevator.freefallTimer.toFixed(1)}s ▼`
+            ? `FREEFALL ${hellevator.freefallTimer.toFixed(1)}s`
             : hellevator.phase === "start"
-              ? "HELLEVATOR: DROP ▼"
-              : "EXIT HELLEVATOR ▼";
+              ? "HELLEVATOR: DROP"
+              : "EXIT HELLEVATOR";
           enemiesPill.style.borderColor = "#fde047";
           enemiesPill.style.color = "#fef08a";
         } else if (walkArea) {
-          enemiesPill.textContent = "WALKING AREA →";
+          enemiesPill.textContent = "WALKING AREA";
           enemiesPill.style.borderColor = "#4ade80";
           enemiesPill.style.color = "#86efac";
         } else if (arenaExitOpen) {
-          enemiesPill.textContent = isFinalRoomOfLevel() ? "HELLEVATOR →" : "EXIT OPEN →";
+          enemiesPill.textContent = isFinalRoomOfLevel() ? "HELLEVATOR" : "EXIT OPEN";
           enemiesPill.style.borderColor = isFinalRoomOfLevel() ? "#fde047" : "#4ade80";
           enemiesPill.style.color = isFinalRoomOfLevel() ? "#fef08a" : "#86efac";
         } else if (puzzle) {
@@ -10655,12 +10766,12 @@
         }
 
         if (tSlamBtn && player) {
-          tSlamBtn.textContent = player.onGround ? "▼ SLIDE" : "▼ SLAM";
+          tSlamBtn.textContent = player.onGround ? "SLIDE" : "SLAM";
         }
 
         const miniHpEl = document.getElementById("mini-hp-pill");
         const miniWaveEl = document.getElementById("mini-wave-pill");
-        if (miniHpEl) miniHpEl.textContent = `♥ ${Math.ceil(player.hp)}`;
+        if (miniHpEl) miniHpEl.textContent = `HP ${Math.ceil(player.hp)}`;
         if (miniWaveEl) miniWaveEl.textContent = getCurrentLevel().code;
 
         const rank = getCurrentRank();
@@ -10686,7 +10797,7 @@
 
         // Apply Dynamic Camera Transform (Seamless zoom & pan across the entire continuous level!)
         ctx.save();
-        if (camera.zoom > 1.001 || Math.abs(camera.x - W / 2) > 0.5 || Math.abs(camera.y - H / 2) > 0.5) {
+        if (Math.abs(camera.zoom - 1) > 0.001 || Math.abs(camera.x - W / 2) > 0.5 || Math.abs(camera.y - H / 2) > 0.5) {
           ctx.translate(W / 2, H / 2);
           ctx.scale(camera.zoom, camera.zoom);
           ctx.translate(-camera.x, -camera.y);
@@ -10695,7 +10806,10 @@
         const startHv = worldRooms[0];
         const inStartFreefall = Boolean(startHv && startHv.kind === "hellevator_start" && startHv.freefallActive);
 
-        if (inStartFreefall) {
+        const inTitanOnlyDraw = Boolean(startHv && startHv.kind === "earthmover_titan");
+        if (inTitanOnlyDraw) {
+          drawColossalEarthmoverOnly(startHv);
+        } else if (inStartFreefall) {
           // 5-Second Freefall Shaft (Exact 88px Exit Hellevator width!)
           drawHellevatorFreefall(startHv);
         } else if (worldRooms.length > 0) {
@@ -11058,7 +11172,7 @@
             ctx.font = '900 22px "Segoe UI", sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("♫", 0, 1);
+            ctx.fillText("N", 0, 1);
           } else {
             ctx.fillStyle = pr.color;
             ctx.beginPath();
@@ -11644,7 +11758,7 @@
         ctx.font = '800 11px "Courier New", monospace';
         ctx.textAlign = "center";
         ctx.fillText(
-          isExitHv ? "HELLEVATOR →" : isBossNext ? "⚠ BOSS CHAMBER →" : "ENTER CHAMBER →",
+          isExitHv ? "HELLEVATOR" : isBossNext ? "BOSS CHAMBER" : "ENTER CHAMBER",
           gx - 19,
           FLOOR_Y - gateH - 28
         );
@@ -11727,7 +11841,7 @@
           ctx.fillStyle = isHellevator ? "#fde047" : "#86efac";
           ctx.font = '900 12px "Segoe UI", sans-serif';
           ctx.textAlign = "center";
-          ctx.fillText(isHellevator ? "HELLEVATOR →" : "EXIT OPEN →", W - 67, dy - 20 + bob);
+          ctx.fillText(isHellevator ? "HELLEVATOR" : "EXIT OPEN", W - 67, dy - 20 + bob);
         }
         ctx.restore();
       }
@@ -11824,7 +11938,7 @@
         ctx.fillText(`${lvl.code} // ${lvl.name}`, sMid, badgeY + 15);
         ctx.font = '800 10px "Courier New", monospace';
         ctx.fillStyle = "#fde047";
-        ctx.fillText(`▼ FREEFALL  ${hv.freefallTimer.toFixed(1)}s ▼`, sMid, badgeY + 30);
+        ctx.fillText(`FREEFALL  ${hv.freefallTimer.toFixed(1)}s`, sMid, badgeY + 30);
 
         // Gentle fade-in at the start of the 5s drop
         const elapsed = hv.freefallDuration - hv.freefallTimer;
@@ -12066,7 +12180,7 @@
         ctx.fillStyle = isEnd ? "#fef08a" : "#fca5a5";
         ctx.font = '900 10px "Courier New", monospace';
         ctx.textAlign = "center";
-        ctx.fillText(isEnd ? "▼ EXIT ▼" : "▼ DROP ▼", shaftMid, hvFloor - 126);
+        ctx.fillText(isEnd ? "EXIT" : "DROP", shaftMid, hvFloor - 126);
 
         // SOLID FLOOR SLAB (18px thick)
         const slabH = 18;
@@ -12176,8 +12290,8 @@
         ctx.fillStyle = nearTerm ? "#fef08a" : "#e2e8f0";
         ctx.fillText(
           nearTerm
-            ? "AT TERMINAL: Press [T] to open Weapon Shop • Or drop down the right shaft ▼"
-            : "Stand at the Terminal to open Shop [T] • Step into the right floor shaft to drop ▼",
+            ? "AT TERMINAL: Press [T] to open Weapon Shop - Or drop down the right shaft"
+            : "Stand at the Terminal to open Shop [T] - Step into the right floor shaft to drop",
           W / 2,
           by + 35
         );
@@ -12275,7 +12389,7 @@
         ctx.fillText(`WALKING AREA // NEXT: ${info.label}`, W / 2, by + 17);
         ctx.font = '700 11.5px "Segoe UI", sans-serif';
         ctx.fillStyle = "#e2e8f0";
-        ctx.fillText("Move right → through the blast gate to enter the combat chamber", W / 2, by + 34);
+        ctx.fillText("Move right through the blast gate to enter the combat chamber", W / 2, by + 34);
         ctx.restore();
       }
 
@@ -12330,7 +12444,7 @@
           ctx.fillStyle = "rgba(254, 240, 138, 0.72)";
           ctx.font = '900 10.5px "Courier New", monospace';
           ctx.textAlign = "center";
-          ctx.fillText("⚠ HIGH-VOLTAGE SCORCHED FLOOR — STAY ON PLATFORMS ⚠", z.x1 + zw / 2, FLOOR_Y + 24);
+          ctx.fillText("HIGH-VOLTAGE SCORCHED FLOOR - STAY ON PLATFORMS", z.x1 + zw / 2, FLOOR_Y + 24);
         });
         ctx.restore();
       }
@@ -12355,7 +12469,7 @@
               ctx.fillStyle = "#fde047";
               ctx.font = '900 14px "Segoe UI", sans-serif';
               ctx.textAlign = "center";
-              ctx.fillText("⚡", hb.x1, 34);
+              ctx.fillText("!", hb.x1, 34);
             }
           } else {
             // Blazing active beam!
@@ -12371,6 +12485,194 @@
           }
           ctx.restore();
         });
+      }
+
+      function drawColossalEarthmoverOnly(rm) {
+        const groundY = rm.floorY || 3420;
+        const deckY = 1940;
+        const headFloorY = 640;
+        const headCeilY = 230;
+        const brainX = 4660;
+        const brainY = 420;
+        const pulse = 0.65 + Math.sin(globalClock * 3.8) * 0.35;
+        const breathe = Math.sin(globalClock * 1.1) * 4;
+
+        ctx.save();
+
+        // Stormy crimson-ash warfront sky
+        const sky = ctx.createLinearGradient(0, -300, 0, groundY + 260);
+        sky.addColorStop(0, "#060103");
+        sky.addColorStop(0.32, "#1c0409");
+        sky.addColorStop(0.68, "#3a0812");
+        sky.addColorStop(1, "#61131b");
+        ctx.fillStyle = sky;
+        ctx.fillRect(-1600, -1000, rm.w + 3200, groundY + 1500);
+
+        // Occasional distant storm flash
+        if (Math.sin(globalClock * 2.1) * Math.sin(globalClock * 6.7) > 0.935) {
+          ctx.fillStyle = "rgba(186, 230, 253, 0.08)";
+          ctx.fillRect(-1600, -1000, rm.w + 3200, groundY + 1500);
+        }
+
+        // FOUR SKYSCRAPER-SIZED ARMORED LEGS
+        const legs = [
+          { x: 960, w: 360, front: true },
+          { x: 1740, w: 310, front: false },
+          { x: 2560, w: 320, front: false },
+          { x: 3320, w: 360, front: true },
+        ];
+        legs.forEach((lg) => {
+          ctx.fillStyle = lg.front ? "#14151c" : "#0e0f14";
+          ctx.strokeStyle = lg.front ? "#475569" : "#27272a";
+          ctx.lineWidth = 4;
+          ctx.fillRect(lg.x, deckY + 170, lg.w, groundY - (deckY + 170));
+          ctx.strokeRect(lg.x, deckY + 170, lg.w, groundY - (deckY + 170));
+          for (let vy = deckY + 320; vy < groundY - 120; vy += 240) {
+            ctx.fillStyle = "#1f222b";
+            ctx.fillRect(lg.x - 16, vy, lg.w + 32, 34);
+            ctx.fillStyle = "rgba(239, 68, 68, 0.3)";
+            ctx.fillRect(lg.x + 42, vy + 78, lg.w - 84, 24);
+          }
+          // Heavy armored foot pad planted into the ground
+          ctx.fillStyle = "#1c1d24";
+          ctx.fillRect(lg.x - 52, groundY - 54, lg.w + 104, 54);
+          ctx.strokeRect(lg.x - 52, groundY - 54, lg.w + 104, 54);
+        });
+
+        // COLOSSAL CITY-CARAPACE TORSO
+        ctx.fillStyle = "#16171f";
+        ctx.strokeStyle = "#52525b";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(960, deckY + 340);
+        ctx.lineTo(1080, deckY);
+        ctx.lineTo(3760, deckY);
+        ctx.lineTo(3920, deckY + 320);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Brutalist City Buildings & Giant Antenna Spires atop Back Deck
+        const buildings = [
+          { x: 1580, w: 220, h: 270 },
+          { x: 1920, w: 290, h: 380 },
+          { x: 2360, w: 240, h: 290 },
+          { x: 2760, w: 310, h: 420 },
+          { x: 3180, w: 230, h: 310 },
+        ];
+        buildings.forEach((b, idx) => {
+          ctx.fillStyle = "#101018";
+          ctx.fillRect(b.x, deckY - b.h, b.w, b.h);
+          ctx.strokeStyle = "#333645";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(b.x, deckY - b.h, b.w, b.h);
+          ctx.fillStyle = "rgba(248, 113, 113, 0.28)";
+          for (let wy = deckY - b.h + 26; wy < deckY - 30; wy += 32) {
+            for (let wx = b.x + 24; wx < b.x + b.w - 30; wx += 44) {
+              ctx.fillRect(wx, wy, 18, 10);
+            }
+          }
+          const ax = b.x + b.w / 2;
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(ax, deckY - b.h);
+          ctx.lineTo(ax, deckY - b.h - 240 - (idx % 2) * 110);
+          ctx.stroke();
+          ctx.fillStyle = `rgba(56, 189, 248, ${0.45 + pulse * 0.45})`;
+          ctx.beginPath();
+          ctx.arc(ax, deckY - b.h - 240 - (idx % 2) * 110, 9, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // TOWERING STEEP ARMORED NECK (Rises 1,300px ABOVE the Back Deck!)
+        ctx.fillStyle = "#15161f";
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(3560, deckY + 40);
+        ctx.lineTo(4100, headFloorY + 80 + breathe);
+        ctx.lineTo(4660, headFloorY + 130 + breathe);
+        ctx.lineTo(3920, deckY + 260);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        for (let t = 0.08; t <= 0.92; t += 0.12) {
+          const rx = 3560 + (4100 - 3560) * t;
+          const ry = deckY + 40 + (headFloorY + 80 - (deckY + 40)) * t;
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(rx + 20, ry + 10);
+          ctx.lineTo(rx + 330, ry + 90);
+          ctx.stroke();
+        }
+
+        // COLOSSAL EARTHMOVER HEAD AT THE VERY TOP (Way higher than everything else!)
+        ctx.save();
+        ctx.translate(0, breathe);
+        ctx.fillStyle = "#12131b";
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(4040, headFloorY + 165);
+        ctx.lineTo(4120, headCeilY);
+        ctx.lineTo(5200, headCeilY + 45);
+        ctx.lineTo(5440, headFloorY - 70);
+        ctx.lineTo(5240, headFloorY + 150);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // 6 Glowing Cyan Optic Eyes on the right front visor
+        ctx.fillStyle = `rgba(56, 189, 248, ${0.65 + pulse * 0.35})`;
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 18;
+        [
+          [5210, 400], [5255, 414], [5300, 428],
+          [5200, 458], [5245, 472], [5290, 486],
+        ].forEach(([ex, ey]) => {
+          ctx.beginPath();
+          ctx.arc(ex, ey, 11, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+
+        // Towering Skull Antenna Crown
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 6;
+        [4260, 4490, 4830, 5040].forEach((hx, i) => {
+          ctx.beginPath();
+          ctx.moveTo(hx, headCeilY + 10);
+          ctx.lineTo(hx + (i < 2 ? -40 : 40), headCeilY - 165 - (i % 2) * 60);
+          ctx.stroke();
+        });
+
+        // Core Silhouette tucked at the very top of the head
+        const coreGrad = ctx.createRadialGradient(brainX, brainY, 35, brainX, brainY, 440);
+        coreGrad.addColorStop(0, "rgba(185, 28, 28, 0.38)");
+        coreGrad.addColorStop(0.7, "rgba(20, 6, 12, 0.88)");
+        coreGrad.addColorStop(1, "rgba(10, 4, 8, 0.96)");
+        ctx.fillStyle = coreGrad;
+        ctx.fillRect(4180, headCeilY + 34, 960, headFloorY - (headCeilY + 34));
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(4180, headCeilY + 34, 960, headFloorY - (headCeilY + 34));
+        ctx.fillStyle = "rgba(185, 28, 28, 0.55)";
+        ctx.beginPath();
+        ctx.arc(brainX, brainY, 54, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Simple Flat Warfront Ground Plane (No levels/obstacles/enemies yet!)
+        ctx.fillStyle = "#180b0e";
+        ctx.fillRect(-1600, groundY, rm.w + 3200, 900);
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(-1600, groundY, rm.w + 3200, 4);
+
+        ctx.restore();
       }
 
       function drawEarthmoverOutsideBackdrop(spanW = W) {
@@ -12722,7 +13024,7 @@
             ctx.font = '900 19px "Segoe UI", sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(sw.activated ? "✓" : String(sw.orderNum), 0, 1);
+            ctx.fillText(sw.activated ? "OK" : String(sw.orderNum), 0, 1);
             ctx.restore();
           });
         }
@@ -12788,7 +13090,7 @@
               ctx.fillStyle = "#fde047";
               ctx.font = '800 13px "Segoe UI", sans-serif';
               ctx.textAlign = "center";
-              ctx.fillText("▼ SLAM ▼", pad.x, pad.y - 20 + bob);
+              ctx.fillText("SLAM", pad.x, pad.y - 20 + bob);
             } else if (pad.maxTime) {
               // Decay bar
               const pct = Math.max(0, pad.timer / pad.maxTime);
@@ -12827,7 +13129,7 @@
             ctx.font = '900 16px "Segoe UI", sans-serif';
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("¢", 0, 1);
+            ctx.fillText("C", 0, 1);
             ctx.restore();
           });
         }
@@ -13455,7 +13757,7 @@
           ctx.fillStyle = "#fde047";
           ctx.font = '900 11px "Segoe UI", sans-serif';
           ctx.textAlign = "center";
-          ctx.fillText("♫ RUSH E ♫", 0, -38);
+          ctx.fillText("RUSH E", 0, -38);
           ctx.restore();
           return;
         }
@@ -14703,7 +15005,7 @@
         if (activeList.length === 0) return;
 
         ctx.save();
-        const label = `⚡ CHEATS: ${activeList.join(" · ")}`;
+        const label = `CHEATS: ${activeList.join(" | ")}`;
         ctx.font = '800 11.5px "Segoe UI", sans-serif';
         const tw = ctx.measureText(label).width + 18;
         ctx.fillStyle = "rgba(15, 16, 22, 0.78)";
@@ -14851,7 +15153,7 @@
             const nextLvl = CAMPAIGN_LEVELS[currentLevelIndex + 1];
             const nextBtn = document.createElement("button");
             nextBtn.className = "primary-action";
-            nextBtn.textContent = `NEXT: ${nextLvl.code} ${nextLvl.name} →`;
+            nextBtn.textContent = `NEXT: ${nextLvl.code} ${nextLvl.name}`;
             nextBtn.onclick = () => {
               ensureAudio();
               startCampaignLevel(currentLevelIndex + 1, false);
@@ -15097,16 +15399,16 @@
         cheatFlyBtn.classList.toggle("on", cheats.moonJump);
 
         if (cheatDevModeBtn && cheatDevControls) {
-          cheatDevModeBtn.textContent = `🛠 Dev Mode: ${cheats.devMode ? "ON" : "OFF"}`;
+          cheatDevModeBtn.textContent = `Dev Mode: ${cheats.devMode ? "ON" : "OFF"}`;
           cheatDevModeBtn.classList.toggle("dev-on", cheats.devMode);
           cheatDevControls.style.display = cheats.devMode ? "flex" : "none";
         }
         if (cheatNoclipBtn) {
-          cheatNoclipBtn.textContent = `✈ Noclip + Flight [N]: ${cheats.noclipFlight ? "ON" : "OFF"}`;
+          cheatNoclipBtn.textContent = `Noclip + Flight [N]: ${cheats.noclipFlight ? "ON" : "OFF"}`;
           cheatNoclipBtn.classList.toggle("on", cheats.noclipFlight);
         }
         if (cheatEnemyTargetBtn) {
-          cheatEnemyTargetBtn.textContent = `🎯 Enemies Target Player: ${cheats.enemiesTargetPlayer ? "ON" : "OFF"}`;
+          cheatEnemyTargetBtn.textContent = `Enemies Target Player: ${cheats.enemiesTargetPlayer ? "ON" : "OFF"}`;
           cheatEnemyTargetBtn.classList.toggle("on", cheats.enemiesTargetPlayer);
           cheatEnemyTargetBtn.classList.toggle("warn-off", !cheats.enemiesTargetPlayer);
         }
@@ -15134,7 +15436,7 @@
           spawnFloatingText(
             player.x,
             player.y - 36,
-            cheats.noclipFlight ? "✈ NOCLIP + FLIGHT ON" : "NOCLIP + FLIGHT OFF",
+            cheats.noclipFlight ? "NOCLIP + FLIGHT ON" : "NOCLIP + FLIGHT OFF",
             cheats.noclipFlight ? "#22d3ee" : "#facc15",
             15
           );
@@ -15155,7 +15457,7 @@
           cheatOpenBtn.classList.add("unlocked");
           SFX.chime(4);
           toggleCheatPanel(true);
-          showBanner("⚡ CHEAT MENU UNLOCKED ⚡", "JUMP LEVELS, ADD P, OR UNLOCK ALL WEAPONS", 2.0);
+          showBanner("CHEAT MENU UNLOCKED", "JUMP LEVELS, ADD P, OR UNLOCK ALL WEAPONS", 2.0);
         } else {
           SFX.buzz();
           cheatPassForm.classList.add("error");
@@ -15236,7 +15538,7 @@
           spawnFloatingText(
             player.x,
             player.y - 38,
-            cheats.devMode ? "🛠 DEV MODE ENABLED" : "DEV MODE DISABLED",
+            cheats.devMode ? "DEV MODE ENABLED" : "DEV MODE DISABLED",
             cheats.devMode ? "#22d3ee" : "#94a3b8",
             16
           );
@@ -15259,7 +15561,7 @@
           spawnFloatingText(
             player.x,
             player.y - 36,
-            cheats.enemiesTargetPlayer ? "🎯 ENEMIES TARGET PLAYER: ON" : "🎯 ENEMIES TARGET PLAYER: OFF",
+            cheats.enemiesTargetPlayer ? "ENEMIES TARGET PLAYER: ON" : "ENEMIES TARGET PLAYER: OFF",
             cheats.enemiesTargetPlayer ? "#4ade80" : "#fb923c",
             15
           );
@@ -15306,7 +15608,7 @@
         SFX.win();
         syncWeaponCardsUI();
         if (terminalOpen) renderTerminalShop();
-        showBanner("🔓 FULL ARSENAL UNLOCKED!", "ALL 4 SLOTS & ALTERNATE WEAPONS READY", 2.0);
+        showBanner("FULL ARSENAL UNLOCKED!", "ALL 4 SLOTS & ALTERNATE WEAPONS READY", 2.0);
       });
 
       document.getElementById("cheat-nuke-btn").addEventListener("click", () => {
@@ -15367,7 +15669,7 @@
       function syncTouchModeUI() {
         document.body.classList.toggle("touch-on", touchControlsOn);
         touchToggleBtn.classList.toggle("active", touchControlsOn);
-        touchToggleBtn.textContent = touchControlsOn ? "📱 Touch: ON" : "📱 Touch";
+        touchToggleBtn.textContent = touchControlsOn ? "Touch: ON" : "Touch";
       }
 
       touchToggleBtn.addEventListener("click", () => {
@@ -15388,7 +15690,7 @@
 
       function syncFullscreenUI() {
         const fs = isFullscreenActive();
-        fullscreenBtn.textContent = fs ? "⛶ Exit" : "⛶ Full";
+        fullscreenBtn.textContent = fs ? "Exit" : "Full";
         fullscreenBtn.classList.toggle("active", fs);
       }
 
@@ -15782,7 +16084,7 @@
       const backHubBtn = document.getElementById("back-hub-btn");
       if (backHubBtn && sessionStorage.getItem("tooltab_access_mode") === "owner") {
         backHubBtn.title = "Back to Tool Tab";
-        backHubBtn.innerHTML = '&larr;<span class="back-label-text"> Tool Tab</span>';
+        backHubBtn.innerHTML = '<span class="back-label-text">Tool Tab</span>';
       }
       if (bankPill) bankPill.textContent = `${progression.bankP.toLocaleString()} P`;
       syncWeaponCardsUI();
