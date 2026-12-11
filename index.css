@@ -1,0 +1,1107 @@
+:root {
+  /* =========================================================
+     BACKGROUND IMAGE SLOT (Permanent / GitHub Pages Default)
+     ========================================================= */
+  --bg-image: url("https://4kwallpapers.com/images/wallpapers/gargantua-black-2560x2560-9659.jpg");
+  --bg-overlay: rgba(15, 16, 18, 0.52);
+}
+
+body {
+  background-color: #202124;
+  color: #e8eaed;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+body.has-bg-image::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-overlay);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#password-gate,
+#main-content {
+  position: relative;
+  z-index: 1;
+}
+
+#password-gate .card {
+  background-color: rgba(32, 33, 36, 0.92);
+  border: 1px solid #3c4043;
+  backdrop-filter: blur(8px);
+}
+
+/* Top Chrome-Style Header (Omnibox + Bookmarks Bar) */
+.top-chrome-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1030;
+  background-color: #292a2d;
+  border-bottom: 1px solid #3c4043;
+}
+
+.top-omnibox-row {
+  padding: 7px 14px 5px;
+}
+
+.omnibox-pill {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 34px;
+  background-color: #171717;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  padding: 0 8px 0 5px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.omnibox-pill:hover {
+  background-color: #202124;
+}
+
+.omnibox-pill:focus-within {
+  background-color: #171717;
+  border-color: #8ab4f8;
+}
+
+.omnibox-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #2d2e30;
+  color: #e8eaed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.omnibox-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #e8eaed;
+  min-width: 0;
+}
+
+.omnibox-input::placeholder {
+  color: #9aa0a6;
+}
+
+.omnibox-clear {
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.omnibox-clear:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Chrome-Style Bookmarks Bar */
+.bookmarks-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bookmarks-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.bookmark-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  color: #e8eaed;
+  text-decoration: none;
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.bookmark-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.bookmark-item img {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.bookmark-label {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Google New Tab–Style Top-Right Gmail Button + Mini Music Player Bar */
+.top-right-google-links {
+  position: fixed;
+  top: 96px;
+  right: 22px;
+  z-index: 1025;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.gmail-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e8eaed;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  transition: background-color 0.15s ease;
+}
+
+.gmail-top-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  text-decoration: underline;
+}
+
+/* Compact Mini Music Player Bar directly under Gmail */
+.mini-music-bar {
+  width: 268px;
+  height: 36px;
+  background-color: rgba(32, 33, 36, 0.88);
+  border: 1px solid #3c4043;
+  border-radius: 9999px;
+  padding: 0 8px 0 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+}
+
+.music-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #8ab4f8;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-music-bar.playing .music-dot {
+  background-color: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.music-track-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e8eaed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.music-ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.music-icon-btn {
+  border: none;
+  background: transparent;
+  color: #bdc1c6;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.music-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.music-icon-btn.active {
+  background-color: rgba(138, 180, 248, 0.22);
+  color: #8ab4f8;
+}
+
+/* Expandable Mini Video Frame & Playlist Drawer under the bar */
+.mini-music-drawer {
+  width: 268px;
+  background-color: rgba(32, 33, 36, 0.94);
+  border: 1px solid #3c4043;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+
+.mini-video-frame-wrap {
+  width: 100%;
+  height: 151px;
+  background-color: #09090d;
+  position: relative;
+}
+
+.mini-video-frame-wrap.collapsed {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.mini-video-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.mini-playlist-panel {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mini-playlist-form {
+  display: flex;
+  gap: 5px;
+}
+
+.mini-playlist-input {
+  flex: 1;
+  min-width: 0;
+  background-color: #171717;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  color: #e8eaed;
+  font-size: 11.5px;
+  padding: 4px 8px;
+  outline: none;
+}
+
+.mini-playlist-input:focus {
+  border-color: #8ab4f8;
+}
+
+.mini-playlist-add-btn {
+  background-color: #8ab4f8;
+  color: #202124;
+  border: none;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mini-playlist-add-btn:hover {
+  background-color: #aecbfa;
+}
+
+.mini-queue-list {
+  max-height: 116px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mini-queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.04);
+  font-size: 11.5px;
+  color: #d2d6dc;
+  cursor: pointer;
+}
+
+.mini-queue-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.mini-queue-item.active {
+  background-color: rgba(138, 180, 248, 0.2);
+  color: #8ab4f8;
+  font-weight: 600;
+}
+
+.mini-queue-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-queue-del {
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.mini-queue-del:hover {
+  color: #f28b82;
+}
+
+@media (max-width: 575px) {
+  .top-right-google-links {
+    right: 10px;
+    top: 92px;
+  }
+  .mini-music-bar,
+  .mini-music-drawer {
+    width: 224px;
+  }
+}
+
+/* Offset content so it never sits behind the fixed top bar */
+#main-content {
+  padding-top: 120px;
+  padding-bottom: 90px;
+}
+
+.hero-title,
+.hero-subtitle {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Shortcuts Grid (10 per row) */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 12px 8px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1199px) {
+  .shortcuts-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+@media (max-width: 991px) {
+  .shortcuts-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575px) {
+  .shortcuts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.shortcut-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 6px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #e8eaed;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  background: transparent;
+  border: none;
+  width: 100%;
+}
+
+.shortcut-tile:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.shortcut-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(48, 49, 52, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #e8eaed;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.shortcut-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.shortcut-title {
+  font-size: 0.82rem;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.shortcut-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.shortcut-tile:hover .shortcut-actions,
+.shortcut-tile:focus-within .shortcut-actions {
+  opacity: 1;
+}
+
+.shortcut-edit-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #bdc1c6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.shortcut-edit-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Bottom-Left Action Dock (Bootleg ULTRAKILL stacked on top of Bootleg PvZ + Background) */
+.bottom-left-actions {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 1020;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bottom-left-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ultrakill-launch-btn {
+  background: linear-gradient(135deg, #b91c1c, #ea580c);
+  color: #ffffff;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 14px rgba(220, 38, 38, 0.5);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ultrakill-launch-btn:hover {
+  color: #ffffff;
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(249, 115, 22, 0.55);
+}
+
+.bg-customize-btn {
+  background-color: rgba(41, 42, 45, 0.92);
+  color: #8ab4f8;
+  border: 1px solid #3c4043;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.bg-customize-btn:hover {
+  background-color: #35363a;
+  color: #aecbfa;
+  transform: translateY(-1px);
+}
+
+.pvz-launch-btn {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: #ffffff;
+  border: 1px solid rgba(134, 239, 172, 0.45);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 3px 12px rgba(46, 125, 50, 0.45);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pvz-launch-btn:hover {
+  color: #ffffff;
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(74, 222, 128, 0.45);
+}
+
+/* Bottom-Right Note to Self Widget */
+.notes-widget {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1020;
+  width: 320px;
+  max-width: calc(100vw - 36px);
+  background-color: rgba(32, 33, 36, 0.95);
+  border: 1px solid #3c4043;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  text-align: left;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: #292a2d;
+  border-bottom: 1px solid #3c4043;
+}
+
+.notes-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notes-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e8eaed;
+  margin: 0;
+}
+
+.notes-status {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background-color: #3c4043;
+  color: #bdc1c6;
+  white-space: nowrap;
+}
+
+.notes-status.synced {
+  background-color: rgba(52, 168, 83, 0.2);
+  color: #81c995;
+}
+
+.notes-status.error {
+  background-color: rgba(234, 67, 53, 0.2);
+  color: #f28b82;
+}
+
+.notes-icon-btn {
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.notes-icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.notes-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-list {
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notes-empty {
+  text-align: center;
+  color: #9aa0a6;
+  font-size: 0.8rem;
+  padding: 18px 8px;
+}
+
+.note-item {
+  background-color: #292a2d;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.note-text {
+  font-size: 0.84rem;
+  color: #e8eaed;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-bottom: 3px;
+}
+
+.note-time {
+  font-size: 0.7rem;
+  color: #9aa0a6;
+}
+
+.note-delete-btn {
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.note-delete-btn:hover {
+  background-color: rgba(234, 67, 53, 0.2);
+  color: #f28b82;
+}
+
+.notes-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-top: 1px solid #3c4043;
+  background-color: #202124;
+}
+
+.notes-input {
+  flex: 1;
+  background-color: #171717;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  color: #e8eaed;
+  font-size: 0.84rem;
+  padding: 6px 10px;
+  outline: none;
+  min-width: 0;
+}
+
+.notes-input:focus {
+  border-color: #8ab4f8;
+}
+
+.notes-send-btn {
+  background-color: #8ab4f8;
+  color: #202124;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.notes-send-btn:hover {
+  background-color: #aecbfa;
+}
+
+.notes-send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-content {
+  background-color: #292a2d;
+  border: 1px solid #3c4043;
+  color: #e8eaed;
+}
+
+
+/* Lock / Switch Account Button */
+.lock-site-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e2e8f0;
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lock-site-btn:hover {
+  background-color: rgba(239, 68, 68, 0.25);
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #ffffff;
+}
+
+/* =====================================================================
+   FRIENDS GAMING-ONLY WEB (#friends-gaming-hub)
+   ===================================================================== */
+#friends-gaming-hub {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  padding: 36px 20px 56px;
+}
+
+.arcade-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(18, 20, 28, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-bottom: 26px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.arcade-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.arcade-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #dc2626, #f97316);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+  flex-shrink: 0;
+}
+
+.arcade-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #f8fafc;
+}
+
+.arcade-title span {
+  color: #facc15;
+}
+
+.arcade-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 780px) {
+  .arcade-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arcade-card {
+  background: linear-gradient(180deg, rgba(24, 26, 35, 0.94) 0%, rgba(12, 13, 19, 0.96) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.arcade-card:hover {
+  transform: translateY(-4px);
+}
+
+.arcade-card.megakill {
+  border-color: rgba(239, 68, 68, 0.65);
+  grid-column: span 2;
+}
+
+@media (max-width: 780px) {
+  .arcade-card.megakill {
+    grid-column: span 1;
+  }
+}
+
+.arcade-card.megakill:hover {
+  border-color: #ef4444;
+  box-shadow: 0 20px 48px rgba(239, 68, 68, 0.28);
+}
+
+.arcade-card.pvz {
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+.arcade-card.pvz:hover {
+  border-color: #4ade80;
+  box-shadow: 0 18px 42px rgba(34, 197, 94, 0.24);
+}
+
+.arcade-card.soon {
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.arcade-banner {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arcade-card.megakill .arcade-banner {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.55), rgba(234, 88, 12, 0.35), rgba(15, 16, 22, 0.9));
+  border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.arcade-card.pvz .arcade-banner {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.45), rgba(16, 185, 129, 0.2), rgba(15, 16, 22, 0.9));
+  border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.arcade-card.soon .arcade-banner {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.2), rgba(15, 16, 22, 0.9));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.arcade-game-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.arcade-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fde047;
+  white-space: nowrap;
+}
+
+.arcade-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.arcade-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.arcade-features {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.arcade-features strong {
+  color: #f8fafc;
+}
+
+.arcade-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.arcade-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.arcade-play-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.arcade-play-btn.red {
+  background: linear-gradient(135deg, #dc2626, #f97316);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
+}
+
+.arcade-play-btn.green {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #052e16;
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
+}
+
+.arcade-tag-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.arcade-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: #3c4043;
+}

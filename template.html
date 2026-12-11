@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>[GAME_TITLE] - [SUBTITLE]</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="template.css" />
+  </head>
+  <body class="bg-black text-light">
+    <div id="game-shell" class="game-shell d-flex align-items-stretch gap-2 p-2">
+      <!-- Left Side UI Rail (Bootstrap Card Surface + Utilities) -->
+      <aside id="side-rail" class="side-rail card bg-body-tertiary border-secondary-subtle p-2 d-flex flex-column gap-2" aria-label="Game HUD and Controls">
+        <div class="d-flex align-items-center justify-content-between gap-1">
+          <a href="#" id="back-hub-btn" class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" title="Back Link">
+            <span class="back-label-text">[BACK_LINK]</span>
+          </a>
+          <button type="button" id="sidebar-collapse-btn" class="btn btn-sm btn-outline-secondary py-0 px-2" title="Hide Side UI">[HIDE]</button>
+        </div>
+
+        <h1 class="game-title h5 fw-black text-center mb-0">[GAME_TITLE]</h1>
+
+        <div class="d-grid gap-1">
+          <span id="wave-pill" class="badge text-bg-dark border border-secondary py-2 text-truncate">[LEVEL_CODE] [LEVEL_TITLE]</span>
+          <span id="map-pill" class="badge text-bg-dark border border-secondary py-2 text-truncate">[THEME_00]</span>
+          <span id="enemies-pill" class="badge text-bg-dark border border-secondary py-2 text-truncate">[ROOM_STATUS]</span>
+        </div>
+
+        <!-- Currency Bank + Shop Button -->
+        <div class="d-flex align-items-center gap-1">
+          <span id="bank-pill" class="badge text-bg-warning text-dark flex-grow-1 py-2 fs-7" title="Currency Balance">0 [CURRENCY]</span>
+          <button type="button" id="shop-open-btn" class="btn btn-sm btn-primary fw-bold text-nowrap shop-open-btn" title="Open Shop (Hotkey: T)">[SHOP] [T]</button>
+        </div>
+
+        <hr class="my-0 border-secondary opacity-25 side-divider" />
+
+        <!-- Vitals & Style (Bootstrap Progress Bars) -->
+        <div class="d-flex flex-column gap-2">
+          <div>
+            <div class="d-flex justify-content-between small fw-bold text-secondary-emphasis mb-1 bar-label-row">
+              <span class="bar-label-name">[HEALTH_LABEL]</span>
+              <span id="hp-text">100 / 100</span>
+            </div>
+            <div class="progress bg-dark border border-secondary" style="height: 12px">
+              <div id="hp-bar-fill" class="progress-bar bg-danger" role="progressbar" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="d-flex justify-content-between small fw-bold text-secondary-emphasis mb-1 bar-label-row">
+              <span class="bar-label-name">[STAMINA_LABEL]</span>
+              <span id="coin-text" class="text-warning">[ALT_AMMO]: 4</span>
+            </div>
+            <div class="d-flex gap-1">
+              <div class="progress flex-fill bg-dark border border-secondary" style="height: 10px">
+                <div id="stam-0" class="progress-bar bg-info" style="width: 100%"></div>
+              </div>
+              <div class="progress flex-fill bg-dark border border-secondary" style="height: 10px">
+                <div id="stam-1" class="progress-bar bg-info" style="width: 100%"></div>
+              </div>
+              <div class="progress flex-fill bg-dark border border-secondary" style="height: 10px">
+                <div id="stam-2" class="progress-bar bg-info" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="style-pill d-flex align-items-center justify-content-between bg-dark border border-secondary rounded-2 px-2 py-1">
+            <div id="style-rank" class="style-rank fw-black fst-italic" style="color: #60a5fa">D</div>
+            <div class="style-meta d-flex flex-column align-items-end lh-1">
+              <span id="style-score" class="small fw-bold text-warning">0 [SCORE_UNIT]</span>
+              <span class="text-secondary" style="font-size: 0.62rem">[RANK_LABEL]</span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-0 border-secondary opacity-25 side-divider" />
+
+        <!-- 4 Weapon Slots + Grapple Arm -->
+        <div class="weapon-slots d-flex flex-column gap-1">
+          <button type="button" id="wep-pistol" class="btn btn-sm btn-dark text-start d-flex align-items-center gap-2 weapon-card active" title="Press 1 again or V to cycle variants">
+            <span class="badge text-bg-secondary">1</span>
+            <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+              <span id="wep-pistol-name" class="weapon-name text-truncate">[WEAPON_1A]</span>
+              <span id="wep-pistol-alt" class="weapon-alt text-secondary text-truncate">[ALT_ACTION_1A]</span>
+            </div>
+            <span id="wep-pistol-tag" class="badge text-bg-warning weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="wep-shotgun" class="btn btn-sm btn-dark text-start d-flex align-items-center gap-2 weapon-card shotgun locked" title="Unlock in Shop [T]">
+            <span class="badge text-bg-secondary">2</span>
+            <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+              <span id="wep-shotgun-name" class="weapon-name text-truncate">[WEAPON_2A]</span>
+              <span id="wep-shotgun-alt" class="weapon-alt text-secondary text-truncate">LOCKED [T]</span>
+            </div>
+            <span id="wep-shotgun-tag" class="badge text-bg-warning weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="wep-nailgun" class="btn btn-sm btn-dark text-start d-flex align-items-center gap-2 weapon-card nailgun locked" title="Unlock in Shop [T]">
+            <span class="badge text-bg-secondary">3</span>
+            <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+              <span id="wep-nailgun-name" class="weapon-name text-truncate">[WEAPON_3A]</span>
+              <span id="wep-nailgun-alt" class="weapon-alt text-secondary text-truncate">LOCKED [T]</span>
+            </div>
+            <span id="wep-nailgun-tag" class="badge text-bg-warning weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="wep-railcannon" class="btn btn-sm btn-dark text-start d-flex align-items-center gap-2 weapon-card railcannon locked" title="Unlock in Shop [T]">
+            <span class="badge text-bg-secondary">4</span>
+            <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+              <span id="wep-railcannon-name" class="weapon-name text-truncate">[WEAPON_4A]</span>
+              <span id="wep-railcannon-alt" class="weapon-alt text-secondary text-truncate">LOCKED [T]</span>
+              <div id="rail-charge-track" class="progress bg-black mt-1" style="height: 4px; display: none">
+                <div id="rail-charge-fill" class="progress-bar bg-warning" style="width: 100%"></div>
+              </div>
+            </div>
+            <span id="wep-railcannon-tag" class="badge text-bg-warning weapon-alt-tag" style="display: none">STD</span>
+          </button>
+
+          <button type="button" id="arm-whiplash" class="btn btn-sm btn-dark text-start d-flex align-items-center gap-2 weapon-card whiplash" title="Press R to fire grapple hook">
+            <span class="badge text-bg-success">R</span>
+            <div class="d-flex flex-column flex-grow-1 overflow-hidden">
+              <span class="weapon-name text-success text-truncate">[GRAPPLE_ARM]</span>
+              <span id="whiplash-status" class="weapon-alt text-secondary text-truncate">READY</span>
+            </div>
+          </button>
+        </div>
+
+        <hr class="my-0 border-secondary opacity-25 side-divider" />
+
+        <!-- Utility Buttons (Bootstrap Grid + Buttons) -->
+        <div class="row g-1 side-actions-grid">
+          <div class="col-6">
+            <button type="button" id="fullscreen-btn" class="btn btn-sm btn-outline-secondary w-100 py-1 hud-btn">Full</button>
+          </div>
+          <div class="col-6">
+            <button type="button" id="pause-btn" class="btn btn-sm btn-outline-secondary w-100 py-1 hud-btn">Pause [P]</button>
+          </div>
+          <div class="col-6">
+            <button type="button" id="mute-btn" class="btn btn-sm btn-outline-secondary w-100 py-1 hud-btn">SFX: ON</button>
+          </div>
+          <div class="col-6">
+            <button type="button" id="restart-btn" class="btn btn-sm btn-outline-secondary w-100 py-1 hud-btn">Restart</button>
+          </div>
+          <div class="col-6">
+            <button type="button" id="touch-toggle-btn" class="btn btn-sm btn-outline-secondary w-100 py-1 hud-btn">Touch</button>
+          </div>
+          <div class="col-6">
+            <button type="button" id="editor-open-btn" class="btn btn-sm btn-outline-info w-100 py-1 fw-bold hud-btn" title="Open Live Floor &amp; Door Editor (Hotkey: B)">[EDITOR] [B]</button>
+          </div>
+        </div>
+
+        <!-- Cheat Unlock Form (Bootstrap Input Group) -->
+        <form id="cheat-pass-form" class="input-group input-group-sm cheat-pass-form" autocomplete="off" title="Enter cheat password">
+          <input
+            type="password"
+            id="cheat-pass-input"
+            class="form-control bg-dark text-light border-secondary cheat-pass-input"
+            placeholder="[PASSWORD]..."
+            aria-label="Cheat password"
+          />
+          <button type="submit" class="btn btn-outline-warning fw-bold">OK</button>
+        </form>
+        <button type="button" id="cheat-open-btn" class="btn btn-sm btn-warning fw-bold w-100 cheat-open-btn" title="Open / Close Cheat Menu (Hotkey: G)">
+          [CHEATS_BTN] [G]
+        </button>
+
+        <div class="side-controls-hint mt-auto p-2 rounded-2 bg-dark border border-secondary-subtle text-secondary">
+          <code>1-4</code> [WEAPONS] | <code>V</code> [ALT_VARIANT]<br />
+          <code>T</code> [SHOP] | <code>B</code> [EDITOR] | <code>F</code> [PARRY]<br />
+          <code>R</code> [GRAPPLE] | <code>Shift</code> [DASH] | <code>S/C</code> [SLIDE_SLAM]<br /><code>W/S</code> on Wall: Climb | <code>Space</code>: Wall Jump
+        </div>
+      </aside>
+
+      <!-- Giant Game Stage -->
+      <div id="stage-wrap" class="stage-wrap position-relative flex-grow-1 rounded-3 overflow-hidden border border-secondary-subtle d-flex align-items-center justify-content-center">
+        <!-- Floating Corner Pill (Shown when Side Rail is collapsed) -->
+        <div class="poki-corner-dock align-items-center gap-1 rounded-pill px-2 py-1" aria-label="Collapsed HUD controls">
+          <button type="button" id="sidebar-expand-btn" class="btn btn-sm btn-outline-light rounded-pill py-0 px-2">HUD</button>
+          <span id="mini-hp-pill" class="badge text-bg-danger rounded-pill">HP 100</span>
+          <span id="mini-wave-pill" class="badge text-bg-warning text-dark rounded-pill">[LEVEL_CODE]</span>
+          <button type="button" id="mini-shop-btn" class="btn btn-sm btn-outline-info rounded-pill py-0 px-2">[SHOP]</button>
+          <button type="button" id="mini-pause-btn" class="btn btn-sm btn-outline-light rounded-pill py-0 px-2">PAUSE</button>
+          <button type="button" id="mini-full-btn" class="btn btn-sm btn-outline-light rounded-pill py-0 px-2">FULL</button>
+        </div>
+
+        <canvas id="gameCanvas" width="1020" height="580"></canvas>
+
+        <!-- TERMINAL WEAPON SHOP MODAL (Bootstrap Card + Grid) -->
+        <div id="terminal-overlay" class="terminal-overlay" aria-label="Weapon Shop">
+          <div class="card bg-dark border-info shadow-lg terminal-card">
+            <div class="card-header border-info-subtle d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <h2 class="h5 fw-bold text-info mb-0">[SHOP_TITLE]</h2>
+                <div class="small text-secondary">[SHOP_SUBTITLE_PLACEHOLDER]</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span id="terminal-balance" class="badge text-bg-warning text-dark fs-6 px-3 py-2 rounded-pill">0 [CURRENCY]</span>
+                <button type="button" id="terminal-close-btn" class="btn-close btn-close-white" aria-label="Close Shop"></button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="terminal-shop-grid" class="row g-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password-Protected Cheat Menu Drawer (Bootstrap Card + Button Groups) -->
+        <aside id="cheat-panel" class="card bg-dark border-warning shadow-lg cheat-panel" aria-label="Cheat Menu">
+          <div class="card-header border-warning-subtle d-flex align-items-center justify-content-between py-2">
+            <h3 class="h6 fw-bold text-warning mb-0">[CHEAT_MENU_TITLE]</h3>
+            <button type="button" id="cheat-close-btn" class="btn-close btn-close-white btn-sm" aria-label="Close Cheat Menu"></button>
+          </div>
+          <div class="card-body d-flex flex-column gap-3 p-3">
+            <div>
+              <div class="cheat-section-lbl text-secondary text-uppercase fw-bold mb-1">[LEVEL_JUMPER_LABEL]</div>
+              <div id="cheat-level-chips" class="d-flex flex-wrap gap-1"></div>
+            </div>
+
+            <div>
+              <div class="cheat-section-lbl text-secondary text-uppercase fw-bold mb-1">[CHEAT_TOGGLES_LABEL]</div>
+              <div class="row g-1">
+                <div class="col-6">
+                  <button type="button" id="cheat-god" class="btn btn-sm btn-outline-secondary w-100 cheat-toggle-btn">God Mode: OFF</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" id="cheat-inf" class="btn btn-sm btn-outline-secondary w-100 cheat-toggle-btn">Inf Resources: OFF</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" id="cheat-nocd" class="btn btn-sm btn-outline-secondary w-100 cheat-toggle-btn">No Cooldowns: OFF</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" id="cheat-ohk" class="btn btn-sm btn-outline-secondary w-100 cheat-toggle-btn">One-Hit Kill: OFF</button>
+                </div>
+                <div class="col-12">
+                  <button type="button" id="cheat-fly" class="btn btn-sm btn-outline-secondary w-100 cheat-toggle-btn">Moon Jump &amp; Inf Air Jump: OFF</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="cheat-section-lbl text-secondary text-uppercase fw-bold mb-1">[DEV_MODE_LABEL]</div>
+              <button type="button" id="cheat-devmode" class="btn btn-sm btn-outline-info w-100 cheat-toggle-btn">
+                Dev Mode: OFF
+              </button>
+              <div id="cheat-dev-controls" class="cheat-dev-box mt-2 p-2 rounded-2 border border-info-subtle" style="display: none">
+                <button type="button" id="cheat-noclip" class="btn btn-sm btn-outline-secondary w-100 cheat-toggle-btn" title="Fly through walls and floors (WASD + Shift Turbo, Hotkey: N)">
+                  Noclip + Flight [N]: OFF
+                </button>
+                <button type="button" id="cheat-enemy-target" class="btn btn-sm btn-outline-success w-100 cheat-toggle-btn on" title="Toggle enemy targeting">
+                  Enemies Target Player: ON
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="cheat-section-lbl text-secondary text-uppercase fw-bold mb-1">[GAME_SPEED_LABEL]</div>
+              <div class="btn-group btn-group-sm w-100" role="group" aria-label="Game Speed">
+                <button type="button" class="btn btn-outline-info cheat-speed-btn" data-speed="0.5">0.5x</button>
+                <button type="button" class="btn btn-outline-info cheat-speed-btn on" data-speed="1">1x</button>
+                <button type="button" class="btn btn-outline-info cheat-speed-btn" data-speed="1.5">1.5x</button>
+                <button type="button" class="btn btn-outline-info cheat-speed-btn" data-speed="2">2x</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="cheat-section-lbl text-secondary text-uppercase fw-bold mb-1">[ACTIONS_LABEL]</div>
+              <div class="row g-1">
+                <div class="col-6">
+                  <button type="button" id="cheat-heal-btn" class="btn btn-sm btn-outline-success w-100">+Full Heal</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" id="cheat-style-btn" class="btn btn-sm btn-outline-warning w-100">+10,000 [CURRENCY]</button>
+                </div>
+                <div class="col-12">
+                  <button type="button" id="cheat-unlock-weps-btn" class="btn btn-sm btn-outline-info w-100">Unlock All Weapons &amp; Alternates</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" id="cheat-nuke-btn" class="btn btn-sm btn-outline-danger w-100">Kill All Foes</button>
+                </div>
+                <div class="col-6">
+                  <button type="button" id="cheat-skip-btn" class="btn btn-sm btn-outline-primary w-100">Next Room</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Live Floor & Door Editor Drawer (Bootstrap 5.3 Card + Sliders + Inputs) -->
+        <aside id="editor-panel" class="card bg-dark border-info shadow-lg editor-panel" aria-label="Floor and Door Editor">
+          <div class="card-header border-info-subtle d-flex align-items-center justify-content-between py-2">
+            <div>
+              <h3 class="h6 fw-bold text-info mb-0">[FLOOR_DOOR_EDITOR]</h3>
+              <div class="text-secondary" style="font-size: 0.65rem">Drag handles on canvas or use controls below</div>
+            </div>
+            <button type="button" id="editor-close-btn" class="btn-close btn-close-white btn-sm" aria-label="Close Editor"></button>
+          </div>
+          <div class="card-body d-flex flex-column gap-3 p-3">
+            <div id="editor-room-badge" class="badge text-bg-secondary text-start py-2 px-2 text-wrap">[NO_EDITABLE_ROOM]</div>
+
+            <!-- Floor Segments Section -->
+            <div class="border border-secondary-subtle rounded-2 p-2 bg-body-tertiary d-flex flex-column gap-2">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="cheat-section-lbl text-info text-uppercase fw-bold">[FLOOR_SEGMENTS]</span>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" id="ed-seg-split" class="btn btn-outline-info py-0 px-2" title="Split selected segment in half">Split</button>
+                  <button type="button" id="ed-seg-del" class="btn btn-outline-danger py-0 px-2" title="Delete selected segment">Del</button>
+                  <button type="button" id="ed-seg-flat" class="btn btn-outline-secondary py-0 px-2" title="Reset floor to flat">Flat</button>
+                </div>
+              </div>
+
+              <div id="ed-seg-pills" class="d-flex flex-wrap gap-1"></div>
+
+              <div class="btn-group btn-group-sm w-100" role="group" aria-label="Nudge floor height">
+                <button type="button" id="ed-fl-up20" class="btn btn-outline-light">Up 20</button>
+                <button type="button" id="ed-fl-up5" class="btn btn-outline-light">Up 5</button>
+                <button type="button" id="ed-fl-dn5" class="btn btn-outline-light">Dn 5</button>
+                <button type="button" id="ed-fl-dn20" class="btn btn-outline-light">Dn 20</button>
+              </div>
+
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="ed-seg-lock-flat" checked />
+                <label class="form-check-label small text-secondary-emphasis" for="ed-seg-lock-flat">Keep segment flat (uncheck for ramp/slope)</label>
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between small text-secondary mb-1">
+                  <span>Left Height (yStart)</span>
+                  <span id="ed-ystart-val" class="text-light fw-bold">480</span>
+                </div>
+                <input type="range" id="ed-ystart-range" class="form-range" min="180" max="532" step="2" value="480" />
+              </div>
+
+              <div>
+                <div class="d-flex justify-content-between small text-secondary mb-1">
+                  <span>Right Height (yEnd)</span>
+                  <span id="ed-yend-val" class="text-light fw-bold">480</span>
+                </div>
+                <input type="range" id="ed-yend-range" class="form-range" min="180" max="532" step="2" value="480" />
+              </div>
+            </div>
+
+            <!-- Entrance Door Position Section -->
+            <div class="border border-secondary-subtle rounded-2 p-2 bg-body-tertiary d-flex flex-column gap-2">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="cheat-section-lbl text-primary-emphasis text-uppercase fw-bold">[ENTRANCE_DOOR]</span>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" id="ed-ent-left" class="btn btn-outline-secondary py-0 px-2">Left</button>
+                  <button type="button" id="ed-ent-mid" class="btn btn-outline-secondary py-0 px-2">Mid</button>
+                  <button type="button" id="ed-ent-right" class="btn btn-outline-secondary py-0 px-2">Right</button>
+                </div>
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="ed-ent-snap" checked />
+                <label class="form-check-label small text-secondary-emphasis" for="ed-ent-snap">Snap Y to floor beneath door</label>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="ed-ent-x" class="form-label mb-0 small text-secondary">X (0-996)</label>
+                  <input type="number" id="ed-ent-x" class="form-control form-control-sm bg-dark text-light border-secondary" min="0" max="996" step="4" value="0" />
+                </div>
+                <div class="col-6">
+                  <label for="ed-ent-y" class="form-label mb-0 small text-secondary">Floor Y</label>
+                  <input type="number" id="ed-ent-y" class="form-control form-control-sm bg-dark text-light border-secondary" min="140" max="532" step="4" value="480" />
+                </div>
+              </div>
+              <input type="range" id="ed-ent-x-range" class="form-range" min="0" max="996" step="4" value="0" />
+            </div>
+
+            <!-- Exit Door Position Section -->
+            <div class="border border-secondary-subtle rounded-2 p-2 bg-body-tertiary d-flex flex-column gap-2">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="cheat-section-lbl text-success text-uppercase fw-bold">[EXIT_DOOR]</span>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" id="ed-ext-left" class="btn btn-outline-secondary py-0 px-2">Left</button>
+                  <button type="button" id="ed-ext-mid" class="btn btn-outline-secondary py-0 px-2">Mid</button>
+                  <button type="button" id="ed-ext-right" class="btn btn-outline-secondary py-0 px-2">Right</button>
+                </div>
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="ed-ext-snap" checked />
+                <label class="form-check-label small text-secondary-emphasis" for="ed-ext-snap">Snap Y to floor beneath door</label>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="ed-ext-x" class="form-label mb-0 small text-secondary">X (0-996)</label>
+                  <input type="number" id="ed-ext-x" class="form-control form-control-sm bg-dark text-light border-secondary" min="0" max="996" step="4" value="996" />
+                </div>
+                <div class="col-6">
+                  <label for="ed-ext-y" class="form-label mb-0 small text-secondary">Floor Y</label>
+                  <input type="number" id="ed-ext-y" class="form-control form-control-sm bg-dark text-light border-secondary" min="140" max="532" step="4" value="430" />
+                </div>
+              </div>
+              <input type="range" id="ed-ext-x-range" class="form-range" min="0" max="996" step="4" value="996" />
+            </div>
+
+            <!-- Export Config Snippet -->
+            <div class="d-flex flex-column gap-1">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="cheat-section-lbl text-secondary text-uppercase fw-bold">[EXPORT_CODE]</span>
+                <button type="button" id="ed-copy-btn" class="btn btn-sm btn-info text-dark fw-bold py-0 px-2">Copy JS</button>
+              </div>
+              <textarea id="ed-export-text" class="form-control form-control-sm bg-black text-info border-secondary font-monospace" rows="4" readonly style="font-size: 0.66rem; user-select: text; -webkit-user-select: text"></textarea>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Start / Pause / Level Complete / Game Over Overlay (Bootstrap Card) -->
+        <div id="overlay" class="overlay">
+          <div id="overlay-card" class="card bg-dark border-danger shadow-lg text-center overlay-card">
+            <div class="card-body p-4">
+              <h2 id="overlay-title" class="h3 fw-bold text-danger mb-2">[GAME_TITLE] // [MODE_TITLE]</h2>
+              <p id="overlay-sub" class="text-secondary-emphasis small mb-3">
+                <strong>[GAME_TAGLINE_PLACEHOLDER]</strong>
+              </p>
+
+              <div id="overlay-controls" class="controls-grid text-start small bg-body-tertiary border border-secondary-subtle rounded-2 p-3 mb-3">
+                <div><code>A</code> <code>D</code> Move | <code>W</code>/<code>Space</code> Jump &amp; Wall Climb/Jump</div>
+                <div><code>Shift</code> Dash | <code>S</code>/<code>C</code> Slide &amp; Slam</div>
+                <div><code>F</code> / <code>E</code> <strong>[MELEE_PARRY_ACTION]</strong></div>
+                <div><code>R</code> <strong>[GRAPPLE_ACTION]</strong></div>
+                <div><code>1</code>-<code>4</code> Weapons | <code>V</code> Swap <strong>[ALT_VARIANT]</strong></div>
+                <div><code>T</code> <strong>[SHOP_TITLE]</strong> (At Lobby Terminal)</div>
+                <div><code>LMB</code> Primary Fire | <code>RMB</code> Alt Fire</div>
+                <div><code>Q</code> / Scroll Cycle Weapons | <code>P</code> / <code>Esc</code> Pause</div>
+              </div>
+
+              <div id="wave-select-row" class="d-flex align-items-center justify-content-center gap-2 mb-3 flex-wrap">
+                <label for="start-wave-select" class="form-label mb-0 small fw-bold">[SELECT_LEVEL_LABEL]:</label>
+                <select id="start-wave-select" class="form-select form-select-sm bg-dark text-light border-secondary w-auto">
+                  <option value="0">[LEVEL_01]: [LEVEL_TITLE]</option>
+                  <option value="1">[LEVEL_02]: [ELEVATED_FLOOR_LEVEL]</option>
+                </select>
+              </div>
+
+              <div id="overlay-rank-box" style="display: none"></div>
+
+              <div id="overlay-stats" class="stats-grid mb-3" style="display: none">
+                <div class="p-2 rounded-2 bg-body-tertiary border border-secondary-subtle">
+                  <div class="fs-5 fw-bold text-warning" id="stat-kills">0</div>
+                  <div class="text-secondary text-uppercase" style="font-size: 0.65rem" id="stat-kills-lbl">[STAT_1]</div>
+                </div>
+                <div class="p-2 rounded-2 bg-body-tertiary border border-secondary-subtle">
+                  <div class="fs-5 fw-bold text-warning" id="stat-parries">0</div>
+                  <div class="text-secondary text-uppercase" style="font-size: 0.65rem" id="stat-parries-lbl">[STAT_2]</div>
+                </div>
+                <div class="p-2 rounded-2 bg-body-tertiary border border-secondary-subtle">
+                  <div class="fs-5 fw-bold text-warning" id="stat-style">0</div>
+                  <div class="text-secondary text-uppercase" style="font-size: 0.65rem" id="stat-style-lbl">[STAT_3]</div>
+                </div>
+                <div class="p-2 rounded-2 bg-body-tertiary border border-secondary-subtle">
+                  <div class="fs-5 fw-bold text-warning" id="stat-wave">0</div>
+                  <div class="text-secondary text-uppercase" style="font-size: 0.65rem" id="stat-wave-lbl">[STAT_4]</div>
+                </div>
+              </div>
+
+              <div id="overlay-btns" class="d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" id="start-btn" class="btn btn-danger rounded-pill fw-bold px-4">
+                  [PLAY_BTN] [LEVEL_01]
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Multi-Touch Controls Overlay -->
+        <div id="mobile-controls" class="mobile-controls" aria-label="Touch Controls">
+          <div class="touch-cluster">
+            <div class="touch-row">
+              <button type="button" id="t-dash" class="touch-btn dash">DASH</button>
+              <button type="button" id="t-slam" class="touch-btn slam">SLIDE</button>
+            </div>
+            <div id="t-move-pad" class="touch-move-pad" aria-label="Move Left or Right">
+              <div id="t-left" class="touch-move-half">L</div>
+              <div id="t-right" class="touch-move-half">R</div>
+            </div>
+          </div>
+
+          <div class="touch-hint-pill">[TOUCH_HINT_PLACEHOLDER]</div>
+
+          <div class="touch-cluster" style="align-items: flex-end">
+            <div class="touch-row">
+              <button type="button" id="t-swap" class="touch-btn">SWAP</button>
+              <button type="button" id="t-whip" class="touch-btn whip">GRAPPLE</button>
+              <button type="button" id="t-parry" class="touch-btn parry">PARRY</button>
+            </div>
+            <div class="touch-row">
+              <button type="button" id="t-alt" class="touch-btn alt">ALT</button>
+              <button type="button" id="t-jump" class="touch-btn jump">JUMP</button>
+              <button type="button" id="t-fire" class="touch-btn fire">FIRE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="template.js"></script>
+  </body>
+</html>
