@@ -1,195 +1,10 @@
 /* =========================================================================
-   [GAME_TITLE] - BLANK PLACEHOLDER LEVEL & WEAPON BUILDER TEMPLATE
-   =========================================================================
-   Everything visible in this template uses [PLACEHOLDER] labels so you can
-   rename the game, levels, rooms, themes, enemies, bosses, and weapons into
-   your own original project.
-
-   FILES IN THIS FOLDER:
-     - ultrakill.html (Bootstrap 5.3 UI, HUD, modals, overlays & canvas)
-     - ultrakill.css  (Minimal custom styles complementing Bootstrap 5.3)
-     - ultrakill.js   (Game engine, editable configs & developer guide)
-
-   Use Ctrl+F to jump straight to any section using the [GUIDE X] tags:
-
-   -------------------------------------------------------------------------
-   [GUIDE 0] EDIT PLACEHOLDER TEXT  (Ctrl+F: "const GAME_TEXT")
-   -------------------------------------------------------------------------
-   Change game title, currency label, rank names, and UI messages in one
-   central object (`GAME_TEXT`) right below, plus the `[PLACEHOLDER]` text
-   in `ultrakill.html`.
-
-   -------------------------------------------------------------------------
-   [GUIDE 1] HOW TO ADD A NEW LEVEL  (Ctrl+F: "const CAMPAIGN_LEVELS")
-   -------------------------------------------------------------------------
-   Add a new object inside the CAMPAIGN_LEVELS array. Both the Start Screen
-   dropdown and the Cheat Menu Level Jumper auto-populate from this array!
-
-     {
-       code: "[LEVEL_02]",               // Level code shown on HUD & menus
-       name: "[LEVEL_02_TITLE]",         // Level title
-       mapIdx: 0,                        // 0 = White Background Theme
-       isBossStage: true,                // true = play rooms in exact order
-       skipFreefall: true,               // true = skip 5s intro drop shaft
-       parTime: 90,                      // Seconds for S-rank Time
-       parStyle: 2500,                   // Style points for S-rank Style
-       clearBonus: 1200,                 // Currency reward on level clear
-       rooms: [
-         // Room Type A: Empty Connecting Hallway
-         { kind: "walk", hallStyle: "white_hallway", title: "[HALLWAY_01]" },
-
-         // Room Type B: Combat Arena
-         {
-           kind: "combat",
-           arenaLayout: "template_arena", // Key in ARENA_LAYOUTS
-           title: "[ROOM_01_TITLE]",
-           enemies: ["husk", "husk", "stray", "drone"],
-         },
-
-         // Room Type C: Puzzle Room
-         // variant: "sequence" | "parry_conduit" | "slam_plates"
-         //        | "ricoshot_relay" | "omega_trial"
-         { kind: "puzzle", variant: "sequence", title: "[PUZZLE_ROOM_TITLE]" },
-
-         // Room Type D: Boss Room
-         // bossKey: 10 | 15 | 20 | 30 | 40 | 45 | 50 (see BOSS_DEFS)
-         {
-           kind: "boss",
-           arenaLayout: "template_arena",
-           bossKey: 10,
-           bossCount: 1,
-           hpOverride: 2500,
-           title: "[BOSS_ROOM_TITLE]",
-         },
-       ],
-     }
-
-   Note: Opening & Ending Lobby/Drop rooms (with the Shop Terminal) are added
-   automatically before and after your rooms.
-
-   -------------------------------------------------------------------------
-   [GUIDE 2] CUSTOM ROOM LAYOUTS  (Ctrl+F: "const ARENA_LAYOUTS")
-   -------------------------------------------------------------------------
-   Canvas coordinates: Width = 1020 (x: 0..1020), Height = 580, Floor = 532.
-   Add a new key inside ARENA_LAYOUTS:
-
-     my_room_layout: {
-       arch: "none",
-       platforms: [
-         { x: 120, y: 420, w: 220, h: 14 },
-         { x: 400, y: 310, w: 220, h: 14, moveAxis: "x", amp: 100, speed: 1.2, phase: 0 },
-         { x: 700, y: 380, w: 180, h: 14, moveAxis: "y", amp: 50, speed: 1.4, phase: 0 },
-       ],
-       hookpoints: [
-         { x: 510, y: 120, r: 14 },
-       ],
-     }
-
-   -------------------------------------------------------------------------
-   [GUIDE 3] BACKGROUNDS, COLORS & HALLWAYS  (Ctrl+F: "const ARENA_MAPS")
-   -------------------------------------------------------------------------
-   - ARENA_MAPS[0] is the pure white (#ffffff) placeholder background.
-   - ARENA_MAPS[1..5] keep optional colored themes ready to copy or customize.
-   - Hallway styles live in HALLWAY_PRESETS ("white_hallway" matches mapIdx 0).
-
-   -------------------------------------------------------------------------
-   [GUIDE 4] ENEMIES & BOSSES  (Ctrl+F: "const ENEMY_DEFS")
-   -------------------------------------------------------------------------
-   Built-in enemy keys for room.enemies:
-     "husk", "stray", "schism", "drone", "sniper", "phantom", "brute",
-     "mini_maurice", "mini_cerberus", "mini_swordsmachine".
-   Edit their placeholder names, HP, speed, size, and colors in ENEMY_DEFS
-   and BOSS_DEFS. Add new AI behaviors inside update() under "Update Enemies".
-
-   -------------------------------------------------------------------------
-   [GUIDE 5] HOW TO ADD OR EDIT WEAPONS  (Ctrl+F: "const WEAPON_CATALOG")
-   -------------------------------------------------------------------------
-   4 weapon slots ("pistol", "shotgun", "nailgun", "railcannon"), each with
-   unlimited Standard/Alternate variants that auto-populate the Shop [T]
-   and swap with [V]:
-
-   To ADD A NEW VARIANT to an existing slot (e.g. Slot 1):
-     1) In WEAPON_CATALOG.pistol:
-        - Add your key to `order`: ["std", ..., "custom_var"]
-        - Define `custom_var: { id, tag, isAlt, color, name, fullName, altLabel, desc, cost }`
-     2) In `loadProgression()` -> `defaults.owned`:
-        - Add `pistol_custom_var: false` (or `true` to start unlocked).
-     3) In `firePrimary()` (LMB) and `fireAlt()` (RMB):
-        - Check `if (variant === "custom_var") { ... }`
-        - Helpers: `fireHitscan(...)`, `projectiles.push(...)`, `beams.push(...)`,
-          `createExplosion(x, y, r, dmg, canHurtPlayer)`, `SFX.*()`.
-
-   To ADD A BRAND-NEW WEAPON SLOT (e.g. Slot 5):
-     1) Duplicate a weapon button in `ultrakill.html` inside `.weapon-slots`.
-     2) Add the slot object to `WEAPON_CATALOG`, `loadProgression()`,
-        `cycleUnlockedWeapon()`, `syncWeaponCardsUI()`, `renderTerminalShop()`,
-        the keydown listener, `firePrimary()`, and `fireAlt()`.
-
-   -------------------------------------------------------------------------
-   [GUIDE 6] TESTING & DEV MODE
-   -------------------------------------------------------------------------
-   - Enter CHEAT_PASSWORD (default: "tueminh@123") in the sidebar password
-     box, then press [G] to toggle the Cheat Menu.
-   - Turn on Dev Mode to use:
-       * Noclip + Flight [N]  (WASD/Space/C fly through walls, Shift = turbo)
-       * Enemies Target Player (ON/OFF)
-
-   -------------------------------------------------------------------------
-   [GUIDE 7] ELEVATED / EDITABLE FLOORING & CUSTOM ENTRANCE / EXIT DOORS
-   -------------------------------------------------------------------------
-   Level 2 (`[LEVEL_02]: [ELEVATED_FLOOR_LEVEL]`) demonstrates custom floors
-   and repositionable doors. You can add these properties to ANY combat/boss
-   room inside CAMPAIGN_LEVELS:
-
-     floorSegments: [
-       // Flat raised floor (yStart === yEnd, or shorthand `y: 460`):
-       { x: 0,   w: 220, yStart: 480, yEnd: 480 },
-       // Ramp going UP (yStart > yEnd because smaller Y is higher on canvas):
-       { x: 220, w: 180, yStart: 480, yEnd: 380 },
-       // Elevated plateau:
-       { x: 400, w: 220, yStart: 380, yEnd: 380 },
-       // Ramp going DOWN:
-       { x: 620, w: 160, yStart: 380, yEnd: 512 },
-       // Raised exit terrace (step-up wall if height difference > 26px):
-       { x: 780, w: 240, yStart: 430, yEnd: 430 },
-     ],
-     entranceDoor: { x: 0,   y: "auto", w: 24, h: 122 }, // "auto" snaps to floor
-     exitDoor:     { x: 996, y: "auto", w: 24, h: 122 }, // Or set any X (0..996) & Y!
-
-   LIVE EDITOR: Press [B] or click `[EDITOR] [B]` in the sidebar during play!
-     - Drag floor segment handles UP/DOWN on the canvas (or use sliders/buttons).
-     - Split/delete segments or uncheck "Keep segment flat" to build ramps.
-     - Drag the Entrance [IN] or Exit [OUT] door anywhere in the room.
-     - Click "Copy JS" in the editor to paste your layout directly into ultrakill.js!
-
-   WALL CLIMBING & MANTLING:
-     - Press into any room wall or elevated floor cliff and hold [W]/[Up] to
-       climb UP, [S]/[Down] to climb DOWN, or press [Space] to Wall Jump off.
-     - Climbing to the top of an elevated floor cliff automatically mantles
-       onto the ledge!
+   MEGAKILL — 50-Wave Bootleg 2D ULTRAKILL Arena Engine
+   Features: 50 Waves, 5 Unique Bosses (Waves 10/20/30/40/50),
+             5 Interactive Mechanics Puzzles (Waves 5/15/25/35/45),
+             Slide, Ground Slam (+Storage), Dash, Pistol (+Coin),
+             Shotgun (+Core/Proj Boost), Punch/Parry, Pause System
    ========================================================================= */
-
-// >>> [GUIDE 0] CENTRAL PLACEHOLDER TEXT CONFIG (Rename your game here!)
-const GAME_TEXT = {
-  currency: "[CURRENCY]",
-  scoreUnit: "[SCORE_UNIT]",
-  ammoLabel: "[ALT_AMMO]",
-  shopBtnOpen: "[SHOP] [T]",
-  shopBtnLocked: "[SHOP] (LOCKED)",
-  entryLobby: "[ENTRY_LOBBY]",
-  exitLobby: "[EXIT_LOBBY]",
-  lobbyDrop: "[ENTRY_DROP]",
-  lobbyExit: "[EXIT_DROP]",
-  walkingStatus: "[HALLWAY_STATUS]",
-  exitOpen: "[EXIT_OPEN]",
-  hostilesLabel: "[ENEMIES_LABEL]",
-  pausedTitle: "[PAUSED_TITLE]",
-  gameOverTitle: "[GAME_OVER_TITLE]",
-  gameOverTip: "[GAME_OVER_TIP_PLACEHOLDER]",
-  campaignComplete: "[CAMPAIGN_COMPLETE]",
-  levelCleared: "[LEVEL_CLEARED]",
-  playBtnPrefix: "[PLAY_BTN]",
-};
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -202,42 +17,13 @@ const MAX_WAVES = 50;
 const CHEAT_PASSWORD = "tueminh@123";
 
 // =========================================================================
-// >>> [GUIDE 3] ARENA MAP THEMES (Index 0 = White Template Background)
-// Set `mapIdx` in CAMPAIGN_LEVELS to choose any theme below (0 = White).
+// 5 Distinct Arena Maps (Rotates automatically every 10 waves!)
 // =========================================================================
 const ARENA_MAPS = [
   {
-    id: "white_template",
-    shortName: "[THEME_00]",
-    fullName: "[THEME_00_TITLE]",
-    skyTop: "#ffffff",
-    skyMid: "#ffffff",
-    skyBot: "#ffffff",
-    gridColor: "rgba(15, 23, 42, 0.08)",
-    floorColor: "#18181b",
-    floorTrim: "#0f172a",
-    platFill: "#27272a",
-    platTrim: "#0284c7",
-    accent: "#0f172a",
-    badgeText: "#e2e8f0",
-    theme: "white_template",
-    platforms: [
-      { x: 110, y: 420, w: 220, h: 14 },
-      { x: 690, y: 420, w: 220, h: 14 },
-      { x: 375, y: 315, w: 270, h: 14 },
-      { x: 150, y: 215, w: 185, h: 14 },
-      { x: 685, y: 215, w: 185, h: 14 },
-    ],
-    hookpoints: [
-      { x: 270, y: 120, r: 14 },
-      { x: 510, y: 100, r: 14 },
-      { x: 750, y: 120, r: 14 },
-    ],
-  },
-  {
     id: "prelude",
-    shortName: "[THEME_01]",
-    fullName: "[THEME_01_TITLE]",
+    shortName: "MAP 1: PRELUDE",
+    fullName: "PRELUDE // THE MOUTH OF HELL",
     skyTop: "#0e0c0c",
     skyMid: "#1c1512",
     skyBot: "#2c1910",
@@ -264,8 +50,8 @@ const ARENA_MAPS = [
   },
   {
     id: "limbo_cathedral",
-    shortName: "[THEME_02]",
-    fullName: "[THEME_02_TITLE]",
+    shortName: "MAP 2: LIMBO",
+    fullName: "LAYER 1 // LIMBO CATHEDRAL",
     skyTop: "#071a19",
     skyMid: "#0d2926",
     skyBot: "#133a32",
@@ -294,8 +80,8 @@ const ARENA_MAPS = [
   },
   {
     id: "lust_skyline",
-    shortName: "[THEME_03]",
-    fullName: "[THEME_03_TITLE]",
+    shortName: "MAP 3: LUST",
+    fullName: "LAYER 2 // LUST SKYLINE",
     skyTop: "#140826",
     skyMid: "#240d40",
     skyBot: "#3b104c",
@@ -323,8 +109,8 @@ const ARENA_MAPS = [
   },
   {
     id: "greed_pyramid",
-    shortName: "[THEME_04]",
-    fullName: "[THEME_04_TITLE]",
+    shortName: "MAP 4: GREED",
+    fullName: "LAYER 4 // GREED PYRAMID",
     skyTop: "#1f1206",
     skyMid: "#3b1f09",
     skyBot: "#5c2e0c",
@@ -352,8 +138,8 @@ const ARENA_MAPS = [
   },
   {
     id: "violence_sanctum",
-    shortName: "[THEME_05]",
-    fullName: "[THEME_05_TITLE]",
+    shortName: "MAP 5: VIOLENCE",
+    fullName: "LAYER 7 // VIOLENCE SANCTUM",
     skyTop: "#140406",
     skyMid: "#29070b",
     skyBot: "#450a12",
@@ -390,60 +176,319 @@ let mapFlashTimer = 0;
 let mapFlashColor = "#ef4444";
 
 // =========================================================================
-// >>> [GUIDE 1] CAMPAIGN LEVELS — TEMPLATE (1 LEVEL ONLY)
-// Add new level objects to this array! The Start Screen dropdown and
-// Cheat Menu Level Jumper will automatically include every level you add.
+// HANDCRAFTED CAMPAIGN LEVELS (10 Multi-Room Levels across all 5 Layers)
+// (Special Sans/Piano/V3 encounter intentionally omitted until user picks its spot)
 // =========================================================================
 const CAMPAIGN_LEVELS = [
   {
-    code: "[LEVEL_01]",
-    name: "[LEVEL_TITLE]",
-    mapIdx: 0,           // 0 = ARENA_MAPS[0] (Pure White Background)
-    isBossStage: true,   // true = rooms play in exact order listed below
-    skipFreefall: true,  // true = skip 5s intro drop shaft while testing
-    parTime: 90,
-    parStyle: 1800,
+    code: "0-0",
+    name: "TRAINING",
+    mapIdx: 0,
+    isBossStage: true,
+    isTutorialStage: true,
+    parTime: 140,
+    parStyle: 1400,
     clearBonus: 1000,
     rooms: [
-      { kind: "walk", hallStyle: "white_hallway", title: "[HALLWAY_TITLE]" },
+      // --- PART 1: NON-GUN MECHANICS ---
       {
         kind: "combat",
-        arenaLayout: "template_arena",
-        title: "[ROOM_01_TITLE]",
-        // Edit this array to spawn any enemy from ENEMY_DEFS (or [] for empty room):
-        enemies: ["husk", "husk", "stray"],
+        arenaLayout: "tutorial_move",
+        title: "MOVEMENT & PUNCH",
+        tutorialHint: "WASD Move • W/Space Jump • Shift Dash • Press [F] to Punch tied-up foes",
+        trainingSpawns: [
+          { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "WASD MOVE • [F] PUNCH", taskColor: "#38bdf8" },
+          { type: "husk", x: 745, y: 424 - 22, taskLabel: "[W/SPACE] JUMP • [F] PUNCH", taskColor: "#fde047" },
+          { type: "husk", x: 865, y: FLOOR_Y - 22, taskLabel: "[SHIFT] DASH • [F] PUNCH", taskColor: "#38bdf8" },
+        ],
+      },
+      {
+        kind: "combat",
+        arenaLayout: "tutorial_slam",
+        title: "SLIDE & SLAM",
+        tutorialHint: "Hold [S/C] on ground to Slide • [S/C] in air to Ground Slam • Jump right after Slam = Super Jump",
+        trainingSpawns: [
+          { type: "husk", x: 445, y: FLOOR_Y - 22, taskLabel: "HOLD [S/C] SLIDE", taskColor: "#fb923c" },
+          { type: "husk", x: 545, y: FLOOR_Y - 22, taskLabel: "AIR [S/C] GROUND SLAM", taskColor: "#fb923c" },
+          { type: "husk", x: 645, y: FLOOR_Y - 22, taskLabel: "SLAM + JUMP = SUPER JUMP", taskColor: "#38bdf8" },
+          { type: "husk", x: 790, y: 365 - 22, taskLabel: "SUPER JUMP UP & [F] PUNCH", taskColor: "#fde047" },
+        ],
+      },
+      {
+        kind: "combat",
+        arenaLayout: "tutorial_parry",
+        title: "PARRY [F]",
+        tutorialHint: "Press [F] when a red orb gets close to PARRY it back (+30 HP)",
+        trainingSpawns: [
+          { type: "stray", x: 760, y: 385 - 23, tutorialFire: true, taskLabel: "PRESS [F] ON RED ORB TO PARRY", taskColor: "#fde047" },
+          { type: "stray", x: 875, y: FLOOR_Y - 23, tutorialFire: true, taskLabel: "[F] PARRY ORB BACK (+30 HP)", taskColor: "#4ade80" },
+        ],
+      },
+      {
+        kind: "combat",
+        arenaLayout: "tutorial_whiplash",
+        title: "WHIPLASH [R]",
+        tutorialHint: "Aim & press [R] to pull light tied-up foes, zip to heavy foes, or grapple green hooks",
+        trainingSpawns: [
+          { type: "husk", x: 540, y: 245 - 22, taskLabel: "AIM + [R] PULL FOE", taskColor: "#4ade80" },
+          { type: "husk", x: 760, y: 390 - 22, taskLabel: "[R] PULL & [F] PUNCH", taskColor: "#4ade80" },
+          { type: "brute", x: 855, y: FLOOR_Y - 32, hpOverride: 105, taskLabel: "[R] ZIP TO HEAVY • [F] PUNCH", taskColor: "#4ade80" },
+        ],
+      },
+      // --- PART 2: GUN MECHANICS ---
+      {
+        kind: "combat",
+        arenaLayout: "tutorial_fire",
+        title: "REVOLVER & CRITS",
+        tutorialHint: "Click [LMB] to fire your Revolver • Aim high at enemy heads for Headshot Crits",
+        trainingSpawns: [
+          { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "[LMB] SHOOT REVOLVER", taskColor: "#38bdf8" },
+          { type: "stray", x: 710, y: 355 - 23, taskLabel: "AIM HIGH FOR HEADSHOT CRIT", taskColor: "#7dd3fc" },
+          { type: "stray", x: 860, y: 225 - 23, taskLabel: "[LMB] SHOOT TARGET", taskColor: "#38bdf8" },
+        ],
+      },
+      {
+        kind: "combat",
+        arenaLayout: "tutorial_coin",
+        title: "COIN RICOSHOT",
+        tutorialHint: "Press [RMB] to toss a Coin • Shoot the Coin [LMB] to +RICOSHOT into foes (chain multiple!)",
+        fastCoins: true,
+        trainingSpawns: [
+          { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN - [LMB] SHOOT COIN", taskColor: "#facc15" },
+          { type: "stray", x: 790, y: 365 - 23, taskLabel: "RICOSHOT WITH COIN", taskColor: "#facc15" },
+          { type: "stray", x: 860, y: 215 - 23, taskLabel: "CHAIN COINS [RMB] + [LMB]", taskColor: "#fde047" },
+        ],
       },
     ],
   },
-  // >>> [GUIDE 7] EXTRA LEVEL WITH ELEVATED / EDITABLE FLOORING & MOVABLE DOORS
   {
-    code: "[LEVEL_02]",
-    name: "[ELEVATED_FLOOR_LEVEL]",
-    mapIdx: 0,           // 0 = Pure White Background
-    isBossStage: true,
-    skipFreefall: true,
-    parTime: 110,
-    parStyle: 2200,
-    clearBonus: 1400,
+    code: "0-1",
+    name: "INTO THE FIRE",
+    mapIdx: 0,
+    isBossStage: false,
+    randomRoomRange: [2, 4],
+    hallStyles: ["intake_duct", "piston_shaft", "turbine_vent"],
+    parTime: 60,
+    parStyle: 1800,
+    clearBonus: 950,
+    roomPool: [
+      { kind: "combat", arenaLayout: "incinerator_pit", title: "INCINERATOR CHAMBER", enemies: ["husk", "husk", "husk", "stray", "stray"] },
+      { kind: "combat", arenaLayout: "smelter_tiers", title: "SMELTER HALL", enemies: ["husk", "husk", "stray", "stray", "drone", "drone"] },
+      { kind: "combat", arenaLayout: "slag_foundry", title: "BOILER DUCTWAY", enemies: ["husk", "husk", "stray", "stray", "schism", "drone"] },
+      { kind: "combat", arenaLayout: "processing_bay", title: "FURNACE CORE", enemies: ["husk", "stray", "stray", "schism", "drone", "drone"] },
+    ],
     rooms: [
-      { kind: "walk", hallStyle: "white_hallway", title: "[HALLWAY_02_TITLE]" },
-      {
-        kind: "combat",
-        arenaLayout: "elevated_floor_arena",
-        title: "[ELEVATED_ROOM_TITLE]",
-        // Press [B] in-game to edit these floors & doors live, then click "Copy JS"!
-        floorSegments: [
-          { x: 0,   w: 200, yStart: 480, yEnd: 480 }, // Raised Entrance Ledge
-          { x: 200, w: 180, yStart: 480, yEnd: 380 }, // Ramp Going UP
-          { x: 380, w: 220, yStart: 380, yEnd: 380 }, // Elevated Center Deck
-          { x: 600, w: 170, yStart: 380, yEnd: 512 }, // Ramp Going DOWN
-          { x: 770, w: 250, yStart: 430, yEnd: 430 }, // Raised Exit Terrace
-        ],
-        // Set x (0..996) and y ("auto" snaps to floor, or any Y from 140..532)
-        entranceDoor: { x: 0,   y: "auto", w: 24, h: 122 },
-        exitDoor:     { x: 996, y: "auto", w: 24, h: 122 },
-        enemies: ["husk", "stray", "drone"],
-      },
+      { kind: "walk", hallStyle: "intake_duct", title: "INTAKE DUCT 0-A" },
+      { kind: "combat", arenaLayout: "incinerator_pit", title: "INCINERATOR CHAMBER", enemies: ["husk", "husk", "husk", "stray", "stray"] },
+      { kind: "walk", hallStyle: "piston_shaft", title: "FURNACE CONDUIT 0-B" },
+      { kind: "combat", arenaLayout: "smelter_tiers", title: "SMELTER HALL", enemies: ["husk", "husk", "stray", "stray", "drone", "drone"] },
+    ],
+  },
+  {
+    code: "0-2",
+    name: "THE MEATGRINDER",
+    mapIdx: 0,
+    isBossStage: true,
+    parTime: 165,
+    parStyle: 4200,
+    clearBonus: 1850,
+    rooms: [
+      { kind: "walk", hallStyle: "piston_shaft", title: "CRUSHER APPROACH" },
+      { kind: "combat", arenaLayout: "processing_bay", title: "PROCESSING BAY", enemies: ["husk", "stray", "stray", "schism", "schism", "drone"] },
+      { kind: "walk", hallStyle: "intake_duct", title: "SHREDDER CONDUIT" },
+      { kind: "combat", arenaLayout: "smelter_tiers", title: "SLAUGHTER CONVEYOR", enemies: ["husk", "husk", "stray", "schism", "drone", "drone"] },
+      { kind: "walk", hallStyle: "turbine_vent", title: "GRINDER ACCESS DUCT" },
+      { kind: "boss", arenaLayout: "meatgrinder_arena", bossKey: 30, hpOverride: 3375, title: "SWORDSMACHINE ARENA" },
+    ],
+  },
+  {
+    code: "0-3",
+    name: "DOUBLE DOWN",
+    mapIdx: 0,
+    isBossStage: true,
+    parTime: 170,
+    parStyle: 4400,
+    clearBonus: 2100,
+    rooms: [
+      { kind: "walk", hallStyle: "intake_duct", title: "SUB-REACTOR PASSAGE" },
+      { kind: "combat", arenaLayout: "slag_foundry", title: "SLAG FOUNDRY", enemies: ["husk", "husk", "stray", "schism", "schism", "drone"] },
+      { kind: "walk", hallStyle: "turbine_vent", title: "EXHAUST GALLERY" },
+      { kind: "combat", arenaLayout: "incinerator_pit", title: "MOLTEN RESERVOIR", enemies: ["husk", "stray", "schism", "schism", "drone", "drone"] },
+      { kind: "walk", hallStyle: "piston_shaft", title: "STONE MONOLITH GATE" },
+      { kind: "boss", arenaLayout: "maurice_monolith", bossKey: 15, hpOverride: 3625, title: "MAURICE CHAMBER" },
+    ],
+  },
+  {
+    code: "0-5",
+    name: "CERBERUS",
+    mapIdx: 0,
+    isBossStage: true,
+    parTime: 215,
+    parStyle: 5200,
+    clearBonus: 3200,
+    rooms: [
+      { kind: "walk", hallStyle: "turbine_vent", title: "THE MOUTH OF HELL" },
+      { kind: "combat", arenaLayout: "guardian_antechamber", title: "GUARDIAN ANTECHAMBER", enemies: ["husk", "husk", "schism", "schism", "drone", "drone"] },
+      { kind: "walk", hallStyle: "piston_shaft", title: "BASALT COLONNADE" },
+      { kind: "combat", arenaLayout: "slag_foundry", title: "OFFERING HALL", enemies: ["husk", "stray", "schism", "mini_maurice", "drone", "drone"] },
+      { kind: "walk", hallStyle: "intake_duct", title: "SANCTUARY THRESHOLD" },
+      { kind: "boss", arenaLayout: "cerberus_sanctuary", bossKey: 20, bossCount: 2, hpOverride: 3375, title: "TWIN CERBERUS SANCTUARY" },
+    ],
+  },
+  {
+    code: "1-1",
+    name: "HEART OF THE SUNRISE",
+    mapIdx: 1,
+    isBossStage: false,
+    randomRoomRange: [2, 4],
+    hallStyles: ["sterile_shell", "wire_conduit"],
+    parTime: 95,
+    parStyle: 3200,
+    clearBonus: 1500,
+    roomPool: [
+      { kind: "combat", arenaLayout: "courtyard_arches", title: "STAINED GLASS COURTYARD", enemies: ["husk", "husk", "stray", "stray", "drone", "drone", "schism"] },
+      { kind: "combat", arenaLayout: "cathedral_nave", title: "CATHEDRAL NAVE", enemies: ["stray", "stray", "schism", "drone", "mini_maurice", "brute"] },
+      { kind: "combat", arenaLayout: "cloister_vault", title: "SYNTHETIC CLOISTER", enemies: ["husk", "stray", "schism", "schism", "drone", "mini_swordsmachine"] },
+      { kind: "combat", arenaLayout: "guardian_antechamber", title: "SUNRISE ATRIUM", enemies: ["husk", "stray", "drone", "drone", "mini_maurice", "schism"] },
+    ],
+    rooms: [
+      { kind: "walk", hallStyle: "sterile_shell", title: "SYNTHETIC ATRIUM" },
+      { kind: "combat", arenaLayout: "courtyard_arches", title: "STAINED GLASS COURTYARD", enemies: ["husk", "husk", "stray", "stray", "drone", "drone", "schism"] },
+      { kind: "walk", hallStyle: "wire_conduit", title: "SUB-PANEL SERVICE TUNNEL" },
+      { kind: "combat", arenaLayout: "cathedral_nave", title: "CATHEDRAL NAVE", enemies: ["stray", "stray", "schism", "drone", "mini_maurice", "brute"] },
+    ],
+  },
+  {
+    code: "1-4",
+    name: "CLAIR DE LUNE",
+    mapIdx: 1,
+    isBossStage: true,
+    parTime: 185,
+    parStyle: 4600,
+    clearBonus: 2600,
+    rooms: [
+      { kind: "walk", hallStyle: "sterile_shell", title: "MOONLIT ENTRYWAY" },
+      { kind: "combat", arenaLayout: "courtyard_arches", title: "SILVER FOYER", enemies: ["husk", "stray", "schism", "drone", "drone", "mini_maurice"] },
+      { kind: "walk", hallStyle: "wire_conduit", title: "DEAD GALLERY CORRIDOR" },
+      { kind: "combat", arenaLayout: "cloister_vault", title: "MARBLE ANTECHAMBER", enemies: ["stray", "schism", "drone", "mini_swordsmachine", "brute"] },
+      { kind: "walk", hallStyle: "sterile_shell", title: "CHALLENGER THRESHOLD" },
+      { kind: "boss", arenaLayout: "v2_dueling_hall", bossKey: 10, hpOverride: 3875, title: "V2 DUELING HALL" },
+    ],
+  },
+  {
+    code: "2-1",
+    name: "BRIDGEBURNER",
+    mapIdx: 2,
+    isBossStage: false,
+    randomRoomRange: [2, 4],
+    hallStyles: ["hv_tunnel", "gantry_bridge"],
+    parTime: 100,
+    parStyle: 3600,
+    clearBonus: 1750,
+    roomPool: [
+      { kind: "combat", arenaLayout: "skyline_platforms", title: "SKYLINE PLATFORM", enemies: ["drone", "drone", "sniper", "schism", "mini_maurice"] },
+      { kind: "combat", arenaLayout: "tower_apex", title: "TOWER APEX", enemies: ["sniper", "phantom", "drone", "mini_cerberus", "brute"] },
+      { kind: "combat", arenaLayout: "upper_overpass", title: "NEON VIADUCT", enemies: ["drone", "sniper", "phantom", "schism", "mini_swordsmachine"] },
+      { kind: "combat", arenaLayout: "relay_spire", title: "RELAY SUBSTATION", enemies: ["sniper", "sniper", "drone", "mini_maurice", "mini_cerberus"] },
+    ],
+    rooms: [
+      { kind: "walk", hallStyle: "hv_tunnel", title: "HIGH-VOLTAGE UNDERPASS" },
+      { kind: "combat", arenaLayout: "skyline_platforms", title: "SKYLINE PLATFORM", enemies: ["drone", "drone", "sniper", "schism", "mini_maurice"] },
+      { kind: "walk", hallStyle: "gantry_bridge", title: "SUBSTATION CATWALK" },
+      { kind: "combat", arenaLayout: "tower_apex", title: "TOWER APEX", enemies: ["sniper", "phantom", "drone", "mini_cerberus", "brute"] },
+    ],
+  },
+  {
+    code: "2-4",
+    name: "COURT OF THE CORPSE",
+    mapIdx: 2,
+    isBossStage: false,
+    randomRoomRange: [2, 4],
+    hallStyles: ["gantry_bridge", "hv_tunnel"],
+    parTime: 100,
+    parStyle: 3800,
+    clearBonus: 1950,
+    roomPool: [
+      { kind: "combat", arenaLayout: "upper_overpass", title: "UPPER OVERPASS", enemies: ["phantom", "sniper", "sniper", "drone", "mini_swordsmachine", "schism"] },
+      { kind: "combat", arenaLayout: "throne_plaza", title: "THRONE PLAZA", enemies: ["brute", "phantom", "sniper", "mini_cerberus", "mini_maurice"] },
+      { kind: "combat", arenaLayout: "relay_spire", title: "METRO SWITCHYARD", enemies: ["phantom", "phantom", "sniper", "drone", "mini_cerberus"] },
+      { kind: "combat", arenaLayout: "skyline_platforms", title: "HIGHLINE PROMENADE", enemies: ["brute", "sniper", "schism", "mini_maurice", "mini_swordsmachine"] },
+    ],
+    rooms: [
+      { kind: "walk", hallStyle: "gantry_bridge", title: "METRO SERVICE CONCOURSE" },
+      { kind: "combat", arenaLayout: "upper_overpass", title: "UPPER OVERPASS", enemies: ["phantom", "sniper", "sniper", "drone", "mini_swordsmachine", "schism"] },
+      { kind: "walk", hallStyle: "hv_tunnel", title: "REACTOR APPROACH" },
+      { kind: "combat", arenaLayout: "throne_plaza", title: "THRONE PLAZA", enemies: ["brute", "phantom", "sniper", "mini_cerberus", "mini_maurice"] },
+    ],
+  },
+  {
+    code: "4-1",
+    name: "SLAVES TO POWER",
+    mapIdx: 3,
+    isBossStage: false,
+    randomRoomRange: [2, 4],
+    hallStyles: ["clockwork_duct", "sand_silo"],
+    parTime: 110,
+    parStyle: 4200,
+    clearBonus: 2150,
+    roomPool: [
+      { kind: "combat", arenaLayout: "sunken_courtyard", title: "SUNKEN COURTYARD", enemies: ["stray", "sniper", "phantom", "mini_maurice", "mini_swordsmachine", "drone"] },
+      { kind: "combat", arenaLayout: "pyramid_gates", title: "PYRAMID GATES", enemies: ["mini_cerberus", "mini_cerberus", "sniper", "phantom", "brute"] },
+      { kind: "combat", arenaLayout: "sun_altar", title: "SCORCHED OBELISK", enemies: ["brute", "sniper", "phantom", "mini_maurice", "mini_cerberus"] },
+      { kind: "combat", arenaLayout: "heavens_antechamber", title: "GOLDEN FOUNDRY", enemies: ["sniper", "phantom", "drone", "mini_swordsmachine", "mini_cerberus"] },
+    ],
+    rooms: [
+      { kind: "walk", hallStyle: "clockwork_duct", title: "DEAD AQUEDUCT SHAFT" },
+      { kind: "combat", arenaLayout: "sunken_courtyard", title: "SUNKEN COURTYARD", enemies: ["stray", "sniper", "phantom", "mini_maurice", "mini_swordsmachine", "drone"] },
+      { kind: "walk", hallStyle: "sand_silo", title: "OXIDIZED GEAR TUNNEL" },
+      { kind: "combat", arenaLayout: "pyramid_gates", title: "PYRAMID GATES", enemies: ["mini_cerberus", "mini_cerberus", "sniper", "phantom", "brute"] },
+    ],
+  },
+  {
+    code: "4-4",
+    name: "CLAIR DE SOLEIL",
+    mapIdx: 3,
+    isBossStage: true,
+    parTime: 245,
+    parStyle: 6200,
+    clearBonus: 4200,
+    rooms: [
+      { kind: "walk", hallStyle: "clockwork_duct", title: "SOLAR GALLERY" },
+      { kind: "combat", arenaLayout: "sun_altar", title: "SUNLIT COLONNADE", enemies: ["sniper", "phantom", "drone", "mini_maurice", "brute"] },
+      { kind: "walk", hallStyle: "sand_silo", title: "ASCENSION DUCTWAY" },
+      { kind: "combat", arenaLayout: "heavens_antechamber", title: "HEAVEN'S ANTECHAMBER", enemies: ["phantom", "sniper", "drone", "mini_maurice", "mini_swordsmachine", "mini_cerberus"] },
+      { kind: "walk", hallStyle: "clockwork_duct", title: "SANCTUM STAIR" },
+      { kind: "boss", arenaLayout: "gabriel_chamber", bossKey: 40, hpOverride: 7250, title: "GABRIEL'S CHAMBER" },
+    ],
+  },
+  {
+    code: "7-4",
+    name: "LIKE ANTENNAS TO HEAVEN",
+    mapIdx: 4,
+    isBossStage: true,
+    isEarthmoverTitanOnly: true,
+    parTime: 285,
+    parStyle: 8000,
+    clearBonus: 6200,
+    rooms: [
+      { kind: "earthmover_titan", title: "1000-THR EARTHMOVER" },
+    ],
+  },
+  {
+    code: "FINAL VICTIM",
+    name: "MINOS PRIME",
+    mapIdx: 4,
+    isBossStage: true,
+    parTime: 270,
+    parStyle: 8400,
+    clearBonus: 7500,
+    rooms: [
+      { kind: "walk", hallStyle: "slaughter_rail", title: "SPINAL STAIRCASE" },
+      { kind: "combat", arenaLayout: "sanctum_gauntlet", title: "FLESH GAUNTLET", enemies: ["phantom", "sniper", "mini_maurice", "mini_cerberus", "mini_swordsmachine"] },
+      { kind: "walk", hallStyle: "cryo_morgue", title: "FLESH PRISON APPROACH" },
+      { kind: "combat", arenaLayout: "prime_antechamber", title: "JUDGEMENT VESTIBULE", enemies: ["brute", "phantom", "mini_cerberus", "mini_maurice", "mini_swordsmachine", "sniper"] },
+      { kind: "walk", hallStyle: "slaughter_rail", title: "SANCTUM HEART" },
+      { kind: "boss", arenaLayout: "prime_sanctum", bossKey: 50, hpOverride: 10500, title: "PRIME SANCTUM" },
     ],
   },
 ];
@@ -451,36 +496,7 @@ const CAMPAIGN_LEVELS = [
 // =========================================================================
 // UNIQUE BATTLE LEVEL DESIGNS (Every Combat & Boss Room Has Its Own Layout!)
 // =========================================================================
-// >>> [GUIDE 2] ARENA LAYOUTS (Add your own platform & hookpoint presets here!)
 const ARENA_LAYOUTS = {
-  elevated_floor_arena: {
-    arch: "none",
-    platforms: [
-      { x: 140, y: 270, w: 190, h: 14 },
-      { x: 415, y: 210, w: 190, h: 14 },
-      { x: 690, y: 260, w: 190, h: 14 },
-    ],
-    hookpoints: [
-      { x: 290, y: 120, r: 14 },
-      { x: 510, y: 95, r: 14 },
-      { x: 730, y: 120, r: 14 },
-    ],
-  },
-  template_arena: {
-    arch: "none",
-    platforms: [
-      { x: 110, y: 420, w: 220, h: 14 },
-      { x: 690, y: 420, w: 220, h: 14 },
-      { x: 375, y: 315, w: 270, h: 14 },
-      { x: 150, y: 215, w: 185, h: 14 },
-      { x: 685, y: 215, w: 185, h: 14 },
-    ],
-    hookpoints: [
-      { x: 270, y: 120, r: 14 },
-      { x: 510, y: 100, r: 14 },
-      { x: 750, y: 120, r: 14 },
-    ],
-  },
   tutorial_move: {
     arch: "twin_towers",
     platforms: [
@@ -954,29 +970,7 @@ const ARENA_LAYOUTS = {
 // =========================================================================
 // LIFELESS & MECHANICAL HALLWAY PRESETS (Distinct Geometry & Brutalist Props per Level)
 // =========================================================================
-// >>> [GUIDE 3] HALLWAY PRESETS (White minimalist corridor + dark industrial presets)
 const HALLWAY_PRESETS = {
-  white_hallway: {
-    isWhiteTemplate: true,
-    width: 680,
-    ceilingY: 260,
-    terminalX: 340,
-    skyTop: "#ffffff",
-    skyMid: "#ffffff",
-    skyBot: "#ffffff",
-    wallPlate: "#ffffff",
-    bulkhead: "#e4e4e7",
-    trim: "#3f3f46",
-    floor: "#18181b",
-    lampColor: "rgba(15, 23, 42, 0.14)",
-    coneColor: "rgba(15, 23, 42, 0.03)",
-    grid: "rgba(15, 23, 42, 0.07)",
-    bayStep: 200,
-    propType: "none",
-    prefix: "[HALL_00]",
-    platforms: [],
-    hookpoints: [],
-  },
   intake_duct: {
     width: 1460,
     ceilingY: 274,
@@ -1296,221 +1290,217 @@ const HALLWAY_PRESETS = {
 // =========================================================================
 // WEAPON ARSENAL & ALTERNATE WEAPON DEFINITIONS (Buyable with Style P!)
 // =========================================================================
-// >>> [GUIDE 5] WEAPON CATALOG (Standard & Alternate Weapons)
-// Add new weapon variants inside any slot and list their key in `order`.
-// Remember to also add `<slot>_<key>: false` (or `true`) in loadProgression()
-// and handle the variant inside firePrimary() and fireAlt()!
 const WEAPON_CATALOG = {
   pistol: {
     key: "1",
-    slotName: "[SLOT_1_NAME]",
+    slotName: "REVOLVER",
     order: ["std", "piercer", "sharpshooter", "alt", "alt_piercer", "alt_sharpshooter"],
     std: {
       id: "marksman",
-      tag: "1A",
+      tag: "MRK",
       color: "#4ade80",
-      name: "[WEAPON_1A]",
-      fullName: "[WEAPON_1A_NAME]",
-      altLabel: "[ALT_ACTION_1A]",
-      desc: "[WEAPON_1A_DESC] Fast hitscan shot (36 / 55 crit). RMB: toss targetable coin.",
+      name: "MARKSMAN",
+      fullName: "Marksman Revolver",
+      altLabel: "RMB: Coin Chain",
+      desc: "Fast hitscan revolver (36 dmg / 55 crit). RMB tosses chainable Coins.",
       cost: 0,
     },
     piercer: {
       id: "piercer",
-      tag: "1B",
+      tag: "PRC",
       color: "#38bdf8",
-      name: "[WEAPON_1B]",
-      fullName: "[WEAPON_1B_NAME]",
-      altLabel: "[ALT_ACTION_1B]",
-      desc: "[WEAPON_1B_DESC] Fast hitscan. RMB: piercing charge beam (145 dmg).",
+      name: "PIERCER",
+      fullName: "Piercer Revolver",
+      altLabel: "RMB: Charge Beam",
+      desc: "Fast hitscan. RMB fires a piercing cyan charge beam (145 dmg, chains Coins!).",
       cost: 600,
     },
     sharpshooter: {
       id: "sharpshooter",
-      tag: "1C",
+      tag: "SHP",
       color: "#ef4444",
-      name: "[WEAPON_1C]",
-      fullName: "[WEAPON_1C_NAME]",
-      altLabel: "[ALT_ACTION_1C]",
-      desc: "[WEAPON_1C_DESC] Fast hitscan. RMB: 4-bounce wall ricochet shot.",
+      name: "SHARPSHOOTER",
+      fullName: "Sharpshooter Revolver",
+      altLabel: "RMB: 4x Ricochet",
+      desc: "Fast hitscan. RMB fires a 4-bounce wall ricochet shot that detonates enemy orbs!",
       cost: 1100,
     },
     alt: {
       id: "slab",
-      tag: "1A-ALT",
+      tag: "SLAB",
       isAlt: true,
       color: "#facc15",
-      name: "[WEAPON_1A_ALT]",
-      fullName: "[WEAPON_1A_ALT_NAME]",
-      altLabel: "[ALT_ACTION_1A_ALT]",
-      desc: "[WEAPON_1A_ALT_DESC] Heavy piercing shot (82 / 130 crit) + boosted coin bounce.",
+      name: "SLAB MARKSMAN",
+      fullName: "Alt: Slab Marksman",
+      altLabel: "Pierce • 1.5x Coin",
+      desc: "Heavy handcannon (82 / 130 crit) that pierces all foes + 1.55x Slab Ricoshot!",
       cost: 1500,
     },
     alt_piercer: {
       id: "slab_piercer",
-      tag: "1B-ALT",
+      tag: "S-PRC",
       isAlt: true,
       color: "#38bdf8",
-      name: "[WEAPON_1B_ALT]",
-      fullName: "[WEAPON_1B_ALT_NAME]",
-      altLabel: "[ALT_ACTION_1B_ALT]",
-      desc: "[WEAPON_1B_ALT_DESC] Heavy shot. RMB: overcharged 220 dmg piercing beam.",
+      name: "SLAB PIERCER",
+      fullName: "Alt: Slab Piercer",
+      altLabel: "RMB: Mega Beam",
+      desc: "Heavy Slab shot. RMB unleashes an overcharged 220 dmg piercing beam!",
       cost: 2100,
     },
     alt_sharpshooter: {
       id: "slab_sharpshooter",
-      tag: "1C-ALT",
+      tag: "S-SHP",
       isAlt: true,
       color: "#f43f5e",
-      name: "[WEAPON_1C_ALT]",
-      fullName: "[WEAPON_1C_ALT_NAME]",
-      altLabel: "[ALT_ACTION_1C_ALT]",
-      desc: "[WEAPON_1C_ALT_DESC] Heavy shot. RMB: 115 dmg/hit 4-bounce ricochet.",
+      name: "SLAB SHARPSHOOTER",
+      fullName: "Alt: Slab Sharpshooter",
+      altLabel: "RMB: Heavy 4x Bounce",
+      desc: "Heavy Slab shot. RMB fires a 115 dmg/hit 4-bounce ricochet that nukes enemy orbs!",
       cost: 2400,
     },
   },
   shotgun: {
     key: "2",
-    slotName: "[SLOT_2_NAME]",
+    slotName: "SHOTGUN",
     order: ["std", "pump", "sawed_on", "alt"],
     std: {
       id: "core_eject",
-      tag: "2A",
+      tag: "CORE",
       color: "#38bdf8",
-      name: "[WEAPON_2A]",
-      fullName: "[WEAPON_2A_NAME]",
-      altLabel: "[ALT_ACTION_2A]",
-      desc: "[WEAPON_2A_DESC] 8-pellet spread (parryable boost). RMB: launch explosive core.",
+      name: "CORE EJECT",
+      fullName: "Core Eject Shotgun",
+      altLabel: "RMB: Core Grenade",
+      desc: "8 pellets (punchable for +PROJ BOOST). RMB launches shootable Core Grenade.",
       cost: 900,
     },
     pump: {
       id: "pump_charge",
-      tag: "2B",
+      tag: "PUMP",
       color: "#4ade80",
-      name: "[WEAPON_2B]",
-      fullName: "[WEAPON_2B_NAME]",
-      altLabel: "[ALT_ACTION_2B]",
-      desc: "[WEAPON_2B_DESC] RMB charges 1-3x spread; 4th charge triggers blast.",
+      name: "PUMP CHARGE",
+      fullName: "Pump Charge Shotgun",
+      altLabel: "RMB: Pump (1-3 / Over)",
+      desc: "RMB pumps pressure (1 to 3x for 10-18 pellets!). 4th pump = Overpump Mega-Explosion!",
       cost: 1400,
     },
     sawed_on: {
       id: "sawed_on",
-      tag: "2C",
+      tag: "SAW",
       color: "#ef4444",
-      name: "[WEAPON_2C]",
-      fullName: "[WEAPON_2C_NAME]",
-      altLabel: "[ALT_ACTION_2C]",
-      desc: "[WEAPON_2C_DESC] 8-pellet spread. RMB: tethered boomerang blade.",
+      name: "SAWED-ON",
+      fullName: "Sawed-On Shotgun",
+      altLabel: "RMB: Tether Chainsaw",
+      desc: "8 pellets. RMB launches a tethered chainsaw — press [F] to +SAW-PUNCH it back!",
       cost: 1700,
     },
     alt: {
       id: "jackhammer",
-      tag: "2A-ALT",
+      tag: "ALT",
       isAlt: true,
       color: "#facc15",
-      name: "[WEAPON_2A_ALT]",
-      fullName: "[WEAPON_2A_ALT_NAME]",
-      altLabel: "[ALT_ACTION_2A_ALT]",
-      desc: "[WEAPON_2A_ALT_DESC] Speed-scaled melee piston (105-260 dmg). RMB: shockwave blast.",
+      name: "JACKHAMMER",
+      fullName: "Alt: Impact Hammer",
+      altLabel: "Speed Slam • Blast",
+      desc: "Kinetic piston! Scales 105–260 dmg with movement speed! RMB: Overpump Blast.",
       cost: 2200,
     },
   },
   nailgun: {
     key: "3",
-    slotName: "[SLOT_3_NAME]",
+    slotName: "NAILGUN",
     order: ["std", "overheat", "jumpstart", "alt", "alt_overheat"],
     std: {
       id: "attractor",
-      tag: "3A",
+      tag: "MAG",
       color: "#38bdf8",
-      name: "[WEAPON_3A]",
-      fullName: "[WEAPON_3A_NAME]",
-      altLabel: "[ALT_ACTION_3A]",
-      desc: "[WEAPON_3A_DESC] Rapid-fire projectiles curving toward stuck magnets.",
+      name: "ATTRACTOR",
+      fullName: "Attractor Nailgun",
+      altLabel: "RMB: Magnet",
+      desc: "Rapid-fire steel nails (14/s) that curve into stuck Magnets for +CONDUCTOR.",
       cost: 1800,
     },
     overheat: {
       id: "overheat",
-      tag: "3B",
+      tag: "HEAT",
       color: "#4ade80",
-      name: "[WEAPON_3B]",
-      fullName: "[WEAPON_3B_NAME]",
-      altLabel: "[ALT_ACTION_3B]",
-      desc: "[WEAPON_3B_DESC] Rapid fire builds heat. RMB: 1.5s burst fire.",
+      name: "OVERHEAT NAIL",
+      fullName: "Overheat Nailgun",
+      altLabel: "RMB: Heatsink Burst",
+      desc: "Rapid nails build heat. RMB unleashes a blazing 1.5s fiery nail barrage!",
       cost: 2300,
     },
     jumpstart: {
       id: "jumpstart",
-      tag: "3C",
+      tag: "VOLT",
       color: "#ef4444",
-      name: "[WEAPON_3C]",
-      fullName: "[WEAPON_3C_NAME]",
-      altLabel: "[ALT_ACTION_3C]",
-      desc: "[WEAPON_3C_DESC] RMB tethers electric shock cable to a target.",
+      name: "JUMPSTART",
+      fullName: "JumpStart Nailgun",
+      altLabel: "RMB: Shock Cable",
+      desc: "RMB tethers an electric cable to an enemy — charges up & discharges chain lightning!",
       cost: 2600,
     },
     alt: {
       id: "sawblade",
-      tag: "3A-ALT",
+      tag: "SAW",
       isAlt: true,
       color: "#facc15",
-      name: "[WEAPON_3A_ALT]",
-      fullName: "[WEAPON_3A_ALT_NAME]",
-      altLabel: "[ALT_ACTION_3A_ALT]",
-      desc: "[WEAPON_3A_ALT_DESC] Bouncing piercing discs (42 dmg) that orbit magnets.",
+      name: "SAWBLADE",
+      fullName: "Alt: Sawblade Launcher",
+      altLabel: "RMB: Sawtrap Mag",
+      desc: "Fires bouncing piercing sawblades (42 dmg) that orbit Magnets in a Sawtrap!",
       cost: 2800,
     },
     alt_overheat: {
       id: "overheat_saw",
-      tag: "3B-ALT",
+      tag: "H-SAW",
       isAlt: true,
       color: "#fb923c",
-      name: "[WEAPON_3B_ALT]",
-      fullName: "[WEAPON_3B_ALT_NAME]",
-      altLabel: "[ALT_ACTION_3B_ALT]",
-      desc: "[WEAPON_3B_ALT_DESC] Bouncing discs. RMB: heavy 85 dmg blazing disc.",
+      name: "OVERHEAT SAW",
+      fullName: "Alt: Overheat Sawblade",
+      altLabel: "RMB: Super Sawblade",
+      desc: "Bouncing sawblades. RMB fires a giant blazing red-hot 85 dmg Super Sawblade!",
       cost: 3300,
     },
   },
   railcannon: {
     key: "4",
-    slotName: "[SLOT_4_NAME]",
+    slotName: "RAILCANNON",
     order: ["std", "screwdriver", "alt"],
     std: {
       id: "electric",
-      tag: "4A",
+      tag: "ELEC",
       color: "#38bdf8",
-      name: "[WEAPON_4A]",
-      fullName: "[WEAPON_4A_NAME]",
-      altLabel: "[ALT_ACTION_4A]",
-      desc: "[WEAPON_4A_DESC] 10s charge. Piercing 240 dmg beam that chains coins.",
+      name: "ELECTRIC RAIL",
+      fullName: "Electric Railcannon",
+      altLabel: "Piercing + Coin",
+      desc: "10s charge. Piercing 240 dmg lightning beam that chains Coins (+ULTRARICOSHOT)!",
       cost: 3500,
     },
     screwdriver: {
       id: "screwdriver",
-      tag: "4B",
+      tag: "DRILL",
       color: "#4ade80",
-      name: "[WEAPON_4B]",
-      fullName: "[WEAPON_4B_NAME]",
-      altLabel: "[ALT_ACTION_4B]",
-      desc: "[WEAPON_4B_DESC] 10s charge. Embeds a damage-over-time healing drill.",
+      name: "SCREWDRIVER",
+      fullName: "Screwdriver Railcannon",
+      altLabel: "Bleed Drill • Blood",
+      desc: "10s charge. Embeds a bleeding Drill spraying healing blood — [F] to +SCREWPUNCH!",
       cost: 3800,
     },
     alt: {
       id: "malicious",
-      tag: "4A-ALT",
+      tag: "NUKE",
       isAlt: true,
       color: "#ef4444",
-      name: "[WEAPON_4A_ALT]",
-      fullName: "[WEAPON_4A_ALT_NAME]",
-      altLabel: "[ALT_ACTION_4A_ALT]",
-      desc: "[WEAPON_4A_ALT_DESC] 10s charge. Heavy 265 dmg explosive beam.",
+      name: "MALICIOUS RAIL",
+      fullName: "Malicious Railcannon",
+      altLabel: "Explosive Nuke",
+      desc: "10s charge. Crimson beam triggers a colossal 265 dmg nuke blast on impact!",
       cost: 4200,
     },
   },
 };
 
-const SAVE_STORAGE_KEY = "game_template_save_v1";
+const SAVE_STORAGE_KEY = "megakill_campaign_save_v2";
 
 function loadProgression() {
   const defaults = {
@@ -1638,14 +1628,14 @@ applyMapByIndex(0, false);
 
 // Style Ranks
 const STYLE_RANKS = [
-  { min: 0, label: "D", name: "[RANK_D]", color: "#60a5fa" },
-  { min: 250, label: "C", name: "[RANK_C]", color: "#4ade80" },
-  { min: 650, label: "B", name: "[RANK_B]", color: "#facc15" },
-  { min: 1200, label: "A", name: "[RANK_A]", color: "#fb923c" },
-  { min: 2000, label: "S", name: "[RANK_S]", color: "#ef4444" },
-  { min: 3200, label: "SS", name: "[RANK_SS]", color: "#f43f5e" },
-  { min: 4800, label: "SSS", name: "[RANK_SSS]", color: "#e879f9" },
-  { min: 7000, label: "MAX", name: "[RANK_MAX]", color: "#fde047" },
+  { min: 0, label: "D", name: "DESTRUCTIVE", color: "#60a5fa" },
+  { min: 250, label: "C", name: "CHAOTIC", color: "#4ade80" },
+  { min: 650, label: "B", name: "BRUTAL", color: "#facc15" },
+  { min: 1200, label: "A", name: "ANARCHIC", color: "#fb923c" },
+  { min: 2000, label: "S", name: "SUPREME", color: "#ef4444" },
+  { min: 3200, label: "SS", name: "SSADISTIC", color: "#f43f5e" },
+  { min: 4800, label: "SSS", name: "SSSHITSTORM", color: "#e879f9" },
+  { min: 7000, label: "U", name: "ULTRAKILL", color: "#fde047" },
 ];
 
 // =========================================================================
@@ -2020,10 +2010,9 @@ const cheatEnemyTargetBtn = document.getElementById("cheat-enemy-target");
 // =========================================================================
 // Enemy & Boss Definitions
 // =========================================================================
-// >>> [GUIDE 4] ENEMY DEFINITIONS (Tweak stats or add custom enemy types here)
 const ENEMY_DEFS = {
   husk: {
-    name: "[ENEMY_MELEE_01]",
+    name: "Filth",
     hp: 55,
     w: 28,
     h: 44,
@@ -2034,7 +2023,7 @@ const ENEMY_DEFS = {
     score: 70,
   },
   stray: {
-    name: "[ENEMY_RANGED_01]",
+    name: "Stray",
     hp: 65,
     w: 28,
     h: 46,
@@ -2045,7 +2034,7 @@ const ENEMY_DEFS = {
     score: 90,
   },
   schism: {
-    name: "[ENEMY_BURST_01]",
+    name: "Schism",
     hp: 95,
     w: 32,
     h: 50,
@@ -2056,7 +2045,7 @@ const ENEMY_DEFS = {
     score: 120,
   },
   drone: {
-    name: "[ENEMY_FLYING_01]",
+    name: "Drone",
     hp: 60,
     w: 32,
     h: 28,
@@ -2067,7 +2056,7 @@ const ENEMY_DEFS = {
     score: 105,
   },
   sniper: {
-    name: "[ENEMY_SNIPER_01]",
+    name: "Sentry",
     hp: 85,
     w: 30,
     h: 52,
@@ -2078,7 +2067,7 @@ const ENEMY_DEFS = {
     score: 145,
   },
   phantom: {
-    name: "[ENEMY_FAST_01]",
+    name: "Mindflayer",
     hp: 110,
     w: 30,
     h: 48,
@@ -2089,7 +2078,7 @@ const ENEMY_DEFS = {
     score: 165,
   },
   brute: {
-    name: "[ENEMY_HEAVY_01]",
+    name: "Gutterman",
     hp: 310,
     w: 44,
     h: 64,
@@ -2100,7 +2089,7 @@ const ENEMY_DEFS = {
     score: 260,
   },
   mini_maurice: {
-    name: "[ENEMY_TURRET_01]",
+    name: "Malicious Face",
     hp: 250,
     w: 44,
     h: 50,
@@ -2111,7 +2100,7 @@ const ENEMY_DEFS = {
     score: 240,
   },
   mini_cerberus: {
-    name: "[ENEMY_TANK_01]",
+    name: "Lesser Cerberus",
     hp: 340,
     w: 48,
     h: 64,
@@ -2122,7 +2111,7 @@ const ENEMY_DEFS = {
     score: 280,
   },
   mini_swordsmachine: {
-    name: "[ENEMY_BLADE_01]",
+    name: "Swordsmachine",
     hp: 290,
     w: 34,
     h: 50,
@@ -2137,8 +2126,8 @@ const ENEMY_DEFS = {
 const BOSS_DEFS = {
   10: {
     id: "red_mirage",
-    name: "[BOSS_01_NAME]",
-    title: "[BOSS_01_SUBTITLE]",
+    name: "RED MIRAGE (V2)",
+    title: "SUPREME MACHINE // 10X OVERCLOCKED",
     hp: 2375,
     w: 36,
     h: 56,
@@ -2150,8 +2139,8 @@ const BOSS_DEFS = {
   },
   15: {
     id: "maurice",
-    name: "[BOSS_02_NAME]",
-    title: "[BOSS_02_SUBTITLE]",
+    name: "MAURICE (MALICIOUS FACE)",
+    title: "MALICIOUS FACE // 10X OVERCLOCKED",
     hp: 3625,
     w: 64,
     h: 72,
@@ -2163,8 +2152,8 @@ const BOSS_DEFS = {
   },
   20: {
     id: "obsidian_warden",
-    name: "[BOSS_03_NAME]",
-    title: "[BOSS_03_SUBTITLE]",
+    name: "CERBERUS",
+    title: "TWIN-ORB TITAN // 10X OVERCLOCKED",
     hp: 4125,
     w: 98,
     h: 132,
@@ -2176,8 +2165,8 @@ const BOSS_DEFS = {
   },
   30: {
     id: "crimson_blade",
-    name: "[BOSS_04_NAME]",
-    title: "[BOSS_04_SUBTITLE]",
+    name: "CRIMSON BLADE",
+    title: "SWORDSMACHINE MK-X // 10X OVERCLOCKED",
     hp: 5875,
     w: 46,
     h: 68,
@@ -2189,8 +2178,8 @@ const BOSS_DEFS = {
   },
   40: {
     id: "archangel_zero",
-    name: "[BOSS_05_NAME]",
-    title: "[BOSS_05_SUBTITLE]",
+    name: "ARCHANGEL ZERO",
+    title: "JUDGE OF HELL // 10X OVERCLOCKED",
     hp: 7750,
     w: 50,
     h: 64,
@@ -2202,8 +2191,8 @@ const BOSS_DEFS = {
   },
   45: {
     id: "earthmover",
-    name: "[BOSS_06_NAME]",
-    title: "[BOSS_06_SUBTITLE]",
+    name: '1000-THR "EARTHMOVER"',
+    title: "WAR-FRONT COLOSSUS // OUTSIDE DECK",
     hp: 9000,
     w: 86,
     h: 86,
@@ -2215,8 +2204,8 @@ const BOSS_DEFS = {
   },
   50: {
     id: "judgement_king",
-    name: "[BOSS_07_NAME]",
-    title: "[BOSS_07_SUBTITLE]",
+    name: "JUDGEMENT KING",
+    title: "PRIME SOUL // 10X OVERCLOCKED",
     hp: 11000,
     w: 48,
     h: 70,
@@ -2238,7 +2227,6 @@ function getDefaultHallStylesForLevel(target) {
   }
   if (target && target.code === "7-4") return ["earthmover_outside", "slaughter_rail"];
   const byLayer = [
-    ["white_hallway"],
     ["intake_duct", "piston_shaft", "turbine_vent"],
     ["sterile_shell", "wire_conduit"],
     ["hv_tunnel", "gantry_bridge"],
@@ -2333,9 +2321,9 @@ function buildActiveLevelRooms(levelIdx) {
 
   activeLevelRoomsForIdx = levelIdx;
   activeLevelRooms = [
-    { kind: "hellevator_start", title: GAME_TEXT.entryLobby },
+    { kind: "hellevator_start", title: "HELLEVATOR // ENTRY LOBBY" },
     ...bodyRooms,
-    { kind: "hellevator_end", title: GAME_TEXT.exitLobby },
+    { kind: "hellevator_end", title: "HELLEVATOR // EXIT SHAFT" },
   ];
   return activeLevelRooms;
 }
@@ -2349,9 +2337,9 @@ function getLevelRooms(lvl = null) {
     return [{ kind: "earthmover_titan", title: "1000-THR EARTHMOVER" }];
   }
   return [
-    { kind: "hellevator_start", title: GAME_TEXT.entryLobby },
+    { kind: "hellevator_start", title: "HELLEVATOR // ENTRY LOBBY" },
     ...ensureEmptyHallwaysBetweenRooms(target.rooms, target),
-    { kind: "hellevator_end", title: GAME_TEXT.exitLobby },
+    { kind: "hellevator_end", title: "HELLEVATOR // EXIT SHAFT" },
   ];
 }
 
@@ -2414,181 +2402,6 @@ function getPlayerHorizontalBounds(curRm) {
   }
   return { minX, maxX };
 }
-
-
-// =========================================================================
-// >>> [GUIDE 7] Elevated / Editable Flooring & Custom Door Geometry Helpers
-// =========================================================================
-function normalizeFloorSegments(rawSegs, roomW = W) {
-  if (!Array.isArray(rawSegs) || rawSegs.length === 0) return null;
-  return rawSegs
-    .map((s) => {
-      const yS = s.yStart !== undefined ? s.yStart : s.y !== undefined ? s.y : FLOOR_Y;
-      const yE = s.yEnd !== undefined ? s.yEnd : s.y !== undefined ? s.y : yS;
-      return {
-        x: Math.max(0, Math.min(roomW, Number(s.x) || 0)),
-        w: Math.max(20, Number(s.w) || 100),
-        yStart: Math.max(160, Math.min(FLOOR_Y, Number(yS))),
-        yEnd: Math.max(160, Math.min(FLOOR_Y, Number(yE))),
-      };
-    })
-    .sort((a, b) => a.x - b.x);
-}
-
-function getRoomFloorYAt(rm, worldX) {
-  if (!rm) return FLOOR_Y;
-  const baseFloor = rm.floorY !== undefined ? rm.floorY : FLOOR_Y;
-  const segs = rm.floorSegments;
-  if (!segs || segs.length === 0) return baseFloor;
-  const lx = Math.max(0, Math.min(rm.w, worldX - rm.x0));
-  for (let i = 0; i < segs.length; i++) {
-    const s = segs[i];
-    if (lx >= s.x && lx <= s.x + s.w) {
-      const t = s.w > 0 ? (lx - s.x) / s.w : 0;
-      return s.yStart + (s.yEnd - s.yStart) * Math.max(0, Math.min(1, t));
-    }
-  }
-  // Fallback to closest segment if gaps exist
-  let best = segs[0];
-  let bestDist = Infinity;
-  for (let i = 0; i < segs.length; i++) {
-    const s = segs[i];
-    const d = lx < s.x ? s.x - lx : lx > s.x + s.w ? lx - (s.x + s.w) : 0;
-    if (d < bestDist) {
-      bestDist = d;
-      best = s;
-    }
-  }
-  return lx <= best.x ? best.yStart : best.yEnd;
-}
-
-function getWorldFloorYAt(worldX) {
-  const rm = getWorldRoomAtX(worldX);
-  return rm ? getRoomFloorYAt(rm, worldX) : FLOOR_Y;
-}
-
-function getDoorRect(rm, which) {
-  const isEnt = which === "entrance";
-  const roomW = rm ? rm.w : W;
-  const cfg = rm ? (isEnt ? rm.entranceDoor : rm.exitDoor) : null;
-  const w = cfg && cfg.w ? cfg.w : isEnt ? 22 : 24;
-  const h = cfg && cfg.h ? cfg.h : 122;
-  const defaultX = isEnt ? 0 : roomW - w;
-  const x = cfg && cfg.x !== undefined ? Math.max(0, Math.min(roomW - w, Number(cfg.x))) : defaultX;
-  const snapToFloor = !cfg || cfg.y === undefined || cfg.y === "auto" || cfg.snapToFloor;
-  const yBot = snapToFloor
-    ? getRoomFloorYAt(rm, (rm ? rm.x0 : 0) + x + w / 2)
-    : Math.max(140, Math.min(FLOOR_Y, Number(cfg.y)));
-  const yTop = yBot - h;
-  const isLeftEdge = x <= 14;
-  const isRightEdge = x + w >= roomW - 14;
-  return {
-    x,
-    w,
-    h,
-    yTop,
-    yBot,
-    worldX: (rm ? rm.x0 : 0) + x,
-    snapToFloor,
-    isLeftEdge,
-    isRightEdge,
-    isCustomPos: !isLeftEdge && !isRightEdge,
-  };
-}
-
-let doorPortalCooldown = 0;
-
-function detectClimbableWall(p, preferDir = 0) {
-  if (!p) return null;
-  const reach = 12;
-  const candidates = [];
-
-  if (wave25 && wave25.box) {
-    const b = wave25.box;
-    const leftX = b.x + 6 + p.w / 2;
-    const rightX = b.x + b.w - 6 - p.w / 2;
-    if (p.x <= leftX + reach) candidates.push({ wallDir: -1, wallX: b.x + 6, topY: null });
-    if (p.x >= rightX - reach) candidates.push({ wallDir: 1, wallX: b.x + b.w - 6, topY: null });
-  } else if (hellevator && hellevator.phase === "start") {
-    if (hellevator.freefallActive || hellevator.dropping) return null;
-    const leftX = hellevator.roomLeft + p.w / 2 + 4;
-    const rightX = hellevator.roomRight - p.w / 2 - 4;
-    if (p.x <= leftX + reach) candidates.push({ wallDir: -1, wallX: hellevator.roomLeft, topY: null });
-    if (p.x >= rightX - reach) candidates.push({ wallDir: 1, wallX: hellevator.roomRight, topY: null });
-  } else if (worldRooms[currentRoomIndex] && worldRooms[currentRoomIndex].kind === "earthmover_titan") {
-    const titanRm = worldRooms[currentRoomIndex];
-    if (p.x <= 120 + reach) candidates.push({ wallDir: -1, wallX: 106, topY: null });
-    if (p.x >= titanRm.w - 120 - reach) candidates.push({ wallDir: 1, wallX: titanRm.w - 106, topY: null });
-  } else {
-    const curRm = worldRooms[currentRoomIndex];
-    const hb = curRm && curRm.idx >= 1 ? getPlayerHorizontalBounds(curRm) : { minX: 20, maxX: W - 20 };
-    if (p.x <= hb.minX + reach) {
-      candidates.push({ wallDir: -1, wallX: hb.minX - p.w / 2, topY: null });
-    }
-    if (p.x >= hb.maxX - reach) {
-      candidates.push({ wallDir: 1, wallX: hb.maxX + p.w / 2, topY: null });
-    }
-
-    // Solid right wall when exit door is moved or elevated above/below player
-    if (
-      curRm &&
-      (curRm.kind === "combat" || curRm.kind === "boss" || curRm.kind === "puzzle") &&
-      curRm.cleared &&
-      (curRm.exitDoor || curRm.floorSegments)
-    ) {
-      const ext = getDoorRect(curRm, "exit");
-      const blockedRightWall =
-        !ext.isRightEdge || p.y + p.h / 2 > ext.yBot + 22 || p.y - p.h / 2 < ext.yTop - 16;
-      if (blockedRightWall && p.x >= curRm.x1 - p.w / 2 - 4 - reach) {
-        candidates.push({ wallDir: 1, wallX: curRm.x1, topY: null });
-      }
-    }
-
-    // Elevated floor cliff walls (floorSegments with vertical steps > 26px!)
-    const rmHere = getWorldRoomAtX(p.x) || curRm;
-    if (rmHere && rmHere.floorSegments && rmHere.floorSegments.length > 1) {
-      for (let i = 0; i < rmHere.floorSegments.length - 1; i++) {
-        const sA = rmHere.floorSegments[i];
-        const sB = rmHere.floorSegments[i + 1];
-        const cliffX = rmHere.x0 + sA.x + sA.w;
-        // Step UP to the right (wall on player's right)
-        if (sB.yStart < sA.yEnd - 26) {
-          const topY = sB.yStart;
-          const botY = sA.yEnd;
-          if (
-            p.x <= cliffX + 4 &&
-            p.x >= cliffX - p.w / 2 - reach - 4 &&
-            p.y + p.h / 2 > topY + 6 &&
-            p.y - p.h / 2 < botY
-          ) {
-            candidates.push({ wallDir: 1, wallX: cliffX, topY });
-          }
-        }
-        // Step UP to the left (wall on player's left)
-        if (sA.yEnd < sB.yStart - 26) {
-          const topY = sA.yEnd;
-          const botY = sB.yStart;
-          if (
-            p.x >= cliffX - 4 &&
-            p.x <= cliffX + p.w / 2 + reach + 4 &&
-            p.y + p.h / 2 > topY + 6 &&
-            p.y - p.h / 2 < botY
-          ) {
-            candidates.push({ wallDir: -1, wallX: cliffX, topY });
-          }
-        }
-      }
-    }
-  }
-
-  if (candidates.length === 0) return null;
-  if (preferDir !== 0) {
-    const preferred = candidates.find((c) => c.wallDir === preferDir);
-    if (preferred) return preferred;
-  }
-  return candidates[0];
-}
-
 
 // =========================================================================
 // Style & FX Helpers
@@ -2720,11 +2533,6 @@ function createPlayer() {
     invulnTimer: 0,
     dropThroughTimer: 0,
     dropInActive: false,
-    wallClimbing: false,
-    wallDir: 0,
-    wallClimbTopY: null,
-    wallDetachTimer: 0,
-    wallClimbSfxCd: 0,
   };
 }
 
@@ -2928,25 +2736,6 @@ function buildLevelWorld(levelIdx) {
       hazardFloorZones.push(...worldHaz);
 
       const localDropX = isOutEm ? 66 : 96;
-      const roomFloorSegs = normalizeFloorSegments(rm.floorSegments || (layout && layout.floorSegments), w);
-      const entCfg = rm.entranceDoor
-        ? {
-            x: rm.entranceDoor.x !== undefined ? Number(rm.entranceDoor.x) : 0,
-            y: rm.entranceDoor.y !== undefined ? rm.entranceDoor.y : "auto",
-            snapToFloor: rm.entranceDoor.y === undefined || rm.entranceDoor.y === "auto",
-            w: rm.entranceDoor.w || 24,
-            h: rm.entranceDoor.h || 122,
-          }
-        : null;
-      const extCfg = rm.exitDoor
-        ? {
-            x: rm.exitDoor.x !== undefined ? Number(rm.exitDoor.x) : w - 24,
-            y: rm.exitDoor.y !== undefined ? rm.exitDoor.y : "auto",
-            snapToFloor: rm.exitDoor.y === undefined || rm.exitDoor.y === "auto",
-            w: rm.exitDoor.w || 24,
-            h: rm.exitDoor.h || 122,
-          }
-        : null;
       worldRooms[i] = {
         idx: i,
         kind: rm.kind,
@@ -2956,10 +2745,7 @@ function buildLevelWorld(levelIdx) {
         x1,
         w,
         y0: 0,
-        floorY: rm.floorY !== undefined ? rm.floorY : FLOOR_Y,
-        floorSegments: roomFloorSegs,
-        entranceDoor: entCfg,
-        exitDoor: extCfg,
+        floorY: FLOOR_Y,
         ceilingY: 0,
         layout,
         outsideEarthmover: isOutEm,
@@ -3018,9 +2804,9 @@ function buildLevelWorld(levelIdx) {
     shaftLeft,
     shaftRight,
     nextRoomIdx: 1,
-    // 5-Second Freefall Shaft (automatically skipped if level sets skipFreefall: true)
-    freefallActive: !lvl.skipFreefall,
-    freefallTimer: lvl.skipFreefall ? 0 : 5.0,
+    // 5-Second Freefall Shaft resized to ONLY the exact 88px size of the Exit Hellevator!
+    freefallActive: true,
+    freefallTimer: 5.0,
     freefallDuration: 5.0,
     freefallScroll: 0,
     freefallShaftLeft: entryShaftLeft,
@@ -3106,7 +2892,6 @@ function activateBattleRoom(rm) {
     showBanner(`${lvl.code} // ${rm.title}`, "", 1.5);
   }
   updateHUD();
-  if (typeof syncEditorPanel === "function") syncEditorPanel();
 }
 
 function enterWorldRoom(roomIdx, preservePosition = false) {
@@ -3150,19 +2935,19 @@ function enterWorldRoom(roomIdx, preservePosition = false) {
       bannerTimer = 0;
     } else if (rm.kind === "hellevator_start") {
       const entryMid = (rm.entryShaftLeft + rm.entryShaftRight) / 2;
-      player.x = rm.freefallActive ? entryMid : rm.terminalX - 95;
-      player.y = rm.freefallActive ? rm.ceilingY - 220 : rm.floorY - player.standH / 2;
+      player.x = entryMid;
+      player.y = rm.ceilingY - 220;
       player.vx = 0;
       player.vy = 0;
-      player.onGround = !rm.freefallActive;
+      player.onGround = false;
       player.dropInActive = false;
       player.hp = player.maxHp;
       player.stamina = player.maxStamina;
       player.coins = player.maxCoins;
       player.railCharge = 1.0;
       camera.zoom = 1.24;
-      camera.x = rm.freefallActive ? entryMid : rm.terminalX;
-      camera.y = rm.freefallActive ? rm.ceilingY - 220 : rm.floorY - 180;
+      camera.x = entryMid;
+      camera.y = rm.ceilingY - 220;
       bannerTimer = 0;
     } else if (rm.kind === "hellevator_end") {
       player.x = rm.x0 + 68;
@@ -3174,17 +2959,8 @@ function enterWorldRoom(roomIdx, preservePosition = false) {
       camera.x = rm.terminalX;
       camera.y = 352;
     } else {
-      if (rm.hasDropChute) {
-        player.x = rm.dropChuteX;
-        player.y = getRoomFloorYAt(rm, player.x) - player.standH / 2;
-      } else if (rm.entranceDoor || rm.floorSegments) {
-        const ent = getDoorRect(rm, "entrance");
-        player.x = rm.x0 + (ent.isLeftEdge ? ent.x + ent.w + 34 : ent.isRightEdge ? ent.x - 34 : ent.x + ent.w / 2);
-        player.y = ent.yBot - player.standH / 2;
-      } else {
-        player.x = rm.x0 + 76;
-        player.y = getRoomFloorYAt(rm, player.x) - player.standH / 2;
-      }
+      player.x = rm.hasDropChute ? rm.dropChuteX : rm.x0 + 76;
+      player.y = FLOOR_Y - player.standH / 2;
       player.vx = 0;
       player.vy = 0;
       player.onGround = true;
@@ -3201,8 +2977,6 @@ function enterWorldRoom(roomIdx, preservePosition = false) {
     }
     player.sliding = false;
     player.slamming = false;
-    player.wallClimbing = false;
-    player.wallDir = 0;
     player.facing = 1;
     player.jumpsLeft = 2;
   }
@@ -3262,13 +3036,11 @@ function openArenaExit(customSub = null) {
   player.stamina = player.maxStamina;
   SFX.doorOpen();
   const isEnd = isFinalRoomOfLevel();
-  const ext = rm ? getDoorRect(rm, "exit") : { worldX: W - 24, w: 24, yBot: FLOOR_Y };
-  const doorX = ext.worldX + ext.w / 2;
-  const doorMidY = ext.yBot - 54;
-  spawnShockwave(doorX, doorMidY, 150, isEnd ? "#fde047" : "#4ade80", 5);
-  spawnParticles(doorX, doorMidY, isEnd ? "#fde047" : "#86efac", 18, 220, 180, 3.5);
+  const doorX = rm ? rm.x1 - 22 : W - 22;
+  spawnShockwave(doorX, FLOOR_Y - 54, 150, isEnd ? "#fde047" : "#4ade80", 5);
+  spawnParticles(doorX, FLOOR_Y - 54, isEnd ? "#fde047" : "#86efac", 18, 220, 180, 3.5);
   showBanner(
-    isEnd ? "[EXIT_LOBBY_OPEN]" : GAME_TEXT.exitOpen,
+    isEnd ? "HELLEVATOR OPEN" : "EXIT OPEN",
     "",
     1.6
   );
@@ -3465,7 +3237,7 @@ function syncWeaponCardsUI() {
       if (!unlocked) {
         altEl.textContent = training
           ? "LOCKED: TRAINING"
-          : `LOCKED: ${WEAPON_CATALOG[id].std.cost.toLocaleString()} ${GAME_TEXT.currency} [T]`;
+          : `LOCKED: ${WEAPON_CATALOG[id].std.cost.toLocaleString()} P [T]`;
       } else if (id === "shotgun" && variant === "pump" && player) {
         altEl.textContent =
           player.shotgunPumps >= 4
@@ -3511,7 +3283,7 @@ function openTerminalShop() {
   if (!isPlayerAtHellevatorTerminal()) {
     SFX.buzz();
     if (player && state === "playing") {
-      spawnFloatingText(player.x, player.y - 38, "[SHOP_ONLY_AT_TERMINAL]", "#facc15", 14);
+      spawnFloatingText(player.x, player.y - 38, "SHOP ONLY AT HELLEVATOR TERMINAL!", "#facc15", 14);
     }
     return;
   }
@@ -3542,25 +3314,19 @@ function closeTerminalShop() {
 
 function renderTerminalShop() {
   if (!terminalShopGrid) return;
-  terminalBalanceEl.textContent = `${progression.bankP.toLocaleString()} ${GAME_TEXT.currency}`;
+  terminalBalanceEl.textContent = `${progression.bankP.toLocaleString()} P`;
   terminalShopGrid.innerHTML = "";
 
   ["pistol", "shotgun", "nailgun", "railcannon"].forEach((slot) => {
     const cat = WEAPON_CATALOG[slot];
-    const col = document.createElement("div");
-    col.className = "col-12 col-md-6";
-
     const box = document.createElement("div");
-    box.className = "card bg-body-tertiary border-secondary-subtle h-100";
+    box.className = "shop-slot-box";
 
     const ownedCount = cat.order.filter((vk) => progression.owned[`${slot}_${vk}`]).length;
     const head = document.createElement("div");
-    head.className = "card-header py-2 d-flex align-items-center justify-content-between small fw-bold text-secondary";
-    head.innerHTML = `<span>SLOT [${cat.key}] - ${cat.slotName}</span><span>${ownedCount}/${cat.order.length} OWNED</span>`;
+    head.className = "shop-slot-head";
+    head.innerHTML = `<span>SLOT [${cat.key}] — ${cat.slotName}</span><span>${ownedCount}/${cat.order.length} OWNED</span>`;
     box.appendChild(head);
-
-    const body = document.createElement("div");
-    body.className = "card-body p-2 d-flex flex-column gap-2";
 
     cat.order.forEach((vKey) => {
       const item = cat[vKey];
@@ -3569,23 +3335,22 @@ function renderTerminalShop() {
       const equipped = owned && getEquippedVariant(slot) === vKey;
 
       const row = document.createElement("div");
-      row.className = `d-flex align-items-center justify-content-between gap-2 rounded-2 p-2 shop-variant-row${item.isAlt ? " alt" : ""}${equipped ? " equipped" : ""}`;
+      row.className = `shop-variant-row${item.isAlt ? " alt" : ""}${equipped ? " equipped" : ""}`;
 
       const info = document.createElement("div");
-      info.className = "d-flex flex-column overflow-hidden";
+      info.className = "shop-var-info";
       info.innerHTML = `
-        <span class="small fw-bold" style="color:${item.color || "#f8fafc"}">${item.isAlt ? "ALT: " : ""}${item.fullName}</span>
-        <span class="text-secondary" style="font-size: 0.68rem; line-height: 1.3">${item.desc}</span>
+        <span class="shop-var-name" style="color:${item.color || "#f8fafc"}">${item.isAlt ? "ALT: " : ""}${item.fullName}</span>
+        <span class="shop-var-desc">${item.desc}</span>
       `;
 
       const btn = document.createElement("button");
       btn.type = "button";
       if (equipped) {
-        btn.className = "btn btn-sm btn-success fw-bold text-nowrap";
+        btn.className = "shop-var-btn equipped";
         btn.textContent = "EQUIPPED";
-        btn.disabled = true;
       } else if (owned) {
-        btn.className = "btn btn-sm btn-outline-info fw-bold text-nowrap";
+        btn.className = "shop-var-btn equip";
         btn.textContent = "EQUIP";
         btn.addEventListener("click", () => {
           progression.equippedVariant[slot] = vKey;
@@ -3596,8 +3361,8 @@ function renderTerminalShop() {
           renderTerminalShop();
         });
       } else {
-        btn.className = "btn btn-sm btn-warning text-dark fw-bold text-nowrap";
-        btn.textContent = `${item.cost.toLocaleString()} ${GAME_TEXT.currency}`;
+        btn.className = "shop-var-btn buy";
+        btn.textContent = `${item.cost.toLocaleString()} P`;
         btn.disabled = progression.bankP < item.cost;
         btn.addEventListener("click", () => {
           if (progression.bankP < item.cost) return;
@@ -3615,12 +3380,10 @@ function renderTerminalShop() {
 
       row.appendChild(info);
       row.appendChild(btn);
-      body.appendChild(row);
+      box.appendChild(row);
     });
 
-    box.appendChild(body);
-    col.appendChild(box);
-    terminalShopGrid.appendChild(col);
+    terminalShopGrid.appendChild(box);
   });
 }
 
@@ -3640,7 +3403,7 @@ function startCampaignBoss(bossKey, hpOverride = null, roomTitle = "BOSS CHAMBER
 
   for (let i = 0; i < count; i++) {
     let bx = count > 1 ? rx1 - 140 - i * 245 : rx1 - 180;
-    let by = def.flying ? 175 : (roomObj ? getRoomFloorYAt(roomObj, bx) : FLOOR_Y) - def.h / 2;
+    let by = def.flying ? 175 : FLOOR_Y - def.h / 2;
     if (def.id === "earthmover") {
       bx = rx1 - 170;
       by = 190;
@@ -4779,16 +4542,13 @@ function pickSpawnSpot(type, roomObj = null) {
       sy = plat.y - def.h / 2;
     } else {
       sx = b.x0 + 60 + Math.random() * (b.w - 120);
-      const fy = roomObj ? getRoomFloorYAt(roomObj, sx) : getWorldFloorYAt(sx);
-      sy = fy - def.h / 2;
+      sy = FLOOR_Y - def.h / 2;
     }
     if (!player || Math.hypot(sx - player.x, sy - player.y) > 190) {
       return { x: sx, y: sy };
     }
   }
-  const fbX = player && player.x < b.midX ? b.x1 - 90 : b.x0 + 90;
-  const fbY = (roomObj ? getRoomFloorYAt(roomObj, fbX) : getWorldFloorYAt(fbX)) - def.h / 2;
-  return { x: fbX, y: fbY };
+  return { x: player && player.x < b.midX ? b.x1 - 90 : b.x0 + 90, y: FLOOR_Y - def.h / 2 };
 }
 
 function startWave(waveNum) {
@@ -5453,7 +5213,6 @@ function triggerJumpstartDischarge(anchorX, anchorY, primaryTarget) {
   addStyle(shockedCount >= 2 ? `+CONDUCTOR x${shockedCount}` : "+JUMPSTART", 150 * Math.max(1, shockedCount), "#38bdf8");
 }
 
-// >>> [GUIDE 5] PRIMARY FIRE (LMB) — Add custom weapon firing behavior here
 function firePrimary() {
   if (state !== "playing" || !player || player.fireCd > 0) return;
 
@@ -5905,7 +5664,6 @@ function firePrimary() {
   }
 }
 
-// >>> [GUIDE 5] ALTERNATE FIRE (RMB) — Add custom weapon alt-fire behavior here
 function fireAlt() {
   if (state !== "playing" || !player || player.altCd > 0) return;
   const variant = getEquippedVariant(player.weapon);
@@ -6582,8 +6340,6 @@ function doDash() {
   player.dashTimer = 0.16;
   player.slamming = false;
   player.sliding = false;
-  player.wallClimbing = false;
-  player.wallDetachTimer = 0.16;
 
   let dir = 0;
   if (keys["a"] || keys["arrowleft"]) dir -= 1;
@@ -6597,7 +6353,7 @@ function doDash() {
   spawnParticles(player.x, player.y, "#38bdf8", 10, 180, 120, 3);
 }
 
-function doJump(isSpace = false) {
+function doJump() {
   if (state !== "playing" || !player || isDevNoclipActive()) return;
   if (hellevator && hellevator.freefallActive) return;
   if (whiplash && whiplash.mode === "reeling_player") {
@@ -6605,45 +6361,10 @@ function doJump(isSpace = false) {
     return;
   }
 
-  let moveInput = 0;
-  if (keys["a"] || keys["arrowleft"]) moveInput -= 1;
-  if (keys["d"] || keys["arrowright"]) moveInput += 1;
-  const wall = detectClimbableWall(player, moveInput);
-
-  // 1. Active Wall Climb or touching a wall mid-air
-  if (wall && (player.wallClimbing || !player.onGround)) {
-    const wantsWallJump = isSpace || moveInput === -wall.wallDir;
-    if (wantsWallJump) {
-      player.wallClimbing = false;
-      player.wallDir = 0;
-      player.wallClimbTopY = null;
-      player.wallDetachTimer = 0.16;
-      player.vx = -wall.wallDir * 445;
-      player.vy = -590;
-      player.onGround = false;
-      player.slamming = false;
-      player.jumpsLeft = 1;
-      addStyle("+WALL JUMP", 30, "#38bdf8");
-      spawnParticles(player.x + wall.wallDir * (player.w / 2), player.y, "#38bdf8", 9, 170, 210, 3);
-      playTone(300, 540, 0.09, "triangle", 0.08);
-      return;
-    }
-    // Pressing W/Up while hugging a wall latches & climbs up smoothly
-    player.wallClimbing = true;
-    player.wallDir = wall.wallDir;
-    player.wallClimbTopY = wall.topY;
-    player.slamming = false;
-    player.sliding = false;
-    player.vy = Math.min(player.vy, -295);
-    return;
-  }
-
-  // 2. Ground Jump / Slam Storage Super Jump
   if (player.onGround || player.slamStorageTimer > 0) {
     const superJump = player.slamStorageTimer > 0;
     player.vy = superJump ? -860 : -595;
     player.onGround = false;
-    player.wallClimbing = false;
     player.jumpsLeft = 1;
     player.slamStorageTimer = 0;
     if (player.sliding) {
@@ -6657,8 +6378,32 @@ function doJump(isSpace = false) {
       spawnFloatingText(player.x, player.y - 26, "SUPER JUMP!", "#38bdf8", 15);
     }
     playTone(260, 420, 0.08, "triangle", 0.07);
+  } else if (
+    (wave25 &&
+      (player.x <= wave25.box.x + 6 + player.w / 2 + 10 ||
+        player.x >= wave25.box.x + wave25.box.w - 6 - player.w / 2 - 10)) ||
+    (!wave25 &&
+      (() => {
+        const curR = worldRooms[currentRoomIndex];
+        const hb = curR && curR.idx >= 1 ? getPlayerHorizontalBounds(curR) : { minX: 20, maxX: W - 20 };
+        return player.x <= hb.minX + 12 || player.x >= hb.maxX - 12;
+      })())
+  ) {
+    const curR = worldRooms[currentRoomIndex];
+    const hb = curR && curR.idx >= 1 ? getPlayerHorizontalBounds(curR) : { minX: 20, maxX: W - 20 };
+    const pushDir = wave25
+      ? player.x < wave25.box.x + wave25.box.w / 2
+        ? 1
+        : -1
+      : player.x <= hb.minX + 12
+        ? 1
+        : -1;
+    player.vx = pushDir * 440;
+    player.vy = -580;
+    player.slamming = false;
+    spawnParticles(player.x, player.y, "#38bdf8", 8, 160, 200, 3);
+    playTone(300, 520, 0.09, "triangle", 0.08);
   } else if (player.jumpsLeft > 0 || cheats.moonJump) {
-    // 3. Double Jump
     player.vy = cheats.moonJump ? -610 : -555;
     if (!cheats.moonJump) player.jumpsLeft--;
     player.slamming = false;
@@ -6667,17 +6412,9 @@ function doJump(isSpace = false) {
   }
 }
 
-function triggerSlideOrSlam(forceSlam = false) {
+function triggerSlideOrSlam() {
   if (state !== "playing" || !player || isDevNoclipActive()) return;
   if (hellevator && hellevator.freefallActive) return;
-  if (player.wallClimbing && !forceSlam) {
-    // Holding S while on a wall climbs down smoothly instead of slamming
-    return;
-  }
-  if (player.wallClimbing && forceSlam) {
-    player.wallClimbing = false;
-    player.wallDetachTimer = 0.2;
-  }
   if (player.onGround) {
     if (!player.sliding) {
       player.sliding = true;
@@ -7346,9 +7083,8 @@ function updateBossAI(b, p, dt) {
         }
       }
     }
-    const bFloorY = getWorldFloorYAt(b.x);
-    if (b.y + b.h / 2 >= bFloorY) {
-      b.y = bFloorY - b.h / 2;
+    if (b.y + b.h / 2 >= FLOOR_Y) {
+      b.y = FLOOR_Y - b.h / 2;
       if (b.pendingSlamLanding) {
         b.pendingSlamLanding = false;
         SFX.slam();
@@ -7532,7 +7268,6 @@ function update(dt) {
     p.onGround = false;
     p.sliding = false;
     p.slamming = false;
-    p.wallClimbing = false;
     p.dashTimer = 0;
     p.dropInActive = false;
     p.h = p.standH;
@@ -7556,8 +7291,8 @@ function update(dt) {
     }
   } else {
   const crouchHeld = keys["s"] || keys["c"] || keys["control"];
-  if (crouchHeld && p.onGround && !p.sliding && !p.wallClimbing && p.dashTimer <= 0) {
-    triggerSlideOrSlam(false);
+  if (crouchHeld && p.onGround && !p.sliding && p.dashTimer <= 0) {
+    triggerSlideOrSlam();
   } else if (!crouchHeld && p.sliding) {
     p.sliding = false;
   }
@@ -7570,108 +7305,16 @@ function update(dt) {
 
   updateWhiplash(dt);
 
-  if (p.wallDetachTimer > 0) p.wallDetachTimer = Math.max(0, p.wallDetachTimer - dt);
-  if (p.wallClimbSfxCd > 0) p.wallClimbSfxCd = Math.max(0, p.wallClimbSfxCd - dt);
-
-  let moveInput = 0;
-  if (keys["a"] || keys["arrowleft"]) moveInput -= 1;
-  if (keys["d"] || keys["arrowright"]) moveInput += 1;
-  const climbUpHeld = Boolean(keys["w"] || keys["arrowup"]);
-  const climbDownHeld = Boolean(keys["s"] || keys["arrowdown"]);
-
-  const canWallClimbNow =
-    !(whiplash && whiplash.mode === "reeling_player") &&
-    p.dashTimer <= 0 &&
-    !p.slamming &&
-    !p.dropInActive &&
-    p.wallDetachTimer <= 0 &&
-    !(hellevator && (hellevator.freefallActive || hellevator.dropping));
-
-  const touchedWall = canWallClimbNow ? detectClimbableWall(p, moveInput) : null;
-
-  if (touchedWall) {
-    const pushingAway = moveInput === -touchedWall.wallDir;
-    const pushingInto = moveInput === touchedWall.wallDir;
-    if (p.wallClimbing) {
-      if (pushingAway || (p.onGround && !climbUpHeld && !pushingInto)) {
-        p.wallClimbing = false;
-        p.wallDir = 0;
-        p.wallClimbTopY = null;
-      } else {
-        p.wallDir = touchedWall.wallDir;
-        p.wallClimbTopY = touchedWall.topY;
-      }
-    } else if (!pushingAway) {
-      // Latch onto wall if holding Up against it, or pressing into a wall while airborne
-      if ((climbUpHeld && (pushingInto || moveInput === 0)) || (!p.onGround && pushingInto && p.vy > -140)) {
-        p.wallClimbing = true;
-        p.wallDir = touchedWall.wallDir;
-        p.wallClimbTopY = touchedWall.topY;
-        p.sliding = false;
-        p.standingPlat = null;
-      }
-    }
-  } else {
-    p.wallClimbing = false;
-    p.wallDir = 0;
-    p.wallClimbTopY = null;
-  }
-
   if (whiplash && whiplash.mode === "reeling_player") {
-    p.wallClimbing = false;
     // Velocity is driven directly by Whiplash grapple pull
   } else if (p.dashTimer > 0) {
-    p.wallClimbing = false;
     p.dashTimer -= dt;
     p.vx = p.dashDir * 740;
     p.vy = 0;
     ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#38bdf8", life: 0.16, maxLife: 0.16 });
   } else if (p.slamming) {
-    p.wallClimbing = false;
     p.vy = 1150;
     ghosts.push({ x: p.x, y: p.y, w: p.w, h: p.h, color: "#f97316", life: 0.15, maxLife: 0.15 });
-  } else if (p.wallClimbing && touchedWall) {
-    // Active Wall Climbing (Up, Down, or Slow Wall Cling/Slide + Cliff Auto-Mantle!)
-    p.onGround = false;
-    p.sliding = false;
-    p.jumpsLeft = 2;
-    p.facing = touchedWall.wallDir;
-    p.vx = touchedWall.wallDir * 45;
-
-    if (climbUpHeld) {
-      // Preserve initial jump burst if faster than climb speed, then climb steadily at 295 px/s
-      p.vy = p.vy < -295 ? Math.min(-295, p.vy + GRAVITY * 0.55 * dt) : -295;
-      if (p.wallClimbSfxCd <= 0) {
-        p.wallClimbSfxCd = 0.16;
-        playTone(210, 290, 0.04, "triangle", 0.04);
-        spawnParticles(p.x + touchedWall.wallDir * (p.w / 2), p.y + 8, "#38bdf8", 3, 90, 130, 2.2);
-      }
-    } else if (climbDownHeld) {
-      p.vy = 265;
-      if (Math.random() < 0.35) {
-        spawnParticles(p.x + touchedWall.wallDir * (p.w / 2), p.y - 6, "#94a3b8", 1, 70, 120, 2.0);
-      }
-    } else {
-      // Controlled wall cling / slow slide
-      p.vy = 48;
-      if (Math.random() < 0.22) {
-        spawnParticles(p.x + touchedWall.wallDir * (p.w / 2), p.y - 4, "#cbd5e1", 1, 60, 100, 1.8);
-      }
-    }
-
-    // Auto-Mantle cleanly onto elevated floor cliff ledges!
-    if (touchedWall.topY !== null && climbUpHeld && p.y + p.h / 2 <= touchedWall.topY + 14) {
-      p.x = touchedWall.wallX + touchedWall.wallDir * (p.w * 0.65);
-      p.y = touchedWall.topY - p.h / 2;
-      p.vx = touchedWall.wallDir * 195;
-      p.vy = -125;
-      p.wallClimbing = false;
-      p.wallDir = 0;
-      p.wallClimbTopY = null;
-      p.wallDetachTimer = 0.14;
-      spawnParticles(touchedWall.wallX, touchedWall.topY, "#38bdf8", 7, 130, 180, 2.6);
-      playTone(300, 460, 0.07, "triangle", 0.06);
-    }
   } else if (p.sliding) {
     p.vx = p.slideDir * Math.max(Math.abs(p.vx), 520);
     p.vy += (cheats.moonJump ? GRAVITY * 0.55 : GRAVITY) * dt;
@@ -7679,14 +7322,15 @@ function update(dt) {
       spawnParticles(p.x - p.slideDir * 10, p.y + p.h / 2, "#facc15", 1, 90, 260, 2.4);
     }
   } else {
+    let moveInput = 0;
+    if (keys["a"] || keys["arrowleft"]) moveInput -= 1;
+    if (keys["d"] || keys["arrowright"]) moveInput += 1;
     const targetVx = moveInput * 365;
     const accel = p.onGround ? 15 : 8.5;
     p.vx += (targetVx - p.vx) * Math.min(1, accel * dt);
     p.vy += (cheats.moonJump ? GRAVITY * 0.55 : GRAVITY) * dt;
   }
 
-  const prevX = p.x;
-  const wasOnGround = p.onGround;
   const oldBottom = p.y + p.h / 2;
   p.x += p.vx * dt;
   p.y += p.vy * dt;
@@ -7913,29 +7557,6 @@ function update(dt) {
       if (p.sliding) p.sliding = false;
     }
 
-    // If crossing out of a room whose exitDoor is custom/elevated on the right wall,
-    // require player to be aligned with the elevated doorway height!
-    if (
-      curRm &&
-      (curRm.kind === "combat" || curRm.kind === "boss" || curRm.kind === "puzzle") &&
-      curRm.cleared &&
-      (curRm.exitDoor || curRm.floorSegments)
-    ) {
-      const ext = getDoorRect(curRm, "exit");
-      const tryingCrossRight = p.x + p.w / 2 > curRm.x1 - 2;
-      if (tryingCrossRight) {
-        if (!ext.isRightEdge) {
-          // Exit door was moved away from right wall -> right wall is solid!
-          p.x = curRm.x1 - p.w / 2 - 4;
-          p.vx = Math.min(0, p.vx);
-        } else if (p.y + p.h / 2 > ext.yBot + 22 || p.y - p.h / 2 < ext.yTop - 16) {
-          // Elevated right-wall exit door: player must climb up to doorway level!
-          p.x = curRm.x1 - p.w / 2 - 4;
-          p.vx = Math.min(0, p.vx);
-        }
-      }
-    }
-
     if (p.x < hb.minX) {
       p.x = hb.minX;
       if (p.sliding) p.sliding = false;
@@ -7943,18 +7564,6 @@ function update(dt) {
     if (p.x > hb.maxX) {
       p.x = hb.maxX;
       if (p.sliding) p.sliding = false;
-    }
-
-    // Solid side-wall collision for steep elevated floor cliffs (> 26px step-up!)
-    const rmStepCheck = getWorldRoomAtX(p.x) || curRm;
-    if (rmStepCheck && rmStepCheck.floorSegments && rmStepCheck.floorSegments.length > 0) {
-      const prevFloorY = getRoomFloorYAt(rmStepCheck, prevX);
-      const nextFloorY = getRoomFloorYAt(rmStepCheck, p.x);
-      if (nextFloorY < prevFloorY - 26 && oldBottom > nextFloorY + 20) {
-        p.x = prevX;
-        p.vx = 0;
-        if (p.sliding) p.sliding = false;
-      }
     }
 
     const rmHere = getWorldRoomAtX(p.x) || curRm;
@@ -8033,27 +7642,18 @@ function update(dt) {
       spawnShockwave((endHvRm.shaftLeft + endHvRm.shaftRight) / 2, FLOOR_Y, 120, "#fde047", 5);
     }
 
-    // Main / Elevated / Sloped Floor (+ Damaging Hazard Floor Check!)
-    const localFloorY = getRoomFloorYAt(rmHere, p.x);
-    const slopeSnapDown =
-      wasOnGround &&
-      !p.standingPlat &&
-      p.vy >= 0 &&
-      rmHere &&
-      rmHere.floorSegments &&
-      p.y + p.h / 2 >= localFloorY - 18 &&
-      p.y + p.h / 2 < localFloorY;
-    if (!overEndShaft && (p.y + p.h / 2 >= localFloorY || slopeSnapDown)) {
-      p.y = localFloorY - p.h / 2;
+    // Main Floor (+ Damaging Electrified / Scorched Hazard Floor Check around Earthmover!)
+    if (!overEndShaft && p.y + p.h / 2 >= FLOOR_Y) {
+      p.y = FLOOR_Y - p.h / 2;
       if (p.slamming) {
-        triggerGroundSlamImpact(p.x, localFloorY);
+        triggerGroundSlamImpact(p.x, FLOOR_Y);
       } else if (p.dropInActive) {
         p.dropInActive = false;
         screenShake = Math.max(screenShake, 0.2);
         playNoise(0.2, 0.26, 480);
         playTone(140, 38, 0.2, "sawtooth", 0.16);
-        spawnShockwave(p.x, localFloorY - 2, 95, "#f97316", 4.5);
-        spawnParticles(p.x, localFloorY - 2, "#e2e8f0", 16, 240, 520, 3.5);
+        spawnShockwave(p.x, FLOOR_Y - 2, 95, "#f97316", 4.5);
+        spawnParticles(p.x, FLOOR_Y - 2, "#e2e8f0", 16, 240, 520, 3.5);
       }
       p.vy = 0;
       p.onGround = true;
@@ -8209,9 +7809,8 @@ function update(dt) {
             }
           }
         }
-        const eFloorY = getWorldFloorYAt(e.x);
-        if (e.y + e.h / 2 >= eFloorY) {
-          e.y = eFloorY - e.h / 2;
+        if (e.y + e.h / 2 >= FLOOR_Y) {
+          e.y = FLOOR_Y - e.h / 2;
           e.vy = 0;
           e.onGround = true;
         }
@@ -8557,9 +8156,8 @@ function update(dt) {
             }
           }
         }
-        const eFloorY = getWorldFloorYAt(e.x);
-        if (e.y + e.h / 2 >= eFloorY) {
-          e.y = eFloorY - e.h / 2;
+        if (e.y + e.h / 2 >= FLOOR_Y) {
+          e.y = FLOOR_Y - e.h / 2;
           e.vy = 0;
           e.onGround = true;
         }
@@ -8797,9 +8395,8 @@ function update(dt) {
         pr.y = pr.r + 6;
         pr.vy = Math.abs(pr.vy);
         pr.bounces--;
-      } else if (pr.y >= getWorldFloorYAt(pr.x) - pr.r) {
-        const prFY = getWorldFloorYAt(pr.x);
-        pr.y = prFY - pr.r;
+      } else if (pr.y >= FLOOR_Y - pr.r) {
+        pr.y = FLOOR_Y - pr.r;
         pr.vy = -Math.abs(pr.vy);
         pr.bounces--;
         spawnParticles(pr.x, FLOOR_Y - 2, "#fde047", 4, 140, 200, 2);
@@ -9025,50 +8622,19 @@ function update(dt) {
       spawnFloatingText(
         rm.terminalX,
         FLOOR_Y - 82,
-        p.hp > beforeHp ? `+${Math.round(p.hp - beforeHp)} HP REFILLED` : "SYSTEMS RECHARGED",
+        p.hp > beforeHp ? `+${Math.round(p.hp - beforeHp)} BLOOD REFILLED` : "SYSTEMS RECHARGED",
         "#4ade80",
         15
       );
     }
   });
 
-  // 2. Seamless room tracking & custom-positioned Entrance/Exit door transitions!
-  if (doorPortalCooldown > 0) doorPortalCooldown = Math.max(0, doorPortalCooldown - dt);
+  // 2. Seamless room tracking along the horizontal strip (zero teleports!)
   if (currentRoomIndex >= 1) {
     const curRm = worldRooms[currentRoomIndex];
     if (curRm && !curRm.locked) {
-      // Custom-positioned Exit Door portal (when exit door is moved to Left Wall or interior X/Y!)
-      if (
-        curRm.cleared &&
-        curRm.exitDoor &&
-        doorPortalCooldown <= 0 &&
-        !editorState.open
-      ) {
-        const ext = getDoorRect(curRm, "exit");
-        if (!ext.isRightEdge) {
-          const inExitPortal =
-            p.x + p.w * 0.35 >= ext.worldX &&
-            p.x - p.w * 0.35 <= ext.worldX + ext.w &&
-            p.y + p.h * 0.4 >= ext.yTop &&
-            p.y - p.h * 0.4 <= ext.yBot + 8;
-          if (inExitPortal) {
-            doorPortalCooldown = 0.65;
-            enterWorldRoom(curRm.idx + 1, false);
-          }
-        }
-      }
-
       const rmAtP = getWorldRoomAtX(p.x);
       if (rmAtP && rmAtP.idx !== currentRoomIndex) {
-        const enteringForward = rmAtP.idx > currentRoomIndex;
-        // If target room has an elevated entrance door or elevated floor, align player cleanly on entry!
-        if (enteringForward && (rmAtP.entranceDoor || rmAtP.floorSegments)) {
-          const ent = getDoorRect(rmAtP, "entrance");
-          p.x = rmAtP.x0 + (ent.isLeftEdge ? ent.x + ent.w + 26 : ent.isRightEdge ? ent.x - 26 : ent.x + ent.w / 2);
-          p.y = ent.yBot - p.h / 2;
-          p.vy = 0;
-          p.onGround = true;
-        }
         enterWorldRoom(rmAtP.idx, true);
       }
     }
@@ -9197,7 +8763,7 @@ function updateHUD() {
   if (!player) return;
   hpText.textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
   hpBarFill.style.width = `${Math.max(0, (player.hp / player.maxHp) * 100)}%`;
-  coinText.textContent = `${GAME_TEXT.ammoLabel}: ${player.coins}`;
+  coinText.textContent = `COINS: ${player.coins}`;
 
   for (let i = 0; i < 3; i++) {
     const fill = Math.max(0, Math.min(1, player.stamina - i));
@@ -9208,12 +8774,13 @@ function updateHUD() {
   const kind = getWaveKind();
 
   if (bankPill) {
-    bankPill.textContent = `${progression.bankP.toLocaleString()} ${GAME_TEXT.currency}`;
+    bankPill.textContent = `${progression.bankP.toLocaleString()} P`;
   }
 
   const totalRooms = getLevelRooms(lvl).length;
   if (mapPill && currentMap) {
-    mapPill.textContent = `${currentMap.shortName} | RM ${currentRoomIndex + 1}/${totalRooms}`;
+    const layerShort = currentMap.shortName.replace(/^MAP \d+:\s*/i, "");
+    mapPill.textContent = `${layerShort} • RM ${currentRoomIndex + 1}/${totalRooms}`;
     mapPill.style.borderColor = currentMap.accent;
     mapPill.style.color = currentMap.badgeText;
   }
@@ -9222,10 +8789,10 @@ function updateHUD() {
   if (shopOpenBtn) {
     shopOpenBtn.classList.toggle("locked-spot", !atTerminal);
     shopOpenBtn.classList.toggle("at-terminal", atTerminal);
-    shopOpenBtn.textContent = atTerminal ? GAME_TEXT.shopBtnOpen : GAME_TEXT.shopBtnLocked;
+    shopOpenBtn.textContent = atTerminal ? "SHOP [T]" : "SHOP (LOCKED)";
     shopOpenBtn.title = atTerminal
-      ? "Open Weapon Shop (Hotkey: T)"
-      : "Stand at the Entry or Exit Lobby Terminal to open Shop [T]";
+      ? "Open Hell Terminal Weapon Shop (Hotkey: T)"
+      : "Shop is ONLY accessible at the Opening or Ending Hellevator Terminal";
   }
   const miniShopEl = document.getElementById("mini-shop-btn");
   if (miniShopEl) {
@@ -9238,31 +8805,31 @@ function updateHUD() {
   wavePill.textContent = `${lvl.code}: ${lvl.name}`;
 
   if (worldRooms[currentRoomIndex] && worldRooms[currentRoomIndex].kind === "earthmover_titan") {
-    enemiesPill.textContent = "[TITAN_ROOM]";
+    enemiesPill.textContent = "1000-THR EARTHMOVER";
     enemiesPill.style.borderColor = "#ef4444";
     enemiesPill.style.color = "#fca5a5";
   } else if (hellevator) {
     enemiesPill.textContent = hellevator.freefallActive
-      ? `DROP ${hellevator.freefallTimer.toFixed(1)}s`
+      ? `FREEFALL ${hellevator.freefallTimer.toFixed(1)}s`
       : hellevator.phase === "start"
-        ? GAME_TEXT.lobbyDrop
-        : GAME_TEXT.lobbyExit;
+        ? "HELLEVATOR: DROP"
+        : "EXIT HELLEVATOR";
     enemiesPill.style.borderColor = "#fde047";
     enemiesPill.style.color = "#fef08a";
   } else if (walkArea) {
-    enemiesPill.textContent = GAME_TEXT.walkingStatus;
+    enemiesPill.textContent = "WALKING AREA";
     enemiesPill.style.borderColor = "#4ade80";
     enemiesPill.style.color = "#86efac";
   } else if (arenaExitOpen) {
-    enemiesPill.textContent = isFinalRoomOfLevel() ? GAME_TEXT.exitLobby : GAME_TEXT.exitOpen;
+    enemiesPill.textContent = isFinalRoomOfLevel() ? "HELLEVATOR" : "EXIT OPEN";
     enemiesPill.style.borderColor = isFinalRoomOfLevel() ? "#fde047" : "#4ade80";
     enemiesPill.style.color = isFinalRoomOfLevel() ? "#fef08a" : "#86efac";
   } else if (puzzle) {
-    enemiesPill.textContent = puzzle.solved ? "[PUZZLE_SOLVED]" : "[PUZZLE_ACTIVE]";
+    enemiesPill.textContent = puzzle.solved ? "PUZZLE SOLVED" : "PUZZLE ACTIVE";
     enemiesPill.style.borderColor = "#38bdf8";
     enemiesPill.style.color = "#bae6fd";
   } else {
-    enemiesPill.textContent = `${GAME_TEXT.hostilesLabel}: ${enemies.length + spawners.length}`;
+    enemiesPill.textContent = `HOSTILES: ${enemies.length + spawners.length}`;
     enemiesPill.style.borderColor = "#3f3f46";
     enemiesPill.style.color = "#f4f4f5";
   }
@@ -9298,7 +8865,7 @@ function updateHUD() {
   const rank = getCurrentRank();
   styleRankEl.textContent = rank.label;
   styleRankEl.style.color = rank.color;
-  styleScoreEl.textContent = `${Math.floor(stylePoints)} ${GAME_TEXT.scoreUnit}`;
+  styleScoreEl.textContent = `${Math.floor(stylePoints)} PTS`;
 }
 
 // =========================================================================
@@ -9312,8 +8879,8 @@ function draw() {
   }
 
   const mp = currentMap || ARENA_MAPS[0];
-  // Clean white backdrop for white_template, solid black for dark themes
-  ctx.fillStyle = mp.theme === "white_template" ? "#ffffff" : "#000000";
+  // Pure solid black backdrop outside all physical rooms & Hellevator shafts
+  ctx.fillStyle = "#000000";
   ctx.fillRect(0, 0, W, H);
 
   // Apply Dynamic Camera Transform (Seamless zoom & pan across the entire continuous level!)
@@ -9436,42 +9003,11 @@ function draw() {
           ctx.stroke();
         }
 
-        // Main Floor (Supports Flat, Elevated Tiers & Sloped Ramp Floor Segments!)
-        const floorTrimCol = rm.kind === "puzzle" ? "#38bdf8" : rm.kind === "boss" ? "#ef4444" : mp.floorTrim;
-        if (rm.floorSegments && rm.floorSegments.length > 0) {
-          // Base sub-floor
-          ctx.fillStyle = mp.floorColor;
-          ctx.fillRect(0, FLOOR_Y, rm.w, H - FLOOR_Y);
-          rm.floorSegments.forEach((seg, sIdx) => {
-            const isSel = editorState.open && rm.idx === currentRoomIndex && editorState.selectedSeg === sIdx;
-            ctx.beginPath();
-            ctx.moveTo(seg.x, seg.yStart);
-            ctx.lineTo(seg.x + seg.w, seg.yEnd);
-            ctx.lineTo(seg.x + seg.w, H);
-            ctx.lineTo(seg.x, H);
-            ctx.closePath();
-            ctx.fillStyle = isSel ? "#1e293b" : mp.floorColor;
-            ctx.fill();
-
-            // Subtle structural border between floor segments
-            ctx.strokeStyle = isSel ? "#38bdf8" : "rgba(148, 163, 184, 0.28)";
-            ctx.lineWidth = isSel ? 2 : 1;
-            ctx.stroke();
-
-            // Bold top walking surface trim
-            ctx.beginPath();
-            ctx.moveTo(seg.x, seg.yStart);
-            ctx.lineTo(seg.x + seg.w, seg.yEnd);
-            ctx.strokeStyle = isSel ? "#0ea5e9" : floorTrimCol;
-            ctx.lineWidth = isSel ? 4.5 : 3.5;
-            ctx.stroke();
-          });
-        } else {
-          ctx.fillStyle = mp.floorColor;
-          ctx.fillRect(0, FLOOR_Y, rm.w, H - FLOOR_Y);
-          ctx.fillStyle = floorTrimCol;
-          ctx.fillRect(0, FLOOR_Y, rm.w, 3);
-        }
+        // Main Floor
+        ctx.fillStyle = mp.floorColor;
+        ctx.fillRect(0, FLOOR_Y, rm.w, H - FLOOR_Y);
+        ctx.fillStyle = rm.kind === "puzzle" ? "#38bdf8" : rm.kind === "boss" ? "#ef4444" : mp.floorTrim;
+        ctx.fillRect(0, FLOOR_Y, rm.w, 3);
         if (rm.localHazardFloorZones && rm.localHazardFloorZones.length > 0) {
           drawHazardFloorZones(rm.w, rm.localHazardFloorZones);
         }
@@ -9825,21 +9361,6 @@ function drawWalkingAreaBackdrop(mp, wa = walkArea) {
     return;
   }
 
-  if (pr.isWhiteTemplate) {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, ceilY, cw, FLOOR_Y - ceilY);
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.12)";
-    ctx.lineWidth = 2;
-    for (let bx = 0; bx <= cw; bx += step) {
-      ctx.beginPath();
-      ctx.moveTo(bx, ceilY);
-      ctx.lineTo(bx, FLOOR_Y);
-      ctx.stroke();
-    }
-    ctx.restore();
-    return;
-  }
-
   // Cold riveted background steel plating & horizontal industrial conduit pipes
   ctx.fillStyle = pr.wallPlate;
   ctx.fillRect(0, ceilY, cw, FLOOR_Y - ceilY);
@@ -10108,8 +9629,8 @@ function drawWalkingAreaBackdrop(mp, wa = walkArea) {
     lampIdx++;
   }
 
-  // Ceiling fill (clean white on white_template, black on dark maps)
-  ctx.fillStyle = pr.isWhiteTemplate ? "#f8fafc" : "#000000";
+  // Pure Black Excess Space above Ceiling (cut open at 88px Overhead Drop Chute matching landing pad!)
+  ctx.fillStyle = "#000000";
   if (wa.hasDropChute) {
     const cLeft = (wa.localDropChuteX || 122) - 44;
     const cRight = (wa.localDropChuteX || 122) + 44;
@@ -10277,7 +9798,7 @@ function drawWalkingAreaForeground(mp, wa = walkArea) {
     ctx.fillText(wa.terminalUsed ? "EMPTY" : "+25 HP", tx, FLOOR_Y - 58);
     ctx.fillStyle = "#94a3b8";
     ctx.font = '800 8.5px "Courier New", monospace';
-    ctx.fillText("[HEAL_CONDUIT]", tx, FLOOR_Y - 95);
+    ctx.fillText("BLOOD CONDUIT", tx, FLOOR_Y - 95);
   }
 
   // Right-End Heavy Mechanical Blast Gate (opens directly into next Fighting Room or Ending Hellevator!)
@@ -10325,7 +9846,7 @@ function drawWalkingAreaForeground(mp, wa = walkArea) {
   ctx.font = '800 11px "Courier New", monospace';
   ctx.textAlign = "center";
   ctx.fillText(
-    isExitHv ? "[EXIT_LOBBY]" : isBossNext ? "[BOSS_ROOM]" : "[NEXT_ROOM]",
+    isExitHv ? "HELLEVATOR" : isBossNext ? "BOSS CHAMBER" : "ENTER CHAMBER",
     gx - 19,
     FLOOR_Y - gateH - 28
   );
@@ -10335,46 +9856,26 @@ function drawWalkingAreaForeground(mp, wa = walkArea) {
 
 function drawArenaDoors(mp, rm = null) {
   ctx.save();
-  const roomW = rm ? rm.w : W;
   const hasChute = rm ? rm.hasDropChute : roomHasDropChute;
   const leftOpen = rm ? rm.leftDoorAnim : 0;
   const rightOpen = rm ? rm.rightDoorAnim : arenaDoorAnim;
   const rightCleared = rm ? rm.cleared : arenaExitOpen;
+  const doorW = 24;
+  const doorH = 122;
+  const dy = FLOOR_Y - doorH;
 
-  const ent = getDoorRect(rm, "entrance");
-  const ext = getDoorRect(rm, "exit");
-
-  // 1. ENTRANCE DOOR (supports custom X/Y or elevated floor height!)
+  // Left Physical Entrance Blast Door (slams shut when battle activates, or hidden if overhead drop chute!)
   if (!hasChute) {
-    const entW = ent.isCustomPos ? Math.max(44, ent.w) : 18;
-    const entX = ent.isCustomPos ? Math.max(0, Math.min(roomW - entW, ent.x)) : ent.x;
-    const lShutterH = Math.max(0, ent.h * (1 - leftOpen));
-
-    // Subtle interior portal backdrop when placed inside the room
-    if (ent.isCustomPos) {
-      ctx.fillStyle = "rgba(14, 165, 233, 0.14)";
-      ctx.fillRect(entX, ent.yTop, entW, ent.h);
-    }
-
+    const lShutterH = Math.max(0, doorH * (1 - leftOpen));
     if (lShutterH > 1) {
       ctx.fillStyle = "#1b1b24";
-      ctx.fillRect(entX, ent.yTop, entW, lShutterH);
-      ctx.fillStyle = rm && rm.locked ? "#ef4444" : "#38bdf8";
-      ctx.fillRect(entX + 3, ent.yTop + lShutterH - 8, Math.max(6, entW - 6), 4);
+      ctx.fillRect(0, dy, 18, lShutterH);
+      ctx.fillStyle = rm && rm.locked ? "#ef4444" : "#4ade80";
+      ctx.fillRect(3, dy + lShutterH - 8, 12, 4);
     }
-    ctx.strokeStyle = rm && rm.locked ? "#ef4444" : "#38bdf8";
+    ctx.strokeStyle = rm && rm.locked ? "#ef4444" : "#4ade80";
     ctx.lineWidth = 2.5;
-    ctx.strokeRect(entX, ent.yTop, entW, ent.h);
-
-    // Compact [ENTRANCE] tag when custom/elevated or editor open
-    if (ent.isCustomPos || ent.yBot < FLOOR_Y - 4 || editorState.open) {
-      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-      ctx.fillRect(Math.max(2, Math.min(roomW - 56, entX + entW / 2 - 26)), ent.yTop - 20, 52, 16);
-      ctx.fillStyle = "#7dd3fc";
-      ctx.font = '800 9px "Segoe UI", sans-serif';
-      ctx.textAlign = "center";
-      ctx.fillText("ENTER", Math.max(28, Math.min(roomW - 30, entX + entW / 2)), ent.yTop - 9);
-    }
+    ctx.strokeRect(0, dy, 18, doorH);
   } else {
     const cx = rm ? rm.localDropChuteX : outsideEarthmover ? 66 : 96;
     ctx.fillStyle = "rgba(18, 6, 9, 0.72)";
@@ -10387,34 +9888,28 @@ function drawArenaDoors(mp, rm = null) {
     ctx.fillRect(cx + 42, 10, 8, 5);
   }
 
-  // 2. EXIT DOOR (supports custom X/Y anywhere in the room or elevated on either wall!)
-  const extW = ext.isCustomPos ? Math.max(46, ext.w) : ext.w;
-  const extX = Math.max(0, Math.min(roomW - extW, ext.x));
+  // Right Physical Exit Blast Door (Locked Red during fight -> Slides up transparently to reveal next room!)
+  const dx = W - doorW;
   if (rightOpen > 0.05) {
-    if (ext.isCustomPos) {
-      ctx.fillStyle = `rgba(74, 222, 128, ${0.28 * rightOpen})`;
-      ctx.fillRect(extX, ext.yTop, extW, ext.h);
-    } else {
-      const glow = ctx.createLinearGradient(extX - 34, 0, extX + extW, 0);
-      glow.addColorStop(0, "rgba(74, 222, 128, 0)");
-      glow.addColorStop(1, `rgba(74, 222, 128, ${0.28 * rightOpen})`);
-      ctx.fillStyle = glow;
-      ctx.fillRect(extX - 34, ext.yTop, extW + 34, ext.h);
-    }
+    const glow = ctx.createLinearGradient(dx - 34, 0, W, 0);
+    glow.addColorStop(0, "rgba(74, 222, 128, 0)");
+    glow.addColorStop(1, `rgba(74, 222, 128, ${0.28 * rightOpen})`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(dx - 34, dy, doorW + 34, doorH);
   }
 
-  // Sliding steel blast shutter
-  const shutterH = Math.max(0, ext.h * (1 - rightOpen));
+  // Sliding steel blast shutter (retracts upward as rightOpen -> 1, revealing the actual next room beyond!)
+  const shutterH = Math.max(0, doorH * (1 - rightOpen));
   if (shutterH > 1) {
     ctx.fillStyle = "#1c1c24";
-    ctx.fillRect(extX, ext.yTop, extW, shutterH);
+    ctx.fillRect(dx, dy, doorW, shutterH);
     ctx.fillStyle = rightCleared ? "#4ade80" : "#ef4444";
-    ctx.fillRect(extX + 4, ext.yTop + shutterH - 8, Math.max(6, extW - 8), 4);
+    ctx.fillRect(dx + 4, dy + shutterH - 8, doorW - 8, 4);
   }
 
   ctx.strokeStyle = rightCleared ? "#4ade80" : "#52525b";
   ctx.lineWidth = 3;
-  ctx.strokeRect(extX, ext.yTop, extW, ext.h);
+  ctx.strokeRect(dx, dy, doorW, doorH);
 
   if (rightCleared && rm && rm.idx === currentRoomIndex) {
     const bob = Math.sin(globalClock * 7) * 5;
@@ -10424,12 +9919,9 @@ function drawArenaDoors(mp, rm = null) {
       (nextRm && nextRm.kind === "hellevator_end") ||
         (nextRm && nextRm.kind === "walk" && afterNextRm && afterNextRm.kind === "hellevator_end")
     );
-    const pillW = 114;
-    const pillX = Math.max(6, Math.min(roomW - pillW - 6, extX + extW / 2 - pillW / 2));
-    const pillY = Math.max(12, ext.yTop - 38 + bob);
     ctx.fillStyle = "rgba(5, 46, 22, 0.9)";
     ctx.beginPath();
-    ctx.roundRect(pillX, pillY, pillW, 28, 7);
+    ctx.roundRect(W - 124, dy - 38 + bob, 114, 28, 7);
     ctx.fill();
     ctx.strokeStyle = isHellevator ? "#fde047" : "#4ade80";
     ctx.lineWidth = 2;
@@ -10437,12 +9929,7 @@ function drawArenaDoors(mp, rm = null) {
     ctx.fillStyle = isHellevator ? "#fde047" : "#86efac";
     ctx.font = '900 12px "Segoe UI", sans-serif';
     ctx.textAlign = "center";
-    ctx.fillText(isHellevator ? "[EXIT_LOBBY]" : "[EXIT_OPEN]", pillX + pillW / 2, pillY + 18);
-  }
-
-  // 3. LIVE EDITOR DRAG HANDLES OVERLAY (drawn in room-local space when Editor is open)
-  if (editorState.open && rm && rm.idx === currentRoomIndex) {
-    drawEditorRoomOverlay(rm);
+    ctx.fillText(isHellevator ? "HELLEVATOR" : "EXIT OPEN", W - 67, dy - 20 + bob);
   }
   ctx.restore();
 }
@@ -10573,32 +10060,24 @@ function drawHellevatorChamber(mp, hv = hellevator) {
   ctx.rect(hv.roomLeft, hv.ceilingY, roomW, roomH);
   ctx.clip();
 
-  if (mp.theme === "white_template") {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, roomH);
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(hv.roomLeft + 2, hv.ceilingY + 2, roomW - 4, roomH - 4);
+  if (hasImg) {
+    ctx.drawImage(HELLEVATOR_BG_IMG, hv.roomLeft, hv.ceilingY, roomW, roomH);
   } else {
-    if (hasImg) {
-      ctx.drawImage(HELLEVATOR_BG_IMG, hv.roomLeft, hv.ceilingY, roomW, roomH);
-    } else {
-      ctx.fillStyle = "#180808";
-      ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, roomH);
-    }
-
-    const topVig = ctx.createLinearGradient(0, hv.ceilingY, 0, hv.ceilingY + 95);
-    topVig.addColorStop(0, "rgba(0, 0, 0, 0.72)");
-    topVig.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = topVig;
-    ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, 95);
-
-    const botVig = ctx.createLinearGradient(0, hvFloor - 90, 0, hvFloor);
-    botVig.addColorStop(0, "rgba(0, 0, 0, 0)");
-    botVig.addColorStop(1, "rgba(0, 0, 0, 0.68)");
-    ctx.fillStyle = botVig;
-    ctx.fillRect(hv.roomLeft, hvFloor - 90, roomW, 90);
+    ctx.fillStyle = "#180808";
+    ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, roomH);
   }
+
+  const topVig = ctx.createLinearGradient(0, hv.ceilingY, 0, hv.ceilingY + 95);
+  topVig.addColorStop(0, "rgba(0, 0, 0, 0.72)");
+  topVig.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = topVig;
+  ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, 95);
+
+  const botVig = ctx.createLinearGradient(0, hvFloor - 90, 0, hvFloor);
+  botVig.addColorStop(0, "rgba(0, 0, 0, 0)");
+  botVig.addColorStop(1, "rgba(0, 0, 0, 0.68)");
+  ctx.fillStyle = botVig;
+  ctx.fillRect(hv.roomLeft, hvFloor - 90, roomW, 90);
 
   if (nearTerm) {
     const termGlow = ctx.createRadialGradient(hv.terminalX, hvFloor - 70, 10, hv.terminalX, hvFloor - 70, 135);
@@ -10705,10 +10184,10 @@ function drawHellevatorChamber(mp, hv = hellevator) {
   ctx.fillStyle = training ? "#a1a1aa" : "#e0f2fe";
   ctx.font = '900 10px "Courier New", monospace';
   ctx.textAlign = "center";
-  ctx.fillText(training ? "OFFLINE" : "[TERMINAL]", tx, hvFloor - 86);
+  ctx.fillText(training ? "OFFLINE" : "TERMINAL", tx, hvFloor - 86);
   ctx.fillStyle = training ? "#71717a" : "#fde047";
   ctx.font = '900 9px "Courier New", monospace';
-  ctx.fillText(training ? "OFFLINE" : "[SHOP_LABEL]", tx, hvFloor - 70);
+  ctx.fillText(training ? "TRAINING" : "WEAPON SHOP", tx, hvFloor - 70);
   ctx.fillStyle = "#273040";
   ctx.fillRect(tx - 32, hvFloor - 52, 64, 10);
   ctx.fillStyle = training ? "#52525b" : nearTerm ? "#4ade80" : "#38bdf8";
@@ -10725,7 +10204,7 @@ function drawHellevatorChamber(mp, hv = hellevator) {
     ctx.stroke();
     ctx.fillStyle = nearTerm ? "#fef08a" : "#bae6fd";
     ctx.font = '900 10.5px "Courier New", monospace';
-    ctx.fillText(nearTerm ? "PRESS [T] [SHOP]" : "[SHOP] [T]", tx, hvFloor - 135 + promptBob);
+    ctx.fillText(nearTerm ? "PRESS [T] SHOP" : "TERMINAL [T]", tx, hvFloor - 135 + promptBob);
   }
 
   // RIGHT: 88px DROP CHUTE (Physically connects down to Room 1 for Opening Hellevator!)
@@ -10789,7 +10268,7 @@ function drawHellevatorChamber(mp, hv = hellevator) {
   ctx.fillStyle = isEnd ? "#fef08a" : "#fca5a5";
   ctx.font = '900 10px "Courier New", monospace';
   ctx.textAlign = "center";
-  ctx.fillText(isEnd ? "[EXIT]" : "[DROP]", shaftMid, hvFloor - 126);
+  ctx.fillText(isEnd ? "EXIT" : "DROP", shaftMid, hvFloor - 126);
 
   // SOLID FLOOR SLAB (18px thick)
   const slabH = 18;
@@ -10908,7 +10387,7 @@ function drawHellevatorHUD() {
 }
 
 function drawArenaLayoutDetails(mp, layoutObj = currentArenaLayout) {
-  if (!layoutObj || !layoutObj.arch || layoutObj.arch === "none" || mp.theme === "white_template") return;
+  if (!layoutObj || !layoutObj.arch) return;
   const arch = layoutObj.arch;
   ctx.save();
   ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
@@ -11445,7 +10924,6 @@ function drawEarthmoverOutsideBackdrop(spanW = W) {
 }
 
 function drawMapBackdrop(mp, kind) {
-  if (mp.theme === "white_template") return;
   ctx.save();
   if (mp.theme === "prelude") {
     // Prelude: Industrial Hell-Facility (steel girders, glowing furnace vents, pipes & sparks)
@@ -11996,13 +11474,7 @@ function drawPlayer(p) {
     ctx.globalAlpha = 0.55;
   }
 
-  const pStride = p.wallClimbing
-    ? Math.abs(p.vy) > 65
-      ? Math.sin(globalClock * 20) * 0.85
-      : 0.35
-    : p.onGround && !p.sliding && Math.abs(p.vx) > 35
-      ? Math.sin(globalClock * 17)
-      : 0;
+  const pStride = p.onGround && !p.sliding && Math.abs(p.vx) > 35 ? Math.sin(globalClock * 17) : 0;
 
   // V1 4-Feather Mechanical Wings — Rainbow RGB wave in God Mode, otherwise health (Golden Yellow -> Orange -> Red)
   const hpRatio = Math.max(0, Math.min(1, p.hp / (p.maxHp || 100)));
@@ -12133,31 +11605,6 @@ function drawPlayer(p) {
     ctx.arc(f * 6, -18, 3.8, 0, Math.PI * 2);
     ctx.fill();
     ctx.shadowBlur = 0;
-  }
-
-  // Wall-Climbing Grip Arm & Contact Glint
-  if (p.wallClimbing && p.wallDir !== 0) {
-    const wd = p.wallDir;
-    const reachY = Math.abs(p.vy) > 65 ? Math.sin(globalClock * 20) * 7 : 0;
-    ctx.save();
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 4;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(wd * 6, -6);
-    ctx.lineTo(wd * (p.w / 2 + 2), -14 + reachY);
-    ctx.stroke();
-
-    ctx.fillStyle = "#7dd3fc";
-    ctx.shadowColor = "#38bdf8";
-    ctx.shadowBlur = 10;
-    ctx.beginPath();
-    ctx.arc(wd * (p.w / 2 + 2), -14 + reachY, 3.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(wd * (p.w / 2 + 1), 12 - reachY * 0.6, 3.0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
   }
 
   // Weapon arm (distinct silhouette for all 4 slots + Alternate variants!)
@@ -13687,7 +13134,7 @@ function formatLevelTime(sec) {
 
 function showOverlay(mode, data = null) {
   overlay.classList.remove("hidden");
-  overlayCard.className = "card bg-dark border-danger shadow-lg text-center overlay-card";
+  overlayCard.className = "overlay-card";
   overlayControls.style.display = "none";
   waveSelectRow.style.display = "none";
   overlayStats.style.display = "none";
@@ -13700,21 +13147,20 @@ function showOverlay(mode, data = null) {
   const lvl = getCurrentLevel();
 
   if (mode === "paused") {
-    overlayCard.classList.remove("border-danger");
-    overlayCard.classList.add("border-info", "paused");
-    overlayTitle.textContent = GAME_TEXT.pausedTitle;
+    overlayCard.classList.add("paused");
+    overlayTitle.textContent = "PAUSED";
     overlayTitle.style.color = "#38bdf8";
-    overlaySub.textContent = `${lvl.code}: ${lvl.name} - Room ${currentRoomIndex + 1} / ${getLevelRooms(lvl).length} | ${progression.bankP.toLocaleString()} ${GAME_TEXT.currency}`;
+    overlaySub.textContent = `${lvl.code}: ${lvl.name} — Room ${currentRoomIndex + 1} / ${getLevelRooms(lvl).length} • Wallet: ${progression.bankP.toLocaleString()} P`;
     overlayControls.style.display = "grid";
 
     const resumeBtn = document.createElement("button");
-    resumeBtn.className = "btn btn-info text-dark rounded-pill fw-bold px-4";
-    resumeBtn.textContent = "[RESUME_BTN]";
+    resumeBtn.className = "primary-action";
+    resumeBtn.textContent = "RESUME";
     resumeBtn.onclick = togglePause;
 
     const restartBtnOverlay = document.createElement("button");
-    restartBtnOverlay.className = "btn btn-outline-light rounded-pill fw-semibold px-3";
-    restartBtnOverlay.textContent = `[RESTART_BTN] ${lvl.code}`;
+    restartBtnOverlay.className = "secondary-action";
+    restartBtnOverlay.textContent = `Restart ${lvl.code}`;
     restartBtnOverlay.onclick = () => {
       ensureAudio();
       startCampaignLevel(currentLevelIndex, true);
@@ -13723,23 +13169,24 @@ function showOverlay(mode, data = null) {
     overlayBtns.appendChild(resumeBtn);
     overlayBtns.appendChild(restartBtnOverlay);
   } else if (mode === "gameover") {
-    overlayTitle.textContent = GAME_TEXT.gameOverTitle;
+    overlayTitle.textContent = "YOU ARE DEAD";
     overlayTitle.style.color = "#ef4444";
-    overlaySub.textContent = GAME_TEXT.gameOverTip;
+    overlaySub.textContent =
+      "Tip: Parry red orbs with [F] for +30 HP, and spend Style Points (P) at the Hellevator Terminal [T] before dropping in!";
     overlayStats.style.display = "grid";
     waveSelectRow.style.display = "flex";
-    document.getElementById("stat-kills-lbl").textContent = "[STAT_KILLS]";
-    document.getElementById("stat-parries-lbl").textContent = "[STAT_PARRIES]";
-    document.getElementById("stat-style-lbl").textContent = "[STAT_SCORE]";
-    document.getElementById("stat-wave-lbl").textContent = "[STAT_WALLET]";
+    document.getElementById("stat-kills-lbl").textContent = "Kills";
+    document.getElementById("stat-parries-lbl").textContent = "Parries";
+    document.getElementById("stat-style-lbl").textContent = "Style";
+    document.getElementById("stat-wave-lbl").textContent = "Wallet";
     document.getElementById("stat-kills").textContent = levelKills;
     document.getElementById("stat-parries").textContent = stats.parries;
     document.getElementById("stat-style").textContent = Math.floor(levelTotalStyleEarned);
-    document.getElementById("stat-wave").textContent = `${progression.bankP.toLocaleString()} ${GAME_TEXT.currency}`;
+    document.getElementById("stat-wave").textContent = `${progression.bankP.toLocaleString()} P`;
 
     const retryRoomBtn = document.createElement("button");
-    retryRoomBtn.className = "btn btn-danger rounded-pill fw-bold px-4";
-    retryRoomBtn.textContent = `[RETRY_BTN] ${lvl.code} (RM ${currentRoomIndex + 1})`;
+    retryRoomBtn.className = "primary-action";
+    retryRoomBtn.textContent = `RETRY ${lvl.code} (ROOM ${currentRoomIndex + 1})`;
     retryRoomBtn.onclick = () => {
       ensureAudio();
       levelRestarts++;
@@ -13753,8 +13200,8 @@ function showOverlay(mode, data = null) {
     };
 
     const startSelBtn = document.createElement("button");
-    startSelBtn.className = "btn btn-outline-light rounded-pill fw-semibold px-3";
-    startSelBtn.textContent = "[PLAY_SELECTED_BTN]";
+    startSelBtn.className = "secondary-action";
+    startSelBtn.textContent = "Play Selected Level";
     startSelBtn.onclick = () => {
       ensureAudio();
       startCampaignLevel(Number(startWaveSelect.value) || 0, false);
@@ -13764,13 +13211,14 @@ function showOverlay(mode, data = null) {
     overlayBtns.appendChild(startSelBtn);
   } else if (mode === "level_clear") {
     const isFinalCampaignLevel = currentLevelIndex >= CAMPAIGN_LEVELS.length - 1;
-    overlayCard.classList.remove("border-danger");
-    overlayCard.classList.add("border-warning", "victory");
+    overlayCard.classList.add("victory");
     overlayTitle.textContent = isFinalCampaignLevel
-      ? `${GAME_TEXT.campaignComplete} // ${lvl.code}`
-      : `${lvl.code} // ${lvl.name} ${GAME_TEXT.levelCleared}`;
+      ? `CAMPAIGN COMPLETE // ${lvl.code}`
+      : `${lvl.code} // ${lvl.name} CLEARED!`;
     overlayTitle.style.color = data && data.overall === "P" ? "#fde047" : "#4ade80";
-    overlaySub.textContent = `${progression.bankP.toLocaleString()} ${GAME_TEXT.currency} | [LEVEL_CLEAR_SUBTITLE_PLACEHOLDER]`;
+    overlaySub.textContent = isFinalCampaignLevel
+      ? "You conquered every layer from Prelude to Violence! Visit the Terminal Shop or replay any level for P-Ranks!"
+      : `Hellevator descending... Bank Balance: ${progression.bankP.toLocaleString()} P`;
 
     if (rankBox && data) {
       const rankColors = { P: "#fde047", S: "#ef4444", A: "#fb923c", B: "#facc15", C: "#4ade80", D: "#60a5fa" };
@@ -13780,20 +13228,20 @@ function showOverlay(mode, data = null) {
     }
 
     overlayStats.style.display = "grid";
-    document.getElementById("stat-kills-lbl").textContent = `[KILLS] [${data ? data.killsRank : "S"}]`;
-    document.getElementById("stat-parries-lbl").textContent = `[TIME] [${data ? data.timeRank : "S"}]`;
-    document.getElementById("stat-style-lbl").textContent = `[SCORE] [${data ? data.styleRank : "S"}]`;
-    document.getElementById("stat-wave-lbl").textContent = `[EARNED]`;
+    document.getElementById("stat-kills-lbl").textContent = `Kills [${data ? data.killsRank : "S"}]`;
+    document.getElementById("stat-parries-lbl").textContent = `Time [${data ? data.timeRank : "S"}]`;
+    document.getElementById("stat-style-lbl").textContent = `Style [${data ? data.styleRank : "S"}]`;
+    document.getElementById("stat-wave-lbl").textContent = "P Earned";
     document.getElementById("stat-kills").textContent = levelKills;
     document.getElementById("stat-parries").textContent = formatLevelTime(levelElapsed);
     document.getElementById("stat-style").textContent = Math.floor(levelTotalStyleEarned);
-    document.getElementById("stat-wave").textContent = `+${levelPEarned.toLocaleString()} ${GAME_TEXT.currency}`;
+    document.getElementById("stat-wave").textContent = `+${levelPEarned.toLocaleString()} P`;
 
     if (!isFinalCampaignLevel) {
       const nextLvl = CAMPAIGN_LEVELS[currentLevelIndex + 1];
       const nextBtn = document.createElement("button");
-      nextBtn.className = "btn btn-warning text-dark rounded-pill fw-bold px-4";
-      nextBtn.textContent = `[NEXT_BTN]: ${nextLvl.code} ${nextLvl.name}`;
+      nextBtn.className = "primary-action";
+      nextBtn.textContent = `NEXT: ${nextLvl.code} ${nextLvl.name}`;
       nextBtn.onclick = () => {
         ensureAudio();
         startCampaignLevel(currentLevelIndex + 1, false);
@@ -13801,9 +13249,11 @@ function showOverlay(mode, data = null) {
       overlayBtns.appendChild(nextBtn);
     }
 
+
+
     const replayBtn = document.createElement("button");
-    replayBtn.className = "btn btn-outline-light rounded-pill fw-semibold px-3";
-    replayBtn.textContent = isFinalCampaignLevel ? `[REPLAY_BTN] ${CAMPAIGN_LEVELS[0].code}` : `[REPLAY_BTN] ${lvl.code}`;
+    replayBtn.className = "secondary-action";
+    replayBtn.textContent = isFinalCampaignLevel ? "Replay from 0-0" : `Replay ${lvl.code}`;
     replayBtn.onclick = () => {
       ensureAudio();
       startCampaignLevel(isFinalCampaignLevel ? 0 : currentLevelIndex, false);
@@ -13851,21 +13301,13 @@ function updateMousePos(evt) {
   mouse.y = camera.y + (mouse.canvasY - H / 2) / camera.zoom;
 }
 
-canvas.addEventListener("mousemove", (evt) => {
-  updateMousePos(evt);
-  if (editorState.open && editorState.dragging) {
-    handleEditorCanvasMouseMove(mouse.x, mouse.y);
-  }
-});
+canvas.addEventListener("mousemove", updateMousePos);
 canvas.addEventListener("contextmenu", (evt) => evt.preventDefault());
 
 canvas.addEventListener("mousedown", (evt) => {
   if (state !== "playing") return;
   ensureAudio();
   updateMousePos(evt);
-  if (editorState.open && evt.button === 0) {
-    if (handleEditorCanvasMouseDown(mouse.x, mouse.y)) return;
-  }
   if (
     evt.button === 0 &&
     hellevator &&
@@ -13886,10 +13328,7 @@ canvas.addEventListener("mousedown", (evt) => {
 });
 
 window.addEventListener("mouseup", (evt) => {
-  if (evt.button === 0) {
-    mouse.down = false;
-    editorState.dragging = null;
-  }
+  if (evt.button === 0) mouse.down = false;
 });
 
 canvas.addEventListener(
@@ -13909,12 +13348,6 @@ window.addEventListener("keydown", (evt) => {
   }
 
   const k = evt.key.toLowerCase();
-
-  if (k === "b") {
-    evt.preventDefault();
-    toggleEditorPanel();
-    return;
-  }
 
   if (k === "g" && cheats.unlocked) {
     evt.preventDefault();
@@ -13960,11 +13393,9 @@ window.addEventListener("keydown", (evt) => {
   keys[k] = true;
 
   if (!wasDown) {
-    if (k === " ") doJump(true);
-    else if (k === "w" || k === "arrowup") doJump(false);
+    if (k === "w" || k === " " || k === "arrowup") doJump();
     else if (k === "shift") doDash();
-    else if (k === "s" || k === "arrowdown") triggerSlideOrSlam(false);
-    else if (k === "c" || k === "control") triggerSlideOrSlam(true);
+    else if (k === "s" || k === "c" || k === "control") triggerSlideOrSlam();
     else if (k === "f" || k === "e") doPunchParry();
     else if (k === "r") triggerWhiplash();
     else if (k === "1") setWeapon("pistol", true);
@@ -14003,7 +13434,7 @@ if (startWaveSelect) {
   startWaveSelect.addEventListener("change", () => {
     const lvl = CAMPAIGN_LEVELS[Number(startWaveSelect.value) || 0];
     const sb = document.getElementById("start-btn");
-    if (lvl && sb) sb.textContent = `${GAME_TEXT.playBtnPrefix} ${lvl.code}`;
+    if (lvl && sb) sb.textContent = `DROP INTO ${lvl.code}`;
   });
 }
 
@@ -14043,7 +13474,7 @@ function syncCheatButtons() {
   cheatGodBtn.textContent = `God Mode: ${cheats.godMode ? "ON" : "OFF"}`;
   cheatGodBtn.classList.toggle("on", cheats.godMode);
 
-  cheatInfBtn.textContent = `Inf Resources: ${cheats.infResources ? "ON" : "OFF"}`;
+  cheatInfBtn.textContent = `Inf Stam/Coins: ${cheats.infResources ? "ON" : "OFF"}`;
   cheatInfBtn.classList.toggle("on", cheats.infResources);
 
   cheatNoCdBtn.textContent = `No Cooldowns: ${cheats.noCooldowns ? "ON" : "OFF"}`;
@@ -14134,40 +13565,13 @@ cheatOpenBtn.addEventListener("click", () => {
 
 cheatCloseBtn.addEventListener("click", () => toggleCheatPanel(false));
 
-function populateLevelSelectors() {
-  if (startWaveSelect) {
-    startWaveSelect.innerHTML = "";
-    CAMPAIGN_LEVELS.forEach((lvl, idx) => {
-      const opt = document.createElement("option");
-      opt.value = String(idx);
-      opt.textContent = `${lvl.code}: ${lvl.name}`;
-      startWaveSelect.appendChild(opt);
-    });
-    const sb = document.getElementById("start-btn");
-    if (sb && CAMPAIGN_LEVELS[0]) {
-      sb.textContent = `${GAME_TEXT.playBtnPrefix} ${CAMPAIGN_LEVELS[0].code}`;
-    }
-  }
-  const chipsWrap = document.getElementById("cheat-level-chips");
-  if (chipsWrap) {
-    chipsWrap.innerHTML = "";
-    CAMPAIGN_LEVELS.forEach((lvl, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const hasBoss = Array.isArray(lvl.rooms) && lvl.rooms.some((r) => r.kind === "boss");
-      btn.className = `btn btn-sm ${hasBoss ? "btn-outline-danger" : "btn-outline-secondary"} py-0 px-2`;
-      btn.dataset.jumpLevel = String(idx);
-      btn.textContent = `${lvl.code} ${lvl.name}`.slice(0, 22);
-      btn.addEventListener("click", () => {
-        ensureAudio();
-        startCampaignLevel(idx, false);
-        SFX.chime(3);
-      });
-      chipsWrap.appendChild(btn);
-    });
-  }
-}
-populateLevelSelectors();
+document.querySelectorAll("[data-jump-level]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    ensureAudio();
+    startCampaignLevel(Number(btn.dataset.jumpLevel) || 0, false);
+    SFX.chime(3);
+  });
+});
 
 cheatGodBtn.addEventListener("click", () => {
   cheats.godMode = !cheats.godMode;
@@ -14664,16 +14068,7 @@ bindTouchButton(
     keys["c"] = false;
   }
 );
-bindTouchButton(
-  tJumpBtn,
-  () => {
-    keys["w"] = true;
-    doJump(false);
-  },
-  () => {
-    keys["w"] = false;
-  }
-);
+bindTouchButton(tJumpBtn, () => doJump());
 bindTouchButton(tParryBtn, () => {
   applyTouchAutoAim(false);
   doPunchParry();
@@ -14760,521 +14155,6 @@ document.addEventListener("fullscreenchange", () => setTimeout(fitCanvasToStage,
 document.addEventListener("webkitfullscreenchange", () => setTimeout(fitCanvasToStage, 40));
 fitCanvasToStage();
 
-
-// =========================================================================
-// >>> [GUIDE 7] LIVE IN-GAME FLOOR & DOOR EDITOR ([EDITOR] [B])
-// =========================================================================
-const editorPanel = document.getElementById("editor-panel");
-const editorOpenBtn = document.getElementById("editor-open-btn");
-const editorCloseBtn = document.getElementById("editor-close-btn");
-const editorRoomBadge = document.getElementById("editor-room-badge");
-const edSegPills = document.getElementById("ed-seg-pills");
-const edSegSplitBtn = document.getElementById("ed-seg-split");
-const edSegDelBtn = document.getElementById("ed-seg-del");
-const edSegFlatBtn = document.getElementById("ed-seg-flat");
-const edFlUp20Btn = document.getElementById("ed-fl-up20");
-const edFlUp5Btn = document.getElementById("ed-fl-up5");
-const edFlDn5Btn = document.getElementById("ed-fl-dn5");
-const edFlDn20Btn = document.getElementById("ed-fl-dn20");
-const edSegLockFlat = document.getElementById("ed-seg-lock-flat");
-const edYStartRange = document.getElementById("ed-ystart-range");
-const edYEndRange = document.getElementById("ed-yend-range");
-const edYStartVal = document.getElementById("ed-ystart-val");
-const edYEndVal = document.getElementById("ed-yend-val");
-const edEntLeftBtn = document.getElementById("ed-ent-left");
-const edEntMidBtn = document.getElementById("ed-ent-mid");
-const edEntRightBtn = document.getElementById("ed-ent-right");
-const edEntSnap = document.getElementById("ed-ent-snap");
-const edEntX = document.getElementById("ed-ent-x");
-const edEntY = document.getElementById("ed-ent-y");
-const edEntXRange = document.getElementById("ed-ent-x-range");
-const edExtLeftBtn = document.getElementById("ed-ext-left");
-const edExtMidBtn = document.getElementById("ed-ext-mid");
-const edExtRightBtn = document.getElementById("ed-ext-right");
-const edExtSnap = document.getElementById("ed-ext-snap");
-const edExtX = document.getElementById("ed-ext-x");
-const edExtY = document.getElementById("ed-ext-y");
-const edExtXRange = document.getElementById("ed-ext-x-range");
-const edExportText = document.getElementById("ed-export-text");
-const edCopyBtn = document.getElementById("ed-copy-btn");
-
-const editorState = {
-  open: false,
-  selectedSeg: 0,
-  dragging: null, // { kind: "seg_mid"|"seg_left"|"seg_right"|"entrance"|"exit", segIdx }
-};
-
-function getEditableRoom() {
-  const rm = worldRooms[currentRoomIndex];
-  if (!rm || (rm.kind !== "combat" && rm.kind !== "boss" && rm.kind !== "puzzle")) return null;
-  return rm;
-}
-
-function ensureEditableRoomData(rm) {
-  if (!rm) return;
-  if (!rm.floorSegments || rm.floorSegments.length === 0) {
-    rm.floorSegments = [
-      { x: 0, w: Math.round(rm.w / 3), yStart: FLOOR_Y, yEnd: FLOOR_Y },
-      { x: Math.round(rm.w / 3), w: Math.round(rm.w / 3), yStart: FLOOR_Y, yEnd: FLOOR_Y },
-      { x: Math.round((rm.w * 2) / 3), w: rm.w - Math.round((rm.w * 2) / 3), yStart: FLOOR_Y, yEnd: FLOOR_Y },
-    ];
-  }
-  if (!rm.entranceDoor) {
-    rm.entranceDoor = { x: 0, y: "auto", snapToFloor: true, w: 24, h: 122 };
-  }
-  if (!rm.exitDoor) {
-    rm.exitDoor = { x: rm.w - 24, y: "auto", snapToFloor: true, w: 24, h: 122 };
-  }
-}
-
-function toggleEditorPanel(forceState = null) {
-  editorState.open = forceState === null ? !editorState.open : Boolean(forceState);
-  editorState.dragging = null;
-  if (editorState.open && cheats.menuOpen) toggleCheatPanel(false);
-  if (editorPanel) editorPanel.classList.toggle("open", editorState.open);
-  if (editorOpenBtn) editorOpenBtn.classList.toggle("active", editorState.open);
-  if (editorState.open) {
-    const rm = getEditableRoom();
-    if (rm) ensureEditableRoomData(rm);
-    syncEditorPanel();
-  }
-}
-
-function formatRoomExportCode(rm) {
-  if (!rm) return "// Enter a Combat or Boss room to edit its floor & doors!";
-  const segLines = (rm.floorSegments || [])
-    .map(
-      (s) =>
-        `  { x: ${Math.round(s.x)}, w: ${Math.round(s.w)}, yStart: ${Math.round(s.yStart)}, yEnd: ${Math.round(s.yEnd)} },`
-    )
-    .join("\n");
-  const ent = rm.entranceDoor || { x: 0, y: "auto", snapToFloor: true, w: 24, h: 122 };
-  const ext = rm.exitDoor || { x: rm.w - 24, y: "auto", snapToFloor: true, w: 24, h: 122 };
-  const entY = ent.snapToFloor ? '"auto"' : Math.round(Number(ent.y) || FLOOR_Y);
-  const extY = ext.snapToFloor ? '"auto"' : Math.round(Number(ext.y) || FLOOR_Y);
-  return (
-    `floorSegments: [\n${segLines}\n],\n` +
-    `entranceDoor: { x: ${Math.round(ent.x)}, y: ${entY}, w: ${ent.w || 24}, h: ${ent.h || 122} },\n` +
-    `exitDoor:     { x: ${Math.round(ext.x)}, y: ${extY}, w: ${ext.w || 24}, h: ${ext.h || 122} },`
-  );
-}
-
-function keepEntitiesAboveEditedFloor(rm) {
-  if (!rm) return;
-  if (player && getWorldRoomAtX(player.x) === rm) {
-    const fy = getRoomFloorYAt(rm, player.x);
-    if (player.y + player.h / 2 > fy) {
-      player.y = fy - player.h / 2;
-      player.vy = 0;
-      player.onGround = true;
-    }
-  }
-  enemies.forEach((e) => {
-    if (!e.flying && e.x >= rm.x0 && e.x <= rm.x1) {
-      const fy = getRoomFloorYAt(rm, e.x);
-      if (e.y + e.h / 2 > fy) {
-        e.y = fy - e.h / 2;
-        e.vy = 0;
-        e.onGround = true;
-      }
-    }
-  });
-}
-
-function syncEditorPanel() {
-  if (!editorPanel) return;
-  const rm = getEditableRoom();
-  if (!rm) {
-    if (editorRoomBadge) editorRoomBadge.textContent = "Walk into a Combat/Boss room to edit its floor & doors!";
-    if (edSegPills) edSegPills.innerHTML = "";
-    if (edExportText) edExportText.value = formatRoomExportCode(null);
-    return;
-  }
-  ensureEditableRoomData(rm);
-  if (editorState.selectedSeg >= rm.floorSegments.length) {
-    editorState.selectedSeg = Math.max(0, rm.floorSegments.length - 1);
-  }
-  if (editorRoomBadge) {
-    editorRoomBadge.textContent = `Editing: ${rm.title} (Room ${rm.idx + 1} | ${rm.floorSegments.length} Floor Segments)`;
-  }
-
-  // Segment pills
-  if (edSegPills) {
-    edSegPills.innerHTML = "";
-    rm.floorSegments.forEach((s, idx) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `btn btn-sm py-0 px-2 ${idx === editorState.selectedSeg ? "btn-info text-dark fw-bold" : "btn-outline-secondary"}`;
-      b.textContent = `#${idx + 1} (Y:${Math.round(s.yStart)}${Math.round(s.yStart) !== Math.round(s.yEnd) ? "->" + Math.round(s.yEnd) : ""})`;
-      b.addEventListener("click", () => {
-        editorState.selectedSeg = idx;
-        syncEditorPanel();
-      });
-      edSegPills.appendChild(b);
-    });
-  }
-
-  const seg = rm.floorSegments[editorState.selectedSeg];
-  if (seg) {
-    const isFlat = Math.abs(seg.yStart - seg.yEnd) < 1;
-    if (edYStartRange) edYStartRange.value = String(Math.round(seg.yStart));
-    if (edYEndRange) edYEndRange.value = String(Math.round(seg.yEnd));
-    if (edYStartVal) edYStartVal.textContent = String(Math.round(seg.yStart));
-    if (edYEndVal) edYEndVal.textContent = String(Math.round(seg.yEnd));
-    if (edSegLockFlat && !isFlat && edSegLockFlat.checked) {
-      edSegLockFlat.checked = false;
-    }
-  }
-
-  // Entrance & Exit door fields
-  const entRect = getDoorRect(rm, "entrance");
-  const extRect = getDoorRect(rm, "exit");
-  if (edEntSnap) edEntSnap.checked = Boolean(rm.entranceDoor.snapToFloor);
-  if (edEntX) edEntX.value = String(Math.round(entRect.x));
-  if (edEntXRange) edEntXRange.value = String(Math.round(entRect.x));
-  if (edEntY) {
-    edEntY.value = String(Math.round(entRect.yBot));
-    edEntY.disabled = Boolean(rm.entranceDoor.snapToFloor);
-  }
-  if (edExtSnap) edExtSnap.checked = Boolean(rm.exitDoor.snapToFloor);
-  if (edExtX) edExtX.value = String(Math.round(extRect.x));
-  if (edExtXRange) edExtXRange.value = String(Math.round(extRect.x));
-  if (edExtY) {
-    edExtY.value = String(Math.round(extRect.yBot));
-    edExtY.disabled = Boolean(rm.exitDoor.snapToFloor);
-  }
-
-  if (edExportText) edExportText.value = formatRoomExportCode(rm);
-}
-
-function drawEditorRoomOverlay(rm) {
-  if (!rm || !rm.floorSegments) return;
-  ctx.save();
-  // Segment handles
-  rm.floorSegments.forEach((seg, idx) => {
-    const isSel = idx === editorState.selectedSeg;
-    const midX = seg.x + seg.w / 2;
-    const midY = (seg.yStart + seg.yEnd) / 2;
-
-    // Center UP/DOWN drag pill
-    ctx.fillStyle = isSel ? "#0ea5e9" : "rgba(30, 41, 59, 0.9)";
-    ctx.strokeStyle = isSel ? "#ffffff" : "#38bdf8";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(midX - 24, midY - 12, 48, 22, 6);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = isSel ? "#09090b" : "#e0f2fe";
-    ctx.font = '800 10px "Segoe UI", sans-serif';
-    ctx.textAlign = "center";
-    ctx.fillText(`#${idx + 1}`, midX, midY + 3);
-
-    // Left & Right slope corner handles on selected segment
-    if (isSel) {
-      [
-        { x: seg.x + 8, y: seg.yStart },
-        { x: seg.x + seg.w - 8, y: seg.yEnd },
-      ].forEach((pt) => {
-        ctx.fillStyle = "#fde047";
-        ctx.strokeStyle = "#09090b";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      });
-    }
-  });
-
-  // Draggable Entrance & Exit Door handles
-  const ent = getDoorRect(rm, "entrance");
-  const ext = getDoorRect(rm, "exit");
-  [
-    { rect: ent, label: "IN", col: "#38bdf8" },
-    { rect: ext, label: "OUT", col: "#4ade80" },
-  ].forEach((d) => {
-    const cx = Math.max(18, Math.min(rm.w - 18, d.rect.x + d.rect.w / 2));
-    const cy = d.rect.yTop + d.rect.h / 2;
-    ctx.fillStyle = d.col;
-    ctx.strokeStyle = "#09090b";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#09090b";
-    ctx.font = '900 9.5px "Segoe UI", sans-serif';
-    ctx.textAlign = "center";
-    ctx.fillText(d.label, cx, cy + 3.5);
-  });
-  ctx.restore();
-}
-
-function handleEditorCanvasMouseDown(wx, wy) {
-  const rm = getEditableRoom();
-  if (!rm) return false;
-  ensureEditableRoomData(rm);
-  const lx = wx - rm.x0;
-  const ly = wy;
-
-  // 1. Check Entrance / Exit door drag handles first
-  const ent = getDoorRect(rm, "entrance");
-  const entCx = Math.max(18, Math.min(rm.w - 18, ent.x + ent.w / 2));
-  const entCy = ent.yTop + ent.h / 2;
-  if (Math.hypot(lx - entCx, ly - entCy) <= 20) {
-    editorState.dragging = { kind: "entrance" };
-    return true;
-  }
-
-  const ext = getDoorRect(rm, "exit");
-  const extCx = Math.max(18, Math.min(rm.w - 18, ext.x + ext.w / 2));
-  const extCy = ext.yTop + ext.h / 2;
-  if (Math.hypot(lx - extCx, ly - extCy) <= 20) {
-    editorState.dragging = { kind: "exit" };
-    return true;
-  }
-
-  // 2. Check selected segment corner slope handles
-  const sel = rm.floorSegments[editorState.selectedSeg];
-  if (sel) {
-    if (Math.hypot(lx - (sel.x + 8), ly - sel.yStart) <= 14) {
-      editorState.dragging = { kind: "seg_left", segIdx: editorState.selectedSeg };
-      return true;
-    }
-    if (Math.hypot(lx - (sel.x + sel.w - 8), ly - sel.yEnd) <= 14) {
-      editorState.dragging = { kind: "seg_right", segIdx: editorState.selectedSeg };
-      return true;
-    }
-  }
-
-  // 3. Check any segment center handle or top edge
-  for (let i = 0; i < rm.floorSegments.length; i++) {
-    const s = rm.floorSegments[i];
-    if (lx >= s.x && lx <= s.x + s.w) {
-      const t = s.w > 0 ? (lx - s.x) / s.w : 0;
-      const topY = s.yStart + (s.yEnd - s.yStart) * t;
-      if (Math.abs(ly - topY) <= 28 || ly >= topY) {
-        editorState.selectedSeg = i;
-        editorState.dragging = { kind: "seg_mid", segIdx: i, startY: ly, origStart: s.yStart, origEnd: s.yEnd };
-        syncEditorPanel();
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
-function handleEditorCanvasMouseMove(wx, wy) {
-  if (!editorState.open || !editorState.dragging) return;
-  const rm = getEditableRoom();
-  if (!rm || !rm.floorSegments) return;
-  const lx = Math.max(0, Math.min(rm.w - 24, wx - rm.x0));
-  const ly = Math.max(160, Math.min(FLOOR_Y, wy));
-  const d = editorState.dragging;
-
-  if (d.kind === "entrance") {
-    rm.entranceDoor.x = Math.round(lx / 4) * 4;
-    if (!rm.entranceDoor.snapToFloor) {
-      rm.entranceDoor.y = Math.max(140, Math.min(FLOOR_Y, Math.round((wy + 61) / 4) * 4));
-    }
-  } else if (d.kind === "exit") {
-    rm.exitDoor.x = Math.round(lx / 4) * 4;
-    if (!rm.exitDoor.snapToFloor) {
-      rm.exitDoor.y = Math.max(140, Math.min(FLOOR_Y, Math.round((wy + 61) / 4) * 4));
-    }
-  } else if (d.kind === "seg_left") {
-    const s = rm.floorSegments[d.segIdx];
-    if (s) {
-      s.yStart = Math.round(ly / 2) * 2;
-      if (edSegLockFlat && edSegLockFlat.checked) s.yEnd = s.yStart;
-    }
-  } else if (d.kind === "seg_right") {
-    const s = rm.floorSegments[d.segIdx];
-    if (s) {
-      s.yEnd = Math.round(ly / 2) * 2;
-      if (edSegLockFlat && edSegLockFlat.checked) s.yStart = s.yEnd;
-    }
-  } else if (d.kind === "seg_mid") {
-    const s = rm.floorSegments[d.segIdx];
-    if (s) {
-      const delta = Math.round((wy - d.startY) / 2) * 2;
-      s.yStart = Math.max(160, Math.min(FLOOR_Y, d.origStart + delta));
-      s.yEnd = Math.max(160, Math.min(FLOOR_Y, d.origEnd + delta));
-    }
-  }
-  keepEntitiesAboveEditedFloor(rm);
-  syncEditorPanel();
-}
-
-function nudgeSelectedFloor(deltaY) {
-  const rm = getEditableRoom();
-  if (!rm) return;
-  ensureEditableRoomData(rm);
-  const s = rm.floorSegments[editorState.selectedSeg];
-  if (!s) return;
-  s.yStart = Math.max(160, Math.min(FLOOR_Y, s.yStart + deltaY));
-  s.yEnd = Math.max(160, Math.min(FLOOR_Y, s.yEnd + deltaY));
-  keepEntitiesAboveEditedFloor(rm);
-  syncEditorPanel();
-}
-
-if (editorOpenBtn) editorOpenBtn.addEventListener("click", () => toggleEditorPanel());
-if (editorCloseBtn) editorCloseBtn.addEventListener("click", () => toggleEditorPanel(false));
-
-if (edFlUp20Btn) edFlUp20Btn.addEventListener("click", () => nudgeSelectedFloor(-20));
-if (edFlUp5Btn) edFlUp5Btn.addEventListener("click", () => nudgeSelectedFloor(-5));
-if (edFlDn5Btn) edFlDn5Btn.addEventListener("click", () => nudgeSelectedFloor(5));
-if (edFlDn20Btn) edFlDn20Btn.addEventListener("click", () => nudgeSelectedFloor(20));
-
-if (edYStartRange) {
-  edYStartRange.addEventListener("input", () => {
-    const rm = getEditableRoom();
-    if (!rm) return;
-    ensureEditableRoomData(rm);
-    const s = rm.floorSegments[editorState.selectedSeg];
-    if (!s) return;
-    s.yStart = Number(edYStartRange.value);
-    if (edSegLockFlat && edSegLockFlat.checked) s.yEnd = s.yStart;
-    keepEntitiesAboveEditedFloor(rm);
-    syncEditorPanel();
-  });
-}
-
-if (edYEndRange) {
-  edYEndRange.addEventListener("input", () => {
-    const rm = getEditableRoom();
-    if (!rm) return;
-    ensureEditableRoomData(rm);
-    const s = rm.floorSegments[editorState.selectedSeg];
-    if (!s) return;
-    s.yEnd = Number(edYEndRange.value);
-    if (edSegLockFlat && edSegLockFlat.checked) s.yStart = s.yEnd;
-    keepEntitiesAboveEditedFloor(rm);
-    syncEditorPanel();
-  });
-}
-
-if (edSegLockFlat) {
-  edSegLockFlat.addEventListener("change", () => {
-    const rm = getEditableRoom();
-    if (!rm || !edSegLockFlat.checked) return;
-    const s = rm.floorSegments && rm.floorSegments[editorState.selectedSeg];
-    if (s) {
-      s.yEnd = s.yStart;
-      keepEntitiesAboveEditedFloor(rm);
-      syncEditorPanel();
-    }
-  });
-}
-
-if (edSegSplitBtn) {
-  edSegSplitBtn.addEventListener("click", () => {
-    const rm = getEditableRoom();
-    if (!rm) return;
-    ensureEditableRoomData(rm);
-    const idx = editorState.selectedSeg;
-    const s = rm.floorSegments[idx];
-    if (!s || s.w < 60) return;
-    const w1 = Math.floor(s.w / 2);
-    const w2 = s.w - w1;
-    const midY = Math.round((s.yStart + s.yEnd) / 2);
-    rm.floorSegments.splice(
-      idx,
-      1,
-      { x: s.x, w: w1, yStart: s.yStart, yEnd: midY },
-      { x: s.x + w1, w: w2, yStart: midY, yEnd: s.yEnd }
-    );
-    syncEditorPanel();
-  });
-}
-
-if (edSegDelBtn) {
-  edSegDelBtn.addEventListener("click", () => {
-    const rm = getEditableRoom();
-    if (!rm || !rm.floorSegments || rm.floorSegments.length <= 1) return;
-    const idx = editorState.selectedSeg;
-    const removed = rm.floorSegments.splice(idx, 1)[0];
-    // Expand neighbor to fill the gap cleanly
-    const neighbor = rm.floorSegments[Math.min(idx, rm.floorSegments.length - 1)];
-    if (idx === 0) {
-      neighbor.x = removed.x;
-      neighbor.w += removed.w;
-    } else {
-      rm.floorSegments[idx - 1].w += removed.w;
-    }
-    editorState.selectedSeg = Math.max(0, idx - 1);
-    keepEntitiesAboveEditedFloor(rm);
-    syncEditorPanel();
-  });
-}
-
-if (edSegFlatBtn) {
-  edSegFlatBtn.addEventListener("click", () => {
-    const rm = getEditableRoom();
-    if (!rm) return;
-    rm.floorSegments = [
-      { x: 0, w: Math.round(rm.w / 3), yStart: FLOOR_Y, yEnd: FLOOR_Y },
-      { x: Math.round(rm.w / 3), w: Math.round(rm.w / 3), yStart: FLOOR_Y, yEnd: FLOOR_Y },
-      { x: Math.round((rm.w * 2) / 3), w: rm.w - Math.round((rm.w * 2) / 3), yStart: FLOOR_Y, yEnd: FLOOR_Y },
-    ];
-    editorState.selectedSeg = 0;
-    keepEntitiesAboveEditedFloor(rm);
-    syncEditorPanel();
-  });
-}
-
-function setDoorFromEditor(which, opts) {
-  const rm = getEditableRoom();
-  if (!rm) return;
-  ensureEditableRoomData(rm);
-  const target = which === "entrance" ? rm.entranceDoor : rm.exitDoor;
-  if (opts.x !== undefined) target.x = Math.max(0, Math.min(rm.w - (target.w || 24), Number(opts.x) || 0));
-  if (opts.snapToFloor !== undefined) {
-    target.snapToFloor = Boolean(opts.snapToFloor);
-    target.y = target.snapToFloor ? "auto" : getDoorRect(rm, which).yBot;
-  }
-  if (opts.y !== undefined) {
-    target.snapToFloor = false;
-    target.y = Math.max(140, Math.min(FLOOR_Y, Number(opts.y) || FLOOR_Y));
-  }
-  syncEditorPanel();
-}
-
-if (edEntLeftBtn) edEntLeftBtn.addEventListener("click", () => setDoorFromEditor("entrance", { x: 0 }));
-if (edEntMidBtn) edEntMidBtn.addEventListener("click", () => setDoorFromEditor("entrance", { x: 498 }));
-if (edEntRightBtn) edEntRightBtn.addEventListener("click", () => setDoorFromEditor("entrance", { x: 996 }));
-if (edEntSnap) edEntSnap.addEventListener("change", () => setDoorFromEditor("entrance", { snapToFloor: edEntSnap.checked }));
-if (edEntX) edEntX.addEventListener("input", () => setDoorFromEditor("entrance", { x: edEntX.value }));
-if (edEntXRange) edEntXRange.addEventListener("input", () => setDoorFromEditor("entrance", { x: edEntXRange.value }));
-if (edEntY) edEntY.addEventListener("input", () => setDoorFromEditor("entrance", { y: edEntY.value }));
-
-if (edExtLeftBtn) edExtLeftBtn.addEventListener("click", () => setDoorFromEditor("exit", { x: 0 }));
-if (edExtMidBtn) edExtMidBtn.addEventListener("click", () => setDoorFromEditor("exit", { x: 498 }));
-if (edExtRightBtn) edExtRightBtn.addEventListener("click", () => setDoorFromEditor("exit", { x: 996 }));
-if (edExtSnap) edExtSnap.addEventListener("change", () => setDoorFromEditor("exit", { snapToFloor: edExtSnap.checked }));
-if (edExtX) edExtX.addEventListener("input", () => setDoorFromEditor("exit", { x: edExtX.value }));
-if (edExtXRange) edExtXRange.addEventListener("input", () => setDoorFromEditor("exit", { x: edExtXRange.value }));
-if (edExtY) edExtY.addEventListener("input", () => setDoorFromEditor("exit", { y: edExtY.value }));
-
-if (edCopyBtn) {
-  edCopyBtn.addEventListener("click", () => {
-    if (!edExportText) return;
-    const text = edExportText.value;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
-    } else {
-      edExportText.select();
-      document.execCommand("copy");
-    }
-    edCopyBtn.textContent = "Copied!";
-    setTimeout(() => {
-      edCopyBtn.textContent = "Copy JS";
-    }, 1200);
-  });
-}
-
-
 // =========================================================================
 // Main Loop
 // =========================================================================
@@ -15294,6 +14174,6 @@ if (backHubBtn && sessionStorage.getItem("tooltab_access_mode") === "owner") {
   backHubBtn.title = "Back to Tool Tab";
   backHubBtn.innerHTML = '<span class="back-label-text">Tool Tab</span>';
 }
-if (bankPill) bankPill.textContent = `${progression.bankP.toLocaleString()} ${GAME_TEXT.currency}`;
+if (bankPill) bankPill.textContent = `${progression.bankP.toLocaleString()} P`;
 syncWeaponCardsUI();
 requestAnimationFrame(loop);
