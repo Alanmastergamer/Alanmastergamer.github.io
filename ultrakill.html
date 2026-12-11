@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>MEGAKILL — Campaign &amp; Terminal Arsenal</title>
+    <title>MEGAKILL - Level &amp; Weapon Template</title>
 
     <style>
       * {
@@ -1553,8 +1553,8 @@
         <h1 class="game-title">MEGA<span>KILL</span></h1>
 
         <div class="side-status-stack">
-          <span id="wave-pill" class="hud-btn" style="cursor: default">0-0 TRAINING</span>
-          <span id="map-pill" class="hud-btn" style="cursor: default; border-color: #f97316; color: #fed7aa">PRELUDE • RM 1/4</span>
+          <span id="wave-pill" class="hud-btn" style="cursor: default">1-1 TEMPLATE</span>
+          <span id="map-pill" class="hud-btn" style="cursor: default; border-color: #94a3b8; color: #e2e8f0">WHITE TEMPLATE</span>
           <span id="enemies-pill" class="hud-btn" style="cursor: default">WALKING AREA</span>
         </div>
 
@@ -1690,7 +1690,7 @@
         <div class="poki-corner-dock" aria-label="Collapsed HUD controls">
           <button type="button" id="sidebar-expand-btn" class="poki-mini-btn" title="Show Side UI">HUD</button>
           <span id="mini-hp-pill" class="poki-mini-stat" style="color: #fca5a5">HP 100</span>
-          <span id="mini-wave-pill" class="poki-mini-stat" style="color: #fde047">0-1</span>
+          <span id="mini-wave-pill" class="poki-mini-stat" style="color: #fde047">1-1</span>
           <button type="button" id="mini-shop-btn" class="poki-mini-btn" title="Terminal Shop [T]">SHOP</button>
           <button type="button" id="mini-pause-btn" class="poki-mini-btn" title="Pause">PAUSE</button>
           <button type="button" id="mini-full-btn" class="poki-mini-btn" title="Fullscreen">FULL</button>
@@ -1726,21 +1726,7 @@
 
         <div>
           <div class="cheat-section-lbl">Campaign Level Jumper</div>
-          <div class="cheat-chips">
-            <button type="button" class="cheat-chip" data-jump-level="0">0-0 TRAIN</button>
-            <button type="button" class="cheat-chip" data-jump-level="1">0-1</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="2">0-2 SWORD</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="3">0-3 MAURICE</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="4">0-5 2x CERB</button>
-            <button type="button" class="cheat-chip" data-jump-level="5">1-1</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="6">1-4 V2</button>
-            <button type="button" class="cheat-chip" data-jump-level="7">2-1</button>
-            <button type="button" class="cheat-chip" data-jump-level="8">2-4</button>
-            <button type="button" class="cheat-chip" data-jump-level="9">4-1</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="10">4-4 GABRIEL</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="11">7-4 EARTHMOVER</button>
-            <button type="button" class="cheat-chip boss" data-jump-level="12">FINAL VICTIM</button>
-          </div>
+          <div id="cheat-level-chips" class="cheat-chips"></div>
         </div>
 
         <div>
@@ -1809,7 +1795,7 @@
       <div id="overlay" class="overlay">
         <div id="overlay-card" class="overlay-card">
           <h2 id="overlay-title" class="overlay-title" style="color: #ef4444">
-            MEGAKILL // CAMPAIGN
+            MEGAKILL // LEVEL TEMPLATE
           </h2>
           <p id="overlay-sub" class="overlay-sub">
             <strong>BLOOD IS FUEL.</strong>
@@ -1829,19 +1815,7 @@
           <div id="wave-select-row" class="wave-select-row">
             <label for="start-wave-select"><strong>Select Level:</strong></label>
             <select id="start-wave-select" class="wave-select-input">
-              <option value="0">0-0: TRAINING</option>
-              <option value="1">0-1: INTO THE FIRE</option>
-              <option value="2">0-2: THE MEATGRINDER</option>
-              <option value="3">0-3: DOUBLE DOWN</option>
-              <option value="4">0-5: CERBERUS</option>
-              <option value="5">1-1: HEART OF THE SUNRISE</option>
-              <option value="6">1-4: CLAIR DE LUNE</option>
-              <option value="7">2-1: BRIDGEBURNER</option>
-              <option value="8">2-4: COURT OF THE CORPSE</option>
-              <option value="9">4-1: SLAVES TO POWER</option>
-              <option value="10">4-4: CLAIR DE SOLEIL</option>
-              <option value="11">7-4: LIKE ANTENNAS TO HEAVEN</option>
-              <option value="12">FINAL VICTIM: MINOS PRIME</option>
+              <option value="0">1-1: TEMPLATE</option>
             </select>
           </div>
 
@@ -1868,7 +1842,7 @@
 
           <div id="overlay-btns" class="overlay-btn-row">
             <button type="button" id="start-btn" class="primary-action">
-              DROP INTO 0-0
+              DROP INTO 1-1
             </button>
           </div>
         </div>
@@ -1911,11 +1885,164 @@
 
     <script>
       /* =========================================================================
-         MEGAKILL — 50-Wave Bootleg 2D ULTRAKILL Arena Engine
-         Features: 50 Waves, 5 Unique Bosses (Waves 10/20/30/40/50),
-                   5 Interactive Mechanics Puzzles (Waves 5/15/25/35/45),
-                   Slide, Ground Slam (+Storage), Dash, Pistol (+Coin),
-                   Shotgun (+Core/Proj Boost), Punch/Parry, Pause System
+         MEGAKILL - LEVEL & WEAPON BUILDER TEMPLATE
+         =========================================================================
+         Welcome! All original campaign levels have been stripped out except for
+         ONE white-background template level ("1-1: TEMPLATE") so you can build
+         your own campaign, arenas, enemies, and weapons cleanly.
+
+         Everything in the Start Screen dropdown and Cheat Menu Level Jumper is
+         auto-generated from CAMPAIGN_LEVELS, so you never have to edit HTML
+         just to add a new level!
+
+         Use Ctrl+F to jump straight to any section using the [GUIDE X] tags:
+
+         -------------------------------------------------------------------------
+         [GUIDE 1] HOW TO ADD A NEW LEVEL  (Ctrl+F: "const CAMPAIGN_LEVELS")
+         -------------------------------------------------------------------------
+         Add a new object inside the CAMPAIGN_LEVELS array:
+
+           {
+             code: "1-2",                     // Short level code shown on HUD
+             name: "MY CUSTOM LEVEL",         // Level title
+             mapIdx: 0,                       // Index in ARENA_MAPS (0 = White Template)
+             isBossStage: true,               // true = play rooms in exact order
+                                              // false = can use randomRoomRange + roomPool
+             skipFreefall: true,              // true = skip 5s freefall shaft on entry
+             parTime: 90,                     // Seconds for S-rank Time
+             parStyle: 2500,                  // Style points for S-rank Style
+             clearBonus: 1200,                // Bonus P currency on level clear
+             rooms: [
+               // Room Type A: Connecting Hallway (empty transition corridor)
+               { kind: "walk", hallStyle: "white_hallway", title: "ENTRY HALL" },
+
+               // Room Type B: Combat Arena
+               {
+                 kind: "combat",
+                 arenaLayout: "template_arena", // Key in ARENA_LAYOUTS
+                 title: "ARENA 1",
+                 enemies: ["husk", "husk", "stray", "drone"],
+               },
+
+               // Room Type C: Puzzle Room
+               // variant: "sequence" | "parry_conduit" | "slam_plates"
+               //        | "ricoshot_relay" | "omega_trial"
+               { kind: "puzzle", variant: "sequence", title: "SWITCH TRIAL" },
+
+               // Room Type D: Boss Room
+               // bossKey: 10 (V2) | 15 (Maurice) | 20 (Cerberus)
+               //        | 30 (Swordsmachine) | 40 (Gabriel)
+               //        | 45 (Earthmover) | 50 (Minos Prime)
+               {
+                 kind: "boss",
+                 arenaLayout: "template_arena",
+                 bossKey: 10,
+                 bossCount: 1,                // Set 2 for twin bosses!
+                 hpOverride: 2500,            // Optional custom boss HP
+                 title: "BOSS ARENA",
+               },
+             ],
+           }
+
+         Note: Opening & Ending Hellevators (with the Terminal Shop) are added
+         automatically before and after your rooms!
+
+         -------------------------------------------------------------------------
+         [GUIDE 2] HOW TO BUILD CUSTOM ROOM LAYOUTS  (Ctrl+F: "const ARENA_LAYOUTS")
+         -------------------------------------------------------------------------
+         Canvas coordinates: Width = 1020 (x: 0..1020), Height = 580, Floor = 532.
+         Add a new key inside ARENA_LAYOUTS:
+
+           my_custom_room: {
+             arch: "none",                    // Background props style (or "none")
+             platforms: [
+               { x: 120, y: 420, w: 220, h: 14 },                 // Static platform
+               { x: 400, y: 310, w: 220, h: 14, moveAxis: "x", amp: 100, speed: 1.2, phase: 0 },
+               { x: 700, y: 380, w: 180, h: 14, moveAxis: "y", amp: 50, speed: 1.4, phase: 0 },
+             ],
+             hookpoints: [
+               { x: 510, y: 120, r: 14 },                         // Green Whiplash orb
+             ],
+           }
+
+         -------------------------------------------------------------------------
+         [GUIDE 3] BACKGROUNDS, COLORS & HALLWAYS  (Ctrl+F: "const ARENA_MAPS")
+         -------------------------------------------------------------------------
+         - ARENA_MAPS[0] is "white_template" (pure white #ffffff background).
+         - ARENA_MAPS[1..5] keep the built-in dark themes (prelude, limbo, lust,
+           greed, violence) ready if you ever want to reuse or copy them.
+         - To make a new background theme, add an entry to ARENA_MAPS with your
+           own skyTop/skyMid/skyBot, gridColor, floorColor, platFill, platTrim,
+           and theme name, then set mapIdx to its array index in CAMPAIGN_LEVELS.
+         - Hallway visual styles live in HALLWAY_PRESETS ("white_hallway" is the
+           matching white-background hallway).
+
+         -------------------------------------------------------------------------
+         [GUIDE 4] ENEMIES & BOSSES  (Ctrl+F: "const ENEMY_DEFS")
+         -------------------------------------------------------------------------
+         Built-in enemy IDs for room.enemies:
+           "husk" (Filth), "stray", "schism", "drone" (flying), "sniper" (Sentry),
+           "phantom" (Mindflayer), "brute" (Gutterman), "mini_maurice",
+           "mini_cerberus", "mini_swordsmachine".
+         You can tweak HP, speed, size, and color directly inside ENEMY_DEFS
+         or BOSS_DEFS. To create a brand-new enemy type, add its stats to
+         ENEMY_DEFS and add an AI branch inside update() under "// --- Update Enemies".
+
+         -------------------------------------------------------------------------
+         [GUIDE 5] HOW TO ADD OR EDIT WEAPONS  (Ctrl+F: "const WEAPON_CATALOG")
+         -------------------------------------------------------------------------
+         The engine has 4 weapon slots ("pistol", "shotgun", "nailgun", "railcannon"),
+         and every slot supports unlimited variants (Standard + Alternates) that
+         automatically appear in the Hell Terminal Shop [T] and cycle with [V]!
+
+         To ADD A NEW VARIANT to an existing weapon slot (e.g. a new Revolver):
+           1) In WEAPON_CATALOG.pistol:
+              - Add your key to order: ["std", ..., "laser_revolver"]
+              - Add its config object:
+                laser_revolver: {
+                  id: "laser_revolver",
+                  tag: "LSR",
+                  isAlt: true,                // Highlights gold in Shop & HUD
+                  color: "#06b6d4",
+                  name: "LASER PISTOL",       // Short HUD name
+                  fullName: "Alt: Laser Pistol",
+                  altLabel: "RMB: Heat Wave",
+                  desc: "Fires a piercing cyan laser beam.",
+                  cost: 1200,                 // Cost in P (0 = free)
+                }
+           2) In loadProgression() -> defaults.owned:
+              - Add: pistol_laser_revolver: false,  (set true to start unlocked!)
+           3) In firePrimary() (Ctrl+F: "function firePrimary"):
+              - Check `if (variant === "laser_revolver") { ... }`
+              - Useful engine helpers you can call when firing:
+                * `fireHitscan(mx, my, dx, dy, dmg, critDmg, pierce, color, width)`
+                * `projectiles.push({ kind: "pellet"|"core"|"nail"|"sawblade", fromPlayer: true, x, y, vx, vy, r, damage, color, life, dead: false })`
+                * `beams.push({ x1, y1, x2, y2, color, width, life })`
+                * `createExplosion(x, y, radius, damage, canHurtPlayer)`
+                * `SFX.pistol() / SFX.slab() / SFX.shotgun() / SFX.nail() / SFX.railcannon() / SFX.boom()`
+           4) In fireAlt() (Ctrl+F: "function fireAlt"):
+              - Check `if (variant === "laser_revolver") { ... }` for RMB action!
+
+         To ADD A BRAND-NEW WEAPON SLOT (e.g. Slot 5: Rocket Launcher):
+           1) Add a button in HTML inside `.weapon-slots` (copy #wep-railcannon
+              and change IDs to wep-rocket, wep-rocket-name, wep-rocket-alt, wep-rocket-tag).
+           2) Add `rocket: { key: "5", slotName: "ROCKET", order: ["std"], std: {...} }`
+              to WEAPON_CATALOG.
+           3) Add `rocket_std: false` to `loadProgression().owned` and `rocket: "std"`
+              to `equippedVariant`.
+           4) Add `"rocket"` to `cycleUnlockedWeapon()`, `syncWeaponCardsUI()`,
+              `renderTerminalShop()`, and the `"5"` key in `window.addEventListener("keydown")`.
+           5) Add `else if (player.weapon === "rocket") { ... }` in `firePrimary()` and `fireAlt()`.
+
+         -------------------------------------------------------------------------
+         [GUIDE 6] TESTING YOUR LEVELS (CHEATS & DEV MODE)
+         -------------------------------------------------------------------------
+         - Unlock Cheat Menu with CHEAT_PASSWORD below (default: "tueminh@123"),
+           then press [G] to open/close it anytime.
+         - Enable "Dev Mode" inside the Cheat Menu to toggle:
+             * Noclip + Flight [N]  (WASD/Space/C to fly through walls, Shift = turbo)
+             * Enemies Target Player (ON/OFF so foes ignore you while inspecting rooms)
+         - Use "Unlock All Weapons & Alternates" to test custom weapons instantly.
          ========================================================================= */
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
@@ -1929,9 +2056,38 @@
       const CHEAT_PASSWORD = "tueminh@123";
 
       // =========================================================================
-      // 5 Distinct Arena Maps (Rotates automatically every 10 waves!)
+      // >>> [GUIDE 3] ARENA MAP THEMES (Index 0 = White Template Background)
+      // Set `mapIdx` in CAMPAIGN_LEVELS to choose any theme below (0 = White).
       // =========================================================================
       const ARENA_MAPS = [
+        {
+          id: "white_template",
+          shortName: "WHITE TEMPLATE",
+          fullName: "TEMPLATE // WHITE SANDBOX",
+          skyTop: "#ffffff",
+          skyMid: "#ffffff",
+          skyBot: "#ffffff",
+          gridColor: "rgba(15, 23, 42, 0.08)",
+          floorColor: "#18181b",
+          floorTrim: "#0f172a",
+          platFill: "#27272a",
+          platTrim: "#0284c7",
+          accent: "#0f172a",
+          badgeText: "#e2e8f0",
+          theme: "white_template",
+          platforms: [
+            { x: 110, y: 420, w: 220, h: 14 },
+            { x: 690, y: 420, w: 220, h: 14 },
+            { x: 375, y: 315, w: 270, h: 14 },
+            { x: 150, y: 215, w: 185, h: 14 },
+            { x: 685, y: 215, w: 185, h: 14 },
+          ],
+          hookpoints: [
+            { x: 270, y: 120, r: 14 },
+            { x: 510, y: 100, r: 14 },
+            { x: 750, y: 120, r: 14 },
+          ],
+        },
         {
           id: "prelude",
           shortName: "MAP 1: PRELUDE",
@@ -2088,327 +2244,69 @@
       let mapFlashColor = "#ef4444";
 
       // =========================================================================
-      // HANDCRAFTED CAMPAIGN LEVELS (10 Multi-Room Levels across all 5 Layers)
-      // (Special Sans/Piano/V3 encounter intentionally omitted until user picks its spot)
+      // >>> [GUIDE 1] CAMPAIGN LEVELS — TEMPLATE (1 LEVEL ONLY)
+      // Add new level objects to this array! The Start Screen dropdown and
+      // Cheat Menu Level Jumper will automatically include every level you add.
       // =========================================================================
       const CAMPAIGN_LEVELS = [
         {
-          code: "0-0",
-          name: "TRAINING",
-          mapIdx: 0,
-          isBossStage: true,
-          isTutorialStage: true,
-          parTime: 140,
-          parStyle: 1400,
+          code: "1-1",
+          name: "TEMPLATE",
+          mapIdx: 0,           // 0 = ARENA_MAPS[0] (Pure White Background)
+          isBossStage: true,   // true = rooms play in exact order listed below
+          skipFreefall: true,  // true = spawn right at Opening Hellevator (no 5s wait)
+          parTime: 90,
+          parStyle: 1800,
           clearBonus: 1000,
           rooms: [
-            // --- PART 1: NON-GUN MECHANICS ---
+            { kind: "walk", hallStyle: "white_hallway", title: "TEMPLATE CORRIDOR" },
             {
               kind: "combat",
-              arenaLayout: "tutorial_move",
-              title: "MOVEMENT & PUNCH",
-              tutorialHint: "WASD Move • W/Space Jump • Shift Dash • Press [F] to Punch tied-up foes",
-              trainingSpawns: [
-                { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "WASD MOVE • [F] PUNCH", taskColor: "#38bdf8" },
-                { type: "husk", x: 745, y: 424 - 22, taskLabel: "[W/SPACE] JUMP • [F] PUNCH", taskColor: "#fde047" },
-                { type: "husk", x: 865, y: FLOOR_Y - 22, taskLabel: "[SHIFT] DASH • [F] PUNCH", taskColor: "#38bdf8" },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_slam",
-              title: "SLIDE & SLAM",
-              tutorialHint: "Hold [S/C] on ground to Slide • [S/C] in air to Ground Slam • Jump right after Slam = Super Jump",
-              trainingSpawns: [
-                { type: "husk", x: 445, y: FLOOR_Y - 22, taskLabel: "HOLD [S/C] SLIDE", taskColor: "#fb923c" },
-                { type: "husk", x: 545, y: FLOOR_Y - 22, taskLabel: "AIR [S/C] GROUND SLAM", taskColor: "#fb923c" },
-                { type: "husk", x: 645, y: FLOOR_Y - 22, taskLabel: "SLAM + JUMP = SUPER JUMP", taskColor: "#38bdf8" },
-                { type: "husk", x: 790, y: 365 - 22, taskLabel: "SUPER JUMP UP & [F] PUNCH", taskColor: "#fde047" },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_parry",
-              title: "PARRY [F]",
-              tutorialHint: "Press [F] when a red orb gets close to PARRY it back (+30 HP)",
-              trainingSpawns: [
-                { type: "stray", x: 760, y: 385 - 23, tutorialFire: true, taskLabel: "PRESS [F] ON RED ORB TO PARRY", taskColor: "#fde047" },
-                { type: "stray", x: 875, y: FLOOR_Y - 23, tutorialFire: true, taskLabel: "[F] PARRY ORB BACK (+30 HP)", taskColor: "#4ade80" },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_whiplash",
-              title: "WHIPLASH [R]",
-              tutorialHint: "Aim & press [R] to pull light tied-up foes, zip to heavy foes, or grapple green hooks",
-              trainingSpawns: [
-                { type: "husk", x: 540, y: 245 - 22, taskLabel: "AIM + [R] PULL FOE", taskColor: "#4ade80" },
-                { type: "husk", x: 760, y: 390 - 22, taskLabel: "[R] PULL & [F] PUNCH", taskColor: "#4ade80" },
-                { type: "brute", x: 855, y: FLOOR_Y - 32, hpOverride: 105, taskLabel: "[R] ZIP TO HEAVY • [F] PUNCH", taskColor: "#4ade80" },
-              ],
-            },
-            // --- PART 2: GUN MECHANICS ---
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_fire",
-              title: "REVOLVER & CRITS",
-              tutorialHint: "Click [LMB] to fire your Revolver • Aim high at enemy heads for Headshot Crits",
-              trainingSpawns: [
-                { type: "husk", x: 510, y: FLOOR_Y - 22, taskLabel: "[LMB] SHOOT REVOLVER", taskColor: "#38bdf8" },
-                { type: "stray", x: 710, y: 355 - 23, taskLabel: "AIM HIGH FOR HEADSHOT CRIT", taskColor: "#7dd3fc" },
-                { type: "stray", x: 860, y: 225 - 23, taskLabel: "[LMB] SHOOT TARGET", taskColor: "#38bdf8" },
-              ],
-            },
-            {
-              kind: "combat",
-              arenaLayout: "tutorial_coin",
-              title: "COIN RICOSHOT",
-              tutorialHint: "Press [RMB] to toss a Coin • Shoot the Coin [LMB] to +RICOSHOT into foes (chain multiple!)",
-              fastCoins: true,
-              trainingSpawns: [
-                { type: "stray", x: 510, y: 245 - 23, taskLabel: "[RMB] COIN - [LMB] SHOOT COIN", taskColor: "#facc15" },
-                { type: "stray", x: 790, y: 365 - 23, taskLabel: "RICOSHOT WITH COIN", taskColor: "#facc15" },
-                { type: "stray", x: 860, y: 215 - 23, taskLabel: "CHAIN COINS [RMB] + [LMB]", taskColor: "#fde047" },
-              ],
+              arenaLayout: "template_arena",
+              title: "TEMPLATE ARENA",
+              // Edit this list to spawn any enemy from ENEMY_DEFS (or [] for empty room):
+              enemies: ["husk", "husk", "stray"],
             },
           ],
         },
+        /* --- EXAMPLE LEVEL 2 (Uncomment to add a second level!) ---
         {
-          code: "0-1",
-          name: "INTO THE FIRE",
-          mapIdx: 0,
-          isBossStage: false,
-          randomRoomRange: [2, 4],
-          hallStyles: ["intake_duct", "piston_shaft", "turbine_vent"],
-          parTime: 60,
-          parStyle: 1800,
-          clearBonus: 950,
-          roomPool: [
-            { kind: "combat", arenaLayout: "incinerator_pit", title: "INCINERATOR CHAMBER", enemies: ["husk", "husk", "husk", "stray", "stray"] },
-            { kind: "combat", arenaLayout: "smelter_tiers", title: "SMELTER HALL", enemies: ["husk", "husk", "stray", "stray", "drone", "drone"] },
-            { kind: "combat", arenaLayout: "slag_foundry", title: "BOILER DUCTWAY", enemies: ["husk", "husk", "stray", "stray", "schism", "drone"] },
-            { kind: "combat", arenaLayout: "processing_bay", title: "FURNACE CORE", enemies: ["husk", "stray", "stray", "schism", "drone", "drone"] },
-          ],
-          rooms: [
-            { kind: "walk", hallStyle: "intake_duct", title: "INTAKE DUCT 0-A" },
-            { kind: "combat", arenaLayout: "incinerator_pit", title: "INCINERATOR CHAMBER", enemies: ["husk", "husk", "husk", "stray", "stray"] },
-            { kind: "walk", hallStyle: "piston_shaft", title: "FURNACE CONDUIT 0-B" },
-            { kind: "combat", arenaLayout: "smelter_tiers", title: "SMELTER HALL", enemies: ["husk", "husk", "stray", "stray", "drone", "drone"] },
-          ],
-        },
-        {
-          code: "0-2",
-          name: "THE MEATGRINDER",
+          code: "1-2",
+          name: "CUSTOM BOSS TEST",
           mapIdx: 0,
           isBossStage: true,
-          parTime: 165,
-          parStyle: 4200,
-          clearBonus: 1850,
+          skipFreefall: true,
+          parTime: 120,
+          parStyle: 3000,
+          clearBonus: 1800,
           rooms: [
-            { kind: "walk", hallStyle: "piston_shaft", title: "CRUSHER APPROACH" },
-            { kind: "combat", arenaLayout: "processing_bay", title: "PROCESSING BAY", enemies: ["husk", "stray", "stray", "schism", "schism", "drone"] },
-            { kind: "walk", hallStyle: "intake_duct", title: "SHREDDER CONDUIT" },
-            { kind: "combat", arenaLayout: "smelter_tiers", title: "SLAUGHTER CONVEYOR", enemies: ["husk", "husk", "stray", "schism", "drone", "drone"] },
-            { kind: "walk", hallStyle: "turbine_vent", title: "GRINDER ACCESS DUCT" },
-            { kind: "boss", arenaLayout: "meatgrinder_arena", bossKey: 30, hpOverride: 3375, title: "SWORDSMACHINE ARENA" },
+            { kind: "walk", hallStyle: "white_hallway", title: "BOSS APPROACH" },
+            { kind: "boss", arenaLayout: "template_arena", bossKey: 10, hpOverride: 2500, title: "V2 DUEL" },
           ],
         },
-        {
-          code: "0-3",
-          name: "DOUBLE DOWN",
-          mapIdx: 0,
-          isBossStage: true,
-          parTime: 170,
-          parStyle: 4400,
-          clearBonus: 2100,
-          rooms: [
-            { kind: "walk", hallStyle: "intake_duct", title: "SUB-REACTOR PASSAGE" },
-            { kind: "combat", arenaLayout: "slag_foundry", title: "SLAG FOUNDRY", enemies: ["husk", "husk", "stray", "schism", "schism", "drone"] },
-            { kind: "walk", hallStyle: "turbine_vent", title: "EXHAUST GALLERY" },
-            { kind: "combat", arenaLayout: "incinerator_pit", title: "MOLTEN RESERVOIR", enemies: ["husk", "stray", "schism", "schism", "drone", "drone"] },
-            { kind: "walk", hallStyle: "piston_shaft", title: "STONE MONOLITH GATE" },
-            { kind: "boss", arenaLayout: "maurice_monolith", bossKey: 15, hpOverride: 3625, title: "MAURICE CHAMBER" },
-          ],
-        },
-        {
-          code: "0-5",
-          name: "CERBERUS",
-          mapIdx: 0,
-          isBossStage: true,
-          parTime: 215,
-          parStyle: 5200,
-          clearBonus: 3200,
-          rooms: [
-            { kind: "walk", hallStyle: "turbine_vent", title: "THE MOUTH OF HELL" },
-            { kind: "combat", arenaLayout: "guardian_antechamber", title: "GUARDIAN ANTECHAMBER", enemies: ["husk", "husk", "schism", "schism", "drone", "drone"] },
-            { kind: "walk", hallStyle: "piston_shaft", title: "BASALT COLONNADE" },
-            { kind: "combat", arenaLayout: "slag_foundry", title: "OFFERING HALL", enemies: ["husk", "stray", "schism", "mini_maurice", "drone", "drone"] },
-            { kind: "walk", hallStyle: "intake_duct", title: "SANCTUARY THRESHOLD" },
-            { kind: "boss", arenaLayout: "cerberus_sanctuary", bossKey: 20, bossCount: 2, hpOverride: 3375, title: "TWIN CERBERUS SANCTUARY" },
-          ],
-        },
-        {
-          code: "1-1",
-          name: "HEART OF THE SUNRISE",
-          mapIdx: 1,
-          isBossStage: false,
-          randomRoomRange: [2, 4],
-          hallStyles: ["sterile_shell", "wire_conduit"],
-          parTime: 95,
-          parStyle: 3200,
-          clearBonus: 1500,
-          roomPool: [
-            { kind: "combat", arenaLayout: "courtyard_arches", title: "STAINED GLASS COURTYARD", enemies: ["husk", "husk", "stray", "stray", "drone", "drone", "schism"] },
-            { kind: "combat", arenaLayout: "cathedral_nave", title: "CATHEDRAL NAVE", enemies: ["stray", "stray", "schism", "drone", "mini_maurice", "brute"] },
-            { kind: "combat", arenaLayout: "cloister_vault", title: "SYNTHETIC CLOISTER", enemies: ["husk", "stray", "schism", "schism", "drone", "mini_swordsmachine"] },
-            { kind: "combat", arenaLayout: "guardian_antechamber", title: "SUNRISE ATRIUM", enemies: ["husk", "stray", "drone", "drone", "mini_maurice", "schism"] },
-          ],
-          rooms: [
-            { kind: "walk", hallStyle: "sterile_shell", title: "SYNTHETIC ATRIUM" },
-            { kind: "combat", arenaLayout: "courtyard_arches", title: "STAINED GLASS COURTYARD", enemies: ["husk", "husk", "stray", "stray", "drone", "drone", "schism"] },
-            { kind: "walk", hallStyle: "wire_conduit", title: "SUB-PANEL SERVICE TUNNEL" },
-            { kind: "combat", arenaLayout: "cathedral_nave", title: "CATHEDRAL NAVE", enemies: ["stray", "stray", "schism", "drone", "mini_maurice", "brute"] },
-          ],
-        },
-        {
-          code: "1-4",
-          name: "CLAIR DE LUNE",
-          mapIdx: 1,
-          isBossStage: true,
-          parTime: 185,
-          parStyle: 4600,
-          clearBonus: 2600,
-          rooms: [
-            { kind: "walk", hallStyle: "sterile_shell", title: "MOONLIT ENTRYWAY" },
-            { kind: "combat", arenaLayout: "courtyard_arches", title: "SILVER FOYER", enemies: ["husk", "stray", "schism", "drone", "drone", "mini_maurice"] },
-            { kind: "walk", hallStyle: "wire_conduit", title: "DEAD GALLERY CORRIDOR" },
-            { kind: "combat", arenaLayout: "cloister_vault", title: "MARBLE ANTECHAMBER", enemies: ["stray", "schism", "drone", "mini_swordsmachine", "brute"] },
-            { kind: "walk", hallStyle: "sterile_shell", title: "CHALLENGER THRESHOLD" },
-            { kind: "boss", arenaLayout: "v2_dueling_hall", bossKey: 10, hpOverride: 3875, title: "V2 DUELING HALL" },
-          ],
-        },
-        {
-          code: "2-1",
-          name: "BRIDGEBURNER",
-          mapIdx: 2,
-          isBossStage: false,
-          randomRoomRange: [2, 4],
-          hallStyles: ["hv_tunnel", "gantry_bridge"],
-          parTime: 100,
-          parStyle: 3600,
-          clearBonus: 1750,
-          roomPool: [
-            { kind: "combat", arenaLayout: "skyline_platforms", title: "SKYLINE PLATFORM", enemies: ["drone", "drone", "sniper", "schism", "mini_maurice"] },
-            { kind: "combat", arenaLayout: "tower_apex", title: "TOWER APEX", enemies: ["sniper", "phantom", "drone", "mini_cerberus", "brute"] },
-            { kind: "combat", arenaLayout: "upper_overpass", title: "NEON VIADUCT", enemies: ["drone", "sniper", "phantom", "schism", "mini_swordsmachine"] },
-            { kind: "combat", arenaLayout: "relay_spire", title: "RELAY SUBSTATION", enemies: ["sniper", "sniper", "drone", "mini_maurice", "mini_cerberus"] },
-          ],
-          rooms: [
-            { kind: "walk", hallStyle: "hv_tunnel", title: "HIGH-VOLTAGE UNDERPASS" },
-            { kind: "combat", arenaLayout: "skyline_platforms", title: "SKYLINE PLATFORM", enemies: ["drone", "drone", "sniper", "schism", "mini_maurice"] },
-            { kind: "walk", hallStyle: "gantry_bridge", title: "SUBSTATION CATWALK" },
-            { kind: "combat", arenaLayout: "tower_apex", title: "TOWER APEX", enemies: ["sniper", "phantom", "drone", "mini_cerberus", "brute"] },
-          ],
-        },
-        {
-          code: "2-4",
-          name: "COURT OF THE CORPSE",
-          mapIdx: 2,
-          isBossStage: false,
-          randomRoomRange: [2, 4],
-          hallStyles: ["gantry_bridge", "hv_tunnel"],
-          parTime: 100,
-          parStyle: 3800,
-          clearBonus: 1950,
-          roomPool: [
-            { kind: "combat", arenaLayout: "upper_overpass", title: "UPPER OVERPASS", enemies: ["phantom", "sniper", "sniper", "drone", "mini_swordsmachine", "schism"] },
-            { kind: "combat", arenaLayout: "throne_plaza", title: "THRONE PLAZA", enemies: ["brute", "phantom", "sniper", "mini_cerberus", "mini_maurice"] },
-            { kind: "combat", arenaLayout: "relay_spire", title: "METRO SWITCHYARD", enemies: ["phantom", "phantom", "sniper", "drone", "mini_cerberus"] },
-            { kind: "combat", arenaLayout: "skyline_platforms", title: "HIGHLINE PROMENADE", enemies: ["brute", "sniper", "schism", "mini_maurice", "mini_swordsmachine"] },
-          ],
-          rooms: [
-            { kind: "walk", hallStyle: "gantry_bridge", title: "METRO SERVICE CONCOURSE" },
-            { kind: "combat", arenaLayout: "upper_overpass", title: "UPPER OVERPASS", enemies: ["phantom", "sniper", "sniper", "drone", "mini_swordsmachine", "schism"] },
-            { kind: "walk", hallStyle: "hv_tunnel", title: "REACTOR APPROACH" },
-            { kind: "combat", arenaLayout: "throne_plaza", title: "THRONE PLAZA", enemies: ["brute", "phantom", "sniper", "mini_cerberus", "mini_maurice"] },
-          ],
-        },
-        {
-          code: "4-1",
-          name: "SLAVES TO POWER",
-          mapIdx: 3,
-          isBossStage: false,
-          randomRoomRange: [2, 4],
-          hallStyles: ["clockwork_duct", "sand_silo"],
-          parTime: 110,
-          parStyle: 4200,
-          clearBonus: 2150,
-          roomPool: [
-            { kind: "combat", arenaLayout: "sunken_courtyard", title: "SUNKEN COURTYARD", enemies: ["stray", "sniper", "phantom", "mini_maurice", "mini_swordsmachine", "drone"] },
-            { kind: "combat", arenaLayout: "pyramid_gates", title: "PYRAMID GATES", enemies: ["mini_cerberus", "mini_cerberus", "sniper", "phantom", "brute"] },
-            { kind: "combat", arenaLayout: "sun_altar", title: "SCORCHED OBELISK", enemies: ["brute", "sniper", "phantom", "mini_maurice", "mini_cerberus"] },
-            { kind: "combat", arenaLayout: "heavens_antechamber", title: "GOLDEN FOUNDRY", enemies: ["sniper", "phantom", "drone", "mini_swordsmachine", "mini_cerberus"] },
-          ],
-          rooms: [
-            { kind: "walk", hallStyle: "clockwork_duct", title: "DEAD AQUEDUCT SHAFT" },
-            { kind: "combat", arenaLayout: "sunken_courtyard", title: "SUNKEN COURTYARD", enemies: ["stray", "sniper", "phantom", "mini_maurice", "mini_swordsmachine", "drone"] },
-            { kind: "walk", hallStyle: "sand_silo", title: "OXIDIZED GEAR TUNNEL" },
-            { kind: "combat", arenaLayout: "pyramid_gates", title: "PYRAMID GATES", enemies: ["mini_cerberus", "mini_cerberus", "sniper", "phantom", "brute"] },
-          ],
-        },
-        {
-          code: "4-4",
-          name: "CLAIR DE SOLEIL",
-          mapIdx: 3,
-          isBossStage: true,
-          parTime: 245,
-          parStyle: 6200,
-          clearBonus: 4200,
-          rooms: [
-            { kind: "walk", hallStyle: "clockwork_duct", title: "SOLAR GALLERY" },
-            { kind: "combat", arenaLayout: "sun_altar", title: "SUNLIT COLONNADE", enemies: ["sniper", "phantom", "drone", "mini_maurice", "brute"] },
-            { kind: "walk", hallStyle: "sand_silo", title: "ASCENSION DUCTWAY" },
-            { kind: "combat", arenaLayout: "heavens_antechamber", title: "HEAVEN'S ANTECHAMBER", enemies: ["phantom", "sniper", "drone", "mini_maurice", "mini_swordsmachine", "mini_cerberus"] },
-            { kind: "walk", hallStyle: "clockwork_duct", title: "SANCTUM STAIR" },
-            { kind: "boss", arenaLayout: "gabriel_chamber", bossKey: 40, hpOverride: 7250, title: "GABRIEL'S CHAMBER" },
-          ],
-        },
-        {
-          code: "7-4",
-          name: "LIKE ANTENNAS TO HEAVEN",
-          mapIdx: 4,
-          isBossStage: true,
-          isEarthmoverTitanOnly: true,
-          parTime: 285,
-          parStyle: 8000,
-          clearBonus: 6200,
-          rooms: [
-            { kind: "earthmover_titan", title: "1000-THR EARTHMOVER" },
-          ],
-        },
-        {
-          code: "FINAL VICTIM",
-          name: "MINOS PRIME",
-          mapIdx: 4,
-          isBossStage: true,
-          parTime: 270,
-          parStyle: 8400,
-          clearBonus: 7500,
-          rooms: [
-            { kind: "walk", hallStyle: "slaughter_rail", title: "SPINAL STAIRCASE" },
-            { kind: "combat", arenaLayout: "sanctum_gauntlet", title: "FLESH GAUNTLET", enemies: ["phantom", "sniper", "mini_maurice", "mini_cerberus", "mini_swordsmachine"] },
-            { kind: "walk", hallStyle: "cryo_morgue", title: "FLESH PRISON APPROACH" },
-            { kind: "combat", arenaLayout: "prime_antechamber", title: "JUDGEMENT VESTIBULE", enemies: ["brute", "phantom", "mini_cerberus", "mini_maurice", "mini_swordsmachine", "sniper"] },
-            { kind: "walk", hallStyle: "slaughter_rail", title: "SANCTUM HEART" },
-            { kind: "boss", arenaLayout: "prime_sanctum", bossKey: 50, hpOverride: 10500, title: "PRIME SANCTUM" },
-          ],
-        },
+        */
       ];
 
       // =========================================================================
       // UNIQUE BATTLE LEVEL DESIGNS (Every Combat & Boss Room Has Its Own Layout!)
       // =========================================================================
+      // >>> [GUIDE 2] ARENA LAYOUTS (Add your own platform & hookpoint presets here!)
       const ARENA_LAYOUTS = {
+        template_arena: {
+          arch: "none",
+          platforms: [
+            { x: 110, y: 420, w: 220, h: 14 },
+            { x: 690, y: 420, w: 220, h: 14 },
+            { x: 375, y: 315, w: 270, h: 14 },
+            { x: 150, y: 215, w: 185, h: 14 },
+            { x: 685, y: 215, w: 185, h: 14 },
+          ],
+          hookpoints: [
+            { x: 270, y: 120, r: 14 },
+            { x: 510, y: 100, r: 14 },
+            { x: 750, y: 120, r: 14 },
+          ],
+        },
         tutorial_move: {
           arch: "twin_towers",
           platforms: [
@@ -2882,7 +2780,29 @@
       // =========================================================================
       // LIFELESS & MECHANICAL HALLWAY PRESETS (Distinct Geometry & Brutalist Props per Level)
       // =========================================================================
+      // >>> [GUIDE 3] HALLWAY PRESETS (White minimalist corridor + dark industrial presets)
       const HALLWAY_PRESETS = {
+        white_hallway: {
+          isWhiteTemplate: true,
+          width: 680,
+          ceilingY: 260,
+          terminalX: 340,
+          skyTop: "#ffffff",
+          skyMid: "#ffffff",
+          skyBot: "#ffffff",
+          wallPlate: "#ffffff",
+          bulkhead: "#e4e4e7",
+          trim: "#3f3f46",
+          floor: "#18181b",
+          lampColor: "rgba(15, 23, 42, 0.14)",
+          coneColor: "rgba(15, 23, 42, 0.03)",
+          grid: "rgba(15, 23, 42, 0.07)",
+          bayStep: 200,
+          propType: "none",
+          prefix: "TEMPLATE",
+          platforms: [],
+          hookpoints: [],
+        },
         intake_duct: {
           width: 1460,
           ceilingY: 274,
@@ -3202,6 +3122,10 @@
       // =========================================================================
       // WEAPON ARSENAL & ALTERNATE WEAPON DEFINITIONS (Buyable with Style P!)
       // =========================================================================
+      // >>> [GUIDE 5] WEAPON CATALOG (Standard & Alternate Weapons)
+      // Add new weapon variants inside any slot and list their key in `order`.
+      // Remember to also add `<slot>_<key>: false` (or `true`) in loadProgression()
+      // and handle the variant inside firePrimary() and fireAlt()!
       const WEAPON_CATALOG = {
         pistol: {
           key: "1",
@@ -3922,6 +3846,7 @@
       // =========================================================================
       // Enemy & Boss Definitions
       // =========================================================================
+      // >>> [GUIDE 4] ENEMY DEFINITIONS (Tweak stats or add custom enemy types here)
       const ENEMY_DEFS = {
         husk: {
           name: "Filth",
@@ -4139,6 +4064,7 @@
         }
         if (target && target.code === "7-4") return ["earthmover_outside", "slaughter_rail"];
         const byLayer = [
+          ["white_hallway"],
           ["intake_duct", "piston_shaft", "turbine_vent"],
           ["sterile_shell", "wire_conduit"],
           ["hv_tunnel", "gantry_bridge"],
@@ -4716,9 +4642,9 @@
           shaftLeft,
           shaftRight,
           nextRoomIdx: 1,
-          // 5-Second Freefall Shaft resized to ONLY the exact 88px size of the Exit Hellevator!
-          freefallActive: true,
-          freefallTimer: 5.0,
+          // 5-Second Freefall Shaft (automatically skipped if level sets skipFreefall: true)
+          freefallActive: !lvl.skipFreefall,
+          freefallTimer: lvl.skipFreefall ? 0 : 5.0,
           freefallDuration: 5.0,
           freefallScroll: 0,
           freefallShaftLeft: entryShaftLeft,
@@ -4847,19 +4773,19 @@
             bannerTimer = 0;
           } else if (rm.kind === "hellevator_start") {
             const entryMid = (rm.entryShaftLeft + rm.entryShaftRight) / 2;
-            player.x = entryMid;
-            player.y = rm.ceilingY - 220;
+            player.x = rm.freefallActive ? entryMid : rm.terminalX - 95;
+            player.y = rm.freefallActive ? rm.ceilingY - 220 : rm.floorY - player.standH / 2;
             player.vx = 0;
             player.vy = 0;
-            player.onGround = false;
+            player.onGround = !rm.freefallActive;
             player.dropInActive = false;
             player.hp = player.maxHp;
             player.stamina = player.maxStamina;
             player.coins = player.maxCoins;
             player.railCharge = 1.0;
             camera.zoom = 1.24;
-            camera.x = entryMid;
-            camera.y = rm.ceilingY - 220;
+            camera.x = rm.freefallActive ? entryMid : rm.terminalX;
+            camera.y = rm.freefallActive ? rm.ceilingY - 220 : rm.floorY - 180;
             bannerTimer = 0;
           } else if (rm.kind === "hellevator_end") {
             player.x = rm.x0 + 68;
@@ -7125,6 +7051,7 @@
         addStyle(shockedCount >= 2 ? `+CONDUCTOR x${shockedCount}` : "+JUMPSTART", 150 * Math.max(1, shockedCount), "#38bdf8");
       }
 
+      // >>> [GUIDE 5] PRIMARY FIRE (LMB) — Add custom weapon firing behavior here
       function firePrimary() {
         if (state !== "playing" || !player || player.fireCd > 0) return;
 
@@ -7576,6 +7503,7 @@
         }
       }
 
+      // >>> [GUIDE 5] ALTERNATE FIRE (RMB) — Add custom weapon alt-fire behavior here
       function fireAlt() {
         if (state !== "playing" || !player || player.altCd > 0) return;
         const variant = getEquippedVariant(player.weapon);
@@ -10791,8 +10719,8 @@
         }
 
         const mp = currentMap || ARENA_MAPS[0];
-        // Pure solid black backdrop outside all physical rooms & Hellevator shafts
-        ctx.fillStyle = "#000000";
+        // Clean white backdrop for white_template, solid black for dark themes
+        ctx.fillStyle = mp.theme === "white_template" ? "#ffffff" : "#000000";
         ctx.fillRect(0, 0, W, H);
 
         // Apply Dynamic Camera Transform (Seamless zoom & pan across the entire continuous level!)
@@ -11273,6 +11201,21 @@
           return;
         }
 
+        if (pr.isWhiteTemplate) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, ceilY, cw, FLOOR_Y - ceilY);
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.12)";
+          ctx.lineWidth = 2;
+          for (let bx = 0; bx <= cw; bx += step) {
+            ctx.beginPath();
+            ctx.moveTo(bx, ceilY);
+            ctx.lineTo(bx, FLOOR_Y);
+            ctx.stroke();
+          }
+          ctx.restore();
+          return;
+        }
+
         // Cold riveted background steel plating & horizontal industrial conduit pipes
         ctx.fillStyle = pr.wallPlate;
         ctx.fillRect(0, ceilY, cw, FLOOR_Y - ceilY);
@@ -11541,8 +11484,8 @@
           lampIdx++;
         }
 
-        // Pure Black Excess Space above Ceiling (cut open at 88px Overhead Drop Chute matching landing pad!)
-        ctx.fillStyle = "#000000";
+        // Ceiling fill (clean white on white_template, black on dark maps)
+        ctx.fillStyle = pr.isWhiteTemplate ? "#f8fafc" : "#000000";
         if (wa.hasDropChute) {
           const cLeft = (wa.localDropChuteX || 122) - 44;
           const cRight = (wa.localDropChuteX || 122) + 44;
@@ -11972,24 +11915,32 @@
         ctx.rect(hv.roomLeft, hv.ceilingY, roomW, roomH);
         ctx.clip();
 
-        if (hasImg) {
-          ctx.drawImage(HELLEVATOR_BG_IMG, hv.roomLeft, hv.ceilingY, roomW, roomH);
-        } else {
-          ctx.fillStyle = "#180808";
+        if (mp.theme === "white_template") {
+          ctx.fillStyle = "#ffffff";
           ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, roomH);
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(hv.roomLeft + 2, hv.ceilingY + 2, roomW - 4, roomH - 4);
+        } else {
+          if (hasImg) {
+            ctx.drawImage(HELLEVATOR_BG_IMG, hv.roomLeft, hv.ceilingY, roomW, roomH);
+          } else {
+            ctx.fillStyle = "#180808";
+            ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, roomH);
+          }
+
+          const topVig = ctx.createLinearGradient(0, hv.ceilingY, 0, hv.ceilingY + 95);
+          topVig.addColorStop(0, "rgba(0, 0, 0, 0.72)");
+          topVig.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = topVig;
+          ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, 95);
+
+          const botVig = ctx.createLinearGradient(0, hvFloor - 90, 0, hvFloor);
+          botVig.addColorStop(0, "rgba(0, 0, 0, 0)");
+          botVig.addColorStop(1, "rgba(0, 0, 0, 0.68)");
+          ctx.fillStyle = botVig;
+          ctx.fillRect(hv.roomLeft, hvFloor - 90, roomW, 90);
         }
-
-        const topVig = ctx.createLinearGradient(0, hv.ceilingY, 0, hv.ceilingY + 95);
-        topVig.addColorStop(0, "rgba(0, 0, 0, 0.72)");
-        topVig.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = topVig;
-        ctx.fillRect(hv.roomLeft, hv.ceilingY, roomW, 95);
-
-        const botVig = ctx.createLinearGradient(0, hvFloor - 90, 0, hvFloor);
-        botVig.addColorStop(0, "rgba(0, 0, 0, 0)");
-        botVig.addColorStop(1, "rgba(0, 0, 0, 0.68)");
-        ctx.fillStyle = botVig;
-        ctx.fillRect(hv.roomLeft, hvFloor - 90, roomW, 90);
 
         if (nearTerm) {
           const termGlow = ctx.createRadialGradient(hv.terminalX, hvFloor - 70, 10, hv.terminalX, hvFloor - 70, 135);
@@ -12299,7 +12250,7 @@
       }
 
       function drawArenaLayoutDetails(mp, layoutObj = currentArenaLayout) {
-        if (!layoutObj || !layoutObj.arch) return;
+        if (!layoutObj || !layoutObj.arch || layoutObj.arch === "none" || mp.theme === "white_template") return;
         const arch = layoutObj.arch;
         ctx.save();
         ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
@@ -12836,6 +12787,7 @@
       }
 
       function drawMapBackdrop(mp, kind) {
+        if (mp.theme === "white_template") return;
         ctx.save();
         if (mp.theme === "prelude") {
           // Prelude: Industrial Hell-Facility (steel girders, glowing furnace vents, pipes & sparks)
@@ -15129,7 +15081,7 @@
             : `${lvl.code} // ${lvl.name} CLEARED!`;
           overlayTitle.style.color = data && data.overall === "P" ? "#fde047" : "#4ade80";
           overlaySub.textContent = isFinalCampaignLevel
-            ? "You conquered every layer from Prelude to Violence! Visit the Terminal Shop or replay any level for P-Ranks!"
+            ? `Final level cleared! Bank Balance: ${progression.bankP.toLocaleString()} P. Add more levels inside CAMPAIGN_LEVELS!`
             : `Hellevator descending... Bank Balance: ${progression.bankP.toLocaleString()} P`;
 
           if (rankBox && data) {
@@ -15165,7 +15117,7 @@
 
           const replayBtn = document.createElement("button");
           replayBtn.className = "secondary-action";
-          replayBtn.textContent = isFinalCampaignLevel ? "Replay from 0-0" : `Replay ${lvl.code}`;
+          replayBtn.textContent = isFinalCampaignLevel ? `Replay ${CAMPAIGN_LEVELS[0].code}` : `Replay ${lvl.code}`;
           replayBtn.onclick = () => {
             ensureAudio();
             startCampaignLevel(isFinalCampaignLevel ? 0 : currentLevelIndex, false);
@@ -15477,13 +15429,40 @@
 
       cheatCloseBtn.addEventListener("click", () => toggleCheatPanel(false));
 
-      document.querySelectorAll("[data-jump-level]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          ensureAudio();
-          startCampaignLevel(Number(btn.dataset.jumpLevel) || 0, false);
-          SFX.chime(3);
-        });
-      });
+      function populateLevelSelectors() {
+        if (startWaveSelect) {
+          startWaveSelect.innerHTML = "";
+          CAMPAIGN_LEVELS.forEach((lvl, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = `${lvl.code}: ${lvl.name}`;
+            startWaveSelect.appendChild(opt);
+          });
+          const sb = document.getElementById("start-btn");
+          if (sb && CAMPAIGN_LEVELS[0]) {
+            sb.textContent = `DROP INTO ${CAMPAIGN_LEVELS[0].code}`;
+          }
+        }
+        const chipsWrap = document.getElementById("cheat-level-chips");
+        if (chipsWrap) {
+          chipsWrap.innerHTML = "";
+          CAMPAIGN_LEVELS.forEach((lvl, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const hasBoss = Array.isArray(lvl.rooms) && lvl.rooms.some((r) => r.kind === "boss");
+            btn.className = `cheat-chip${hasBoss ? " boss" : ""}`;
+            btn.dataset.jumpLevel = String(idx);
+            btn.textContent = `${lvl.code} ${lvl.name}`.slice(0, 18);
+            btn.addEventListener("click", () => {
+              ensureAudio();
+              startCampaignLevel(idx, false);
+              SFX.chime(3);
+            });
+            chipsWrap.appendChild(btn);
+          });
+        }
+      }
+      populateLevelSelectors();
 
       cheatGodBtn.addEventListener("click", () => {
         cheats.godMode = !cheats.godMode;
