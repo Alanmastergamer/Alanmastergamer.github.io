@@ -224,7 +224,9 @@ body.has-bg-image::before {
   border-radius: 50%;
   background-color: #8ab4f8;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .mini-music-bar.playing .music-dot {
@@ -264,7 +266,9 @@ body.has-bg-image::before {
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
 }
 
 .music-icon-btn:hover {
@@ -573,7 +577,10 @@ body.has-bg-image::before {
   align-items: center;
   gap: 8px;
   box-shadow: 0 3px 14px rgba(220, 38, 38, 0.5);
-  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .ultrakill-launch-btn:hover {
@@ -594,7 +601,9 @@ body.has-bg-image::before {
   align-items: center;
   gap: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .bg-customize-btn:hover {
@@ -616,7 +625,10 @@ body.has-bg-image::before {
   align-items: center;
   gap: 8px;
   box-shadow: 0 3px 12px rgba(46, 125, 50, 0.45);
-  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .pvz-launch-btn:hover {
@@ -825,7 +837,6 @@ body.has-bg-image::before {
   color: #e8eaed;
 }
 
-
 /* Lock / Switch Account Button */
 .lock-site-btn {
   background-color: rgba(255, 255, 255, 0.08);
@@ -840,7 +851,10 @@ body.has-bg-image::before {
   align-items: center;
   gap: 6px;
   backdrop-filter: blur(8px);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .lock-site-btn:hover {
@@ -927,7 +941,11 @@ body.has-bg-image::before {
 }
 
 .arcade-card {
-  background: linear-gradient(180deg, rgba(24, 26, 35, 0.94) 0%, rgba(12, 13, 19, 0.96) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 26, 35, 0.94) 0%,
+    rgba(12, 13, 19, 0.96) 100%
+  );
   border: 2px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   overflow: hidden;
@@ -936,7 +954,10 @@ body.has-bg-image::before {
   flex-direction: column;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(10px);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .arcade-card:hover {
@@ -982,17 +1003,32 @@ body.has-bg-image::before {
 }
 
 .arcade-card.megakill .arcade-banner {
-  background: linear-gradient(135deg, rgba(185, 28, 28, 0.55), rgba(234, 88, 12, 0.35), rgba(15, 16, 22, 0.9));
+  background: linear-gradient(
+    135deg,
+    rgba(185, 28, 28, 0.55),
+    rgba(234, 88, 12, 0.35),
+    rgba(15, 16, 22, 0.9)
+  );
   border-bottom: 1px solid rgba(239, 68, 68, 0.35);
 }
 
 .arcade-card.pvz .arcade-banner {
-  background: linear-gradient(135deg, rgba(22, 163, 74, 0.45), rgba(16, 185, 129, 0.2), rgba(15, 16, 22, 0.9));
+  background: linear-gradient(
+    135deg,
+    rgba(22, 163, 74, 0.45),
+    rgba(16, 185, 129, 0.2),
+    rgba(15, 16, 22, 0.9)
+  );
   border-bottom: 1px solid rgba(74, 222, 128, 0.3);
 }
 
 .arcade-card.soon .arcade-banner {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.2), rgba(15, 16, 22, 0.9));
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.25),
+    rgba(139, 92, 246, 0.2),
+    rgba(15, 16, 22, 0.9)
+  );
   border-bottom: 1px solid rgba(148, 163, 184, 0.2);
 }
 
@@ -1065,7 +1101,9 @@ body.has-bg-image::before {
   font-size: 0.95rem;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: transform 0.14s ease, filter 0.14s ease;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease;
 }
 
 .arcade-play-btn:hover {
@@ -1104,4 +1142,88 @@ body.has-bg-image::before {
 .modal-header,
 .modal-footer {
   border-color: #3c4043;
+}
+/* =====================================================================
+   Consent-Based IP Notice (bottom-left corner)
+   ===================================================================== */
+.ip-consent-widget {
+  position: fixed;
+  bottom: 96px; /* sits above your bottom-left dock */
+  left: 18px;
+  z-index: 1040;
+  width: 280px;
+  max-width: calc(100vw - 36px);
+  background-color: rgba(32, 33, 36, 0.96);
+  border: 1px solid #3c4043;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  color: #e8eaed;
+  text-align: left;
+}
+
+.ip-consent-widget.hidden {
+  display: none;
+}
+
+.ip-consent-text {
+  margin: 0 0 10px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.ip-consent-text strong {
+  color: #f8fafc;
+}
+
+.ip-consent-text a {
+  color: #8ab4f8;
+}
+
+.ip-consent-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ip-consent-btn {
+  flex: 1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.ip-consent-btn.allow {
+  background-color: #8ab4f8;
+  color: #202124;
+}
+
+.ip-consent-btn.allow:hover {
+  background-color: #aecbfa;
+}
+
+.ip-consent-btn.decline {
+  background-color: transparent;
+  color: #bdc1c6;
+  border-color: #3c4043;
+}
+
+.ip-consent-btn.decline:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+@media (max-width: 575px) {
+  .ip-consent-widget {
+    bottom: 92px;
+    left: 10px;
+    width: 240px;
+  }
 }

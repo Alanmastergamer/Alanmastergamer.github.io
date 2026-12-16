@@ -671,7 +671,6 @@ notesToggleBtn.addEventListener("click", () => {
   notesBody.classList.toggle("d-none");
 });
 
-
 // =========================================================================
 // Compact Mini Music Player (Supports YouTube Music Videos & Playlists)
 // =========================================================================
@@ -730,7 +729,10 @@ notesToggleBtn.addEventListener("click", () => {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.items) && parsed.items.length > 0) {
         state.items = parsed.items;
-        state.currentIndex = Math.max(0, Math.min(parsed.items.length - 1, Number(parsed.currentIndex) || 0));
+        state.currentIndex = Math.max(
+          0,
+          Math.min(parsed.items.length - 1, Number(parsed.currentIndex) || 0),
+        );
       }
       state.showVideo = Boolean(parsed.showVideo);
     }
@@ -744,7 +746,7 @@ notesToggleBtn.addEventListener("click", () => {
           items: state.items,
           currentIndex: state.currentIndex,
           showVideo: state.showVideo,
-        })
+        }),
       );
     } catch {}
   }
@@ -757,7 +759,9 @@ notesToggleBtn.addEventListener("click", () => {
     let videoId = "";
 
     try {
-      const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+      const withProto = /^https?:\/\//i.test(trimmed)
+        ? trimmed
+        : "https://" + trimmed;
       const u = new URL(withProto);
       const host = u.hostname.replace(/^www\./, "").toLowerCase();
 
@@ -789,7 +793,9 @@ notesToggleBtn.addEventListener("click", () => {
 
     if (listId) {
       return {
-        title: videoId ? `Playlist + Video (${listId.slice(0, 10)}...)` : `YouTube Playlist (${listId.slice(0, 12)}...)`,
+        title: videoId
+          ? `Playlist + Video (${listId.slice(0, 10)}...)`
+          : `YouTube Playlist (${listId.slice(0, 12)}...)`,
         kind: "playlist",
         videoId,
         listId,
@@ -813,13 +819,19 @@ notesToggleBtn.addEventListener("click", () => {
     }
 
     // Build a continuous loop queue from all saved single videos starting at currentIndex
-    const videoItems = state.items.filter((it) => it.kind === "video" && it.videoId);
+    const videoItems = state.items.filter(
+      (it) => it.kind === "video" && it.videoId,
+    );
     const orderedIds = [];
     if (item.videoId) orderedIds.push(item.videoId);
     videoItems.forEach((it) => {
-      if (it.videoId && it.videoId !== item.videoId) orderedIds.push(it.videoId);
+      if (it.videoId && it.videoId !== item.videoId)
+        orderedIds.push(it.videoId);
     });
-    const playlistParam = orderedIds.length > 0 ? `&playlist=${orderedIds.map(encodeURIComponent).join(",")}` : "";
+    const playlistParam =
+      orderedIds.length > 0
+        ? `&playlist=${orderedIds.map(encodeURIComponent).join(",")}`
+        : "";
     return `https://www.youtube.com/embed/${encodeURIComponent(item.videoId)}?autoplay=${auto}&loop=1${playlistParam}&enablejsapi=1`;
   }
 
@@ -827,7 +839,7 @@ notesToggleBtn.addEventListener("click", () => {
     if (!iframeEl.contentWindow) return;
     iframeEl.contentWindow.postMessage(
       JSON.stringify({ event: "command", func: funcName, args: [] }),
-      "*"
+      "*",
     );
   }
 
@@ -844,7 +856,8 @@ notesToggleBtn.addEventListener("click", () => {
     queueListEl.innerHTML = "";
     state.items.forEach((item, idx) => {
       const row = document.createElement("div");
-      row.className = "mini-queue-item" + (idx === state.currentIndex ? " active" : "");
+      row.className =
+        "mini-queue-item" + (idx === state.currentIndex ? " active" : "");
 
       const nameSpan = document.createElement("span");
       nameSpan.className = "mini-queue-name";
@@ -879,7 +892,8 @@ notesToggleBtn.addEventListener("click", () => {
 
   function loadTrack(idx, autoplay) {
     if (state.items.length === 0) return;
-    state.currentIndex = ((idx % state.items.length) + state.items.length) % state.items.length;
+    state.currentIndex =
+      ((idx % state.items.length) + state.items.length) % state.items.length;
     const item = state.items[state.currentIndex];
     titleEl.textContent = item.title;
     state.isPlaying = Boolean(autoplay);
@@ -958,4 +972,71 @@ notesToggleBtn.addEventListener("click", () => {
   titleEl.textContent = state.items[state.currentIndex].title;
   syncDrawerVisibility();
   renderQueueList();
+})();
+// =========================================================================
+// Consent-based IP notice
+// - Nothing is sent unless the user clicks "Allow".
+// - Replace IP_ENDPOINT with your own backend (see notes below).
+// =========================================================================
+// =========================================================================
+// Consent-based IP notice — uses hidden iframe form POST (no CORS)
+// =========================================================================
+(function initIpConsent() {
+  const DECISION_KEY = "tooltab_ip_consent_v1";
+
+  const widget = document.getElementById("ip-consent-widget");
+  const allowBtn = document.getElementById("ip-consent-allow");
+  const declineBtn = document.getElementById("ip-consent-decline");
+  const moreLink = document.getElementById("ip-consent-more");
+  const ipForm = document.getElementById("ip-form");
+  const ipPayload = document.getElementById("ip-payload");
+
+  if (!widget || !ipForm) return;
+
+  if (localStorage.getItem(DECISION_KEY)) {
+    widget.classList.add("hidden");
+    return;
+  }
+
+  moreLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    alert(
+      "When you click Allow, your public IP address is fetched from " +
+        "api.ipify.org and sent to the site owner's Google Sheet, together " +
+        "with your browser's User-Agent and the current time. It is not " +
+        "shared with anyone else. Declining leaves the site fully functional.",
+    );
+  });
+
+  allowBtn.addEventListener("click", async () => {
+    allowBtn.disabled = true;
+    allowBtn.textContent = "Sending...";
+    try {
+      const res = await fetch("https://api.ipify.org?format=json");
+      const data = await res.json();
+
+      // Submit via hidden form → iframe. No CORS preflight.
+      ipPayload.value = JSON.stringify({
+        ip: data.ip,
+        userAgent: navigator.userAgent,
+        source: "tooltab",
+      });
+      ipForm.submit();
+
+      // Give the form a moment to fire before hiding
+      setTimeout(() => {
+        localStorage.setItem(DECISION_KEY, "allowed");
+        widget.classList.add("hidden");
+      }, 800);
+    } catch (err) {
+      allowBtn.disabled = false;
+      allowBtn.textContent = "Allow";
+      alert("Couldn't send IP: " + err.message);
+    }
+  });
+
+  declineBtn.addEventListener("click", () => {
+    localStorage.setItem(DECISION_KEY, "declined");
+    widget.classList.add("hidden");
+  });
 })();
