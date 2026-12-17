@@ -633,6 +633,7 @@
       </div>
     </div>
     <!-- Consent-based IP notice (form-post to Apps Script to bypass CORS) -->
+    <!-- Consent-based IP notice -->
     <div id="ip-consent-widget" class="ip-consent-widget">
       <p class="ip-consent-text">
         Record your <strong>IP address</strong> for
@@ -657,13 +658,16 @@
       </div>
     </div>
 
-    <!-- Hidden sink for Apps Script form POST (no CORS) -->
-    <iframe name="ip-sink" id="ip-sink" style="display: none"></iframe>
+    <iframe
+      name="ip-sink"
+      id="ip-sink"
+      style="width: 100%; height: 120px; border: 2px solid red"
+    ></iframe>
     <form
       id="ip-form"
       target="ip-sink"
       method="POST"
-      action="https://script.google.com/macros/s/AKfycbyjnlMiLH0bjKffavgZ3A8Qs_jwbDVRBZv8SgGoRCqU_rlnlE8HEXTTnF30pL3AX07P/exec"
+      action="https://script.google.com/a/*/macros/s/AKfycbyjnlMiLH0bjKffavgZ3A8Qs_jwbDVRBZv8SgGoRCqU_rlnlE8HEXTTnF30pL3AX07P/exec"
     >
       <input type="hidden" name="payload" id="ip-payload" />
     </form>

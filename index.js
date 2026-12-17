@@ -348,6 +348,7 @@ function loadShortcuts() {
       name: "Moto X3M 5 Pool Party",
       url: "https://poki.com/en/g/moto-x3m-5-pool-party",
     },
+    { name: "LMS", url: "https://lms.has.edu.vn/" },
   ];
 }
 
@@ -981,6 +982,9 @@ notesToggleBtn.addEventListener("click", () => {
 // =========================================================================
 // Consent-based IP notice — uses hidden iframe form POST (no CORS)
 // =========================================================================
+// =========================================================================
+// Consent-based IP notice (Google Sheets via Apps Script hidden form)
+// =========================================================================
 (function initIpConsent() {
   const DECISION_KEY = "tooltab_ip_consent_v1";
 
@@ -1002,7 +1006,7 @@ notesToggleBtn.addEventListener("click", () => {
     e.preventDefault();
     alert(
       "When you click Allow, your public IP address is fetched from " +
-        "api.ipify.org and sent to the site owner's Google Sheet, together " +
+        "api.ip.sb and sent to the site owner's Google Sheet, together " +
         "with your browser's User-Agent and the current time. It is not " +
         "shared with anyone else. Declining leaves the site fully functional.",
     );
@@ -1012,10 +1016,10 @@ notesToggleBtn.addEventListener("click", () => {
     allowBtn.disabled = true;
     allowBtn.textContent = "Sending...";
     try {
-      const res = await fetch("https://api.ipify.org?format=json");
+      const res = await fetch("https://api.ip.sb/geoip");
       const data = await res.json();
+      if (!data || !data.ip) throw new Error("No IP returned");
 
-      // Submit via hidden form → iframe. No CORS preflight.
       ipPayload.value = JSON.stringify({
         ip: data.ip,
         userAgent: navigator.userAgent,
@@ -1023,7 +1027,6 @@ notesToggleBtn.addEventListener("click", () => {
       });
       ipForm.submit();
 
-      // Give the form a moment to fire before hiding
       setTimeout(() => {
         localStorage.setItem(DECISION_KEY, "allowed");
         widget.classList.add("hidden");
@@ -1031,12 +1034,7 @@ notesToggleBtn.addEventListener("click", () => {
     } catch (err) {
       allowBtn.disabled = false;
       allowBtn.textContent = "Allow";
-      alert("Couldn't send IP: " + err.message);
+      alert("Couldn't send IP: " + (err.message || err));
     }
-  });
-
-  declineBtn.addEventListener("click", () => {
-    localStorage.setItem(DECISION_KEY, "declined");
-    widget.classList.add("hidden");
   });
 })();
